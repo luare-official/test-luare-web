@@ -12,7 +12,7 @@ const en=read("en/pricing");
 const zh=read("zh/pricing");
 const fail=[];
 const ok=(t,msg)=>{if(!t)fail.push(msg);};
-for(const t of ["料金のご案内","基本的な料金体系","支援実績からの報酬目安","お見積りについて","業務の専門性、支援体制、必要工数に応じて個別にお見積りします。","プロジェクトの目的、成果物、対象拠点、必要工数を確認し、支援内容を明確にした上で個別にご提案します。"])
+for(const t of ["料金のご案内","支援実績からの報酬目安","お見積りについて","業務の専門性、支援体制、必要工数に応じて個別にお見積りします。","プロジェクトの目的、成果物、対象拠点、必要工数を確認し、支援内容を明確にした上で個別にご提案します。"])
  ok(price.includes(t),"Missing original r5 fee text: "+t);
 const titles=["北米事業のFP&amp;A・KPI高度化支援","企業グループの決算実務・改善支援","海外事業拠点のJ-SOX 3点セット構築"];
 const norm=price.replaceAll("&amp;","&");
@@ -23,8 +23,17 @@ for(const t of ["エンターテインメント関連｜北米事業","国内の
 "予実分析、事業KPI分析、指標の精度改善を支援する場合",
 "CF資料、締め工程の可視化と改善施策の検討・実行を支援する場合",
 "3点セットのゼロベース作成、評価準備・関係者対応を支援する場合",
-"か月総額（税別）","6,480,000円","5,760,000円","2,880,000円"])
+"か月総額（税別）","9,000,000円","5,760,000円","2,880,000円"])
  ok(norm.includes(t),"Original project detail missing: "+t);
+// The approved 2026-11-25 pricing revision supersedes the original r5 amounts.
+ok(!norm.includes("基本的な料金体系"),"Removed basic fee section returned");
+for(const [locale,html] of [["en",en],["zh",zh]]){
+ for(const amount of ["US$156.25","US$56,250","US$75","US$36,000","US$100","US$18,000"])ok(html.includes(amount),locale+" pricing missing "+amount);
+ for(const [slug,amounts] of [["case-fpa",["US$156.25","US$56,250"]],["case-close",["US$75","US$36,000"]],["case-jsox",["US$100","US$18,000"]]]){
+  const page=read(locale+"/cases/"+slug);
+  for(const amount of amounts)ok(page.includes(amount),locale+"/"+slug+" missing "+amount);
+ }
+}
 for(const extra of ["各例は想定条件に基づく計算です。","過去の実績金額ではありません","支援内容別の参考試算","参考試算総額",
 "Figures are hypothetical calculations","not actual past fees","不代表统一定价、历史成交金额"])
  ok(![price,en,zh].some(x=>x.includes(extra)),"Unrequested fee disclaimer remains: "+extra);
