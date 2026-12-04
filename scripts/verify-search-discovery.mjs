@@ -65,6 +65,31 @@ for (const path of ["/services/internal-control", "/services/internal-control/ov
   }
 }
 
+// Homepage-only canonical, reciprocal language alternates, and organization identity.
+const homeUrls = { ja: origin + "/", en: origin + "/en", "zh-CN": origin + "/zh", "x-default": origin + "/" };
+const routes = { ja: ["out/index.html"], en: ["out/en.html", "out/en/index.html"], "zh-CN": ["out/zh.html", "out/zh/index.html"] };
+function attr(tag, name) {
+  const match = tag.match(new RegExp("\s" + name + '=["\']([^"\']+)["\']', "i"));
+  return match?.[1];
+}
+for (const [locale, filenames] of Object.entries(routes)) {
+  const file = filenames.find(existsSync);
+  check(Boolean(file), "Missing homepage: " + locale);
+  if (!file) continue;
+  const html = readFileSync(file, "utf8");
+  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);
+  const canonicals = links.filter(tag => attr(tag, "rel") === "canonical");
+  check(canonicals.length === 1 && attr(canonicals[0] || "", "href") === homeUrls[locale], "Wrong homepage canonical: " + locale);
+  for (const [language, url] of Object.entries(homeUrls)) {
+    const alternatives = links.filter(tag => attr(tag, "rel") === "alternate" && attr(tag, "hreflang") === language);
+    check(alternatives.length === 1 && attr(alternatives[0] || "", "href") === url, "Wrong homepage alternate: " + locale + " → " + language);
+  }
+  const jsonLd = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(m => attr(m[1], "type") === "application/ld+json")
+    .map(m => { try { return JSON.parse(m[2]); } catch { return null; } });
+  check(jsonLd.some(x => x?.["@type"] === "Organization" && x?.["@id"] === origin + "/#organization" && x?.url === origin + "/"), "Organization JSON-LD missing or invalid: " + locale);
+}
+
 if(errors.length){
   for(const error of errors) console.error("FAIL: " + error);
   process.exitCode = 1;
