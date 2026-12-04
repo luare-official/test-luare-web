@@ -1,3 +1,5 @@
+import OrganizationJsonLd from "@/components/OrganizationJsonLd";
+import { homeAlternates } from "@/lib/homeSeo";
 import ExpertCollection from "@/components/members/ExpertCollection";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +13,7 @@ import { r5Cases } from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"Luare Consulting | Cross-Border Accounting & Finance Advisory in Japan",
  description:"Accounting, J-SOX, financial reporting, process improvement, Japan market entry and audit coordination for global companies. Japanese, English and Chinese support.",
- alternates:{canonical:"https://luare-consulting.com/en"}
+ alternates:homeAlternates("en")
 };
 const who=[
 "Foreign-owned companies operating in Japan",
@@ -38,6 +40,7 @@ const faq=[
 ];
 export default function HomeEn(){
  return <>
+ <OrganizationJsonLd/>
  <Navbar heroStyle/>
  <main className="flex-1 luare-home luare-home-v6" lang="en">
  <section className="luare-unicell-hero" aria-label="Luare Consulting English homepage">
