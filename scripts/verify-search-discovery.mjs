@@ -69,7 +69,7 @@ for (const path of ["/services/internal-control", "/services/internal-control/ov
 const homeUrls = { ja: origin + "/", en: origin + "/en", "zh-CN": origin + "/zh", "x-default": origin + "/" };
 const routes = { ja: ["out/index.html"], en: ["out/en.html", "out/en/index.html"], "zh-CN": ["out/zh.html", "out/zh/index.html"] };
 function attr(tag, name) {
-  const match = tag.match(new RegExp("\s" + name + '=["\']([^"\']+)["\']', "i"));
+  const match = tag.match(new RegExp("\\s" + name + '=["\']([^"\']+)["\']', "i"));
   return match?.[1];
 }
 for (const [locale, filenames] of Object.entries(routes)) {
