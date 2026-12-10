@@ -262,9 +262,9 @@ export const xuMember = {
         "2016年 立命館アジア太平洋大学 国際経営学部卒業、日本電気株式会社（NEC）に入社",
         "2020年 同社コンプライアンス推進部に異動、J-SOX評価に従事",
         "2022年 有限責任監査法人トーマツ 監査アドバイザリー事業部に入所、青山学院大学 会計プロフェッション研究科修了（会計監査修士）",
-        "2023年～ 立命館アジア太平洋大学 非常勤講師（英語による会計学）",
-        "2025年～ 学校法人立命館 評議員",
-        "2026年～ エディコンサルティング合同会社 代表社員",
+        "2023年 立命館アジア太平洋大学 非常勤講師に就任（英語による会計学）",
+        "2025年 学校法人立命館 評議員に就任",
+        "2026年 エディコンサルティング合同会社 代表社員に就任",
         "2026年～ Luare Consultingと協業"
       ]
     },
@@ -282,9 +282,9 @@ export const xuMember = {
         "2016 — Graduated from Ritsumeikan Asia Pacific University, College of International Management; joined NEC",
         "2020 — Transferred to the compliance promotion department; worked on J-SOX assessments",
         "2022 — Joined the audit advisory division at Deloitte Touche Tohmatsu; completed the Graduate School of Professional Accountancy at Aoyama Gakuin University (Master of Accountancy and Auditing)",
-        "2023–present — Part-time lecturer at Ritsumeikan Asia Pacific University (accounting in English)",
-        "2025–present — Councilor of the Ritsumeikan Trust",
-        "2026–present — Representative member of Edi Consulting LLC",
+        "2023 — Appointed part-time lecturer at Ritsumeikan Asia Pacific University (accounting in English)",
+        "2025 — Appointed councilor of the Ritsumeikan Trust",
+        "2026 — Became representative member of Edi Consulting LLC",
         "2026–present — Collaborating with Luare Consulting"
       ]
     },
@@ -302,9 +302,9 @@ export const xuMember = {
         "2016年 毕业于立命馆亚洲太平洋大学国际经营学部，加入日本电气株式会社（NEC）",
         "2020年 转入合规推进部门，从事J-SOX评价",
         "2022年 加入德勤日本审计法人审计咨询事业部，修毕青山学院大学会计专业研究科课程（会计审计硕士）",
-        "2023年至今 立命馆亚洲太平洋大学兼职讲师（英语会计学）",
-        "2025年至今 学校法人立命馆评议员",
-        "2026年至今 Edi Consulting合同会社代表成员",
+        "2023年 就任立命馆亚洲太平洋大学兼职讲师（英语会计学）",
+        "2025年 就任学校法人立命馆评议员",
+        "2026年 就任Edi Consulting合同会社代表成员",
         "2026年至今 与Luare Consulting开展协作"
       ]
     }
