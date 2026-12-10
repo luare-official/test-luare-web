@@ -1,6 +1,6 @@
-// Directory-only editorial updates. Homepage continues to use the existing data.
+// Editorial overrides shared by homepage and expert directory.
 import type { Lang } from "./ExpertCollection";
-type DirectoryInfo = { specialties: string[]; bio: string };
+type DirectoryInfo = { specialties: string[]; bio: string; career?: string[] };
 export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
   "nemoto": {
     "ja": {
@@ -39,7 +39,15 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子会社設立・管理",
         "新規事業開発"
       ],
-      "bio": "ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用した新規事業開発とグローバル展開を推進し、事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当。MUFGの経営企画部門ではフィンテック分野のクロスボーダーM&A、新規事業を担当。現在は事業会社の戦略策定・実行を支援する。"
+      "bio": "ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用した新規事業開発とグローバル展開を推進し、事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当。その後、MUFGの経営企画部にて、フィンテック分野のクロスボーダーM&A、新規事業を担当。現在は、複数の事業会社の事業戦略構築と実行を支援。",
+      "career": [
+        "2002年 ブリヂストンに入社",
+        "2010年 普利司通（中国）投資有限公司に派遣、販売会社の総経理を務める",
+        "2019年 鉱山ソリューション事業戦略推進部の部長に就任",
+        "2022年 MUFG経営企画部にて、フィンテックのクロスボーダーM&A、新規事業を担当",
+        "2024年 日本橋国際会計事務所に参画",
+        "2026年～ Luare Consultingと協業"
+      ]
     },
     "en": {
       "specialties": [
@@ -48,7 +56,15 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Overseas subsidiary establishment & management",
         "New business development"
       ],
-      "bio": "During more than 20 years at Bridgestone, he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. He led new business development and global expansion through M&A involving UK and Australian companies, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). In MUFG corporate planning, he worked on cross-border M&A and new initiatives in fintech. He now supports companies in developing and executing business strategies."
+      "bio": "During more than 20 years at Bridgestone, he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. He led new business development and global expansion through M&A involving UK and Australian companies, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). He subsequently worked in MUFG’s Corporate Planning Department, focusing on cross-border M&A in fintech and new business initiatives. He now supports multiple operating companies in developing and executing business strategies.",
+      "career": [
+        "2002 — Joined Bridgestone",
+        "2010 — Assigned to Bridgestone (China) Investment Co., Ltd.; served as general manager of a sales company",
+        "2019 — Became department head for mining solutions business strategy",
+        "2022 — Worked in MUFG’s Corporate Planning Department on cross-border M&A in fintech and new business initiatives",
+        "2024 — Joined Nihonbashi International Accounting Office",
+        "2026–present — Collaborating with Luare Consulting"
+      ]
     },
     "zh": {
       "specialties": [
@@ -57,7 +73,15 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子公司设立与管理",
         "新业务开发"
       ],
-      "bio": "在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过英国和澳大利亚企业并购推动新业务开发与全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI）。在MUFG经营企划部门负责金融科技领域跨境并购及新业务。目前为企业提供战略制定与执行支持。"
+      "bio": "在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过英国和澳大利亚企业并购推动新业务开发与全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI）。随后，在MUFG经营企划部负责金融科技领域的跨境并购及新业务。目前为多家实体经营企业提供业务战略制定与执行支持。",
+      "career": [
+        "2002年 加入普利司通",
+        "2010年 派驻普利司通（中国）投资有限公司，担任销售公司总经理",
+        "2019年 就任矿山解决方案事业战略部门负责人",
+        "2022年 在MUFG经营企划部负责金融科技领域的跨境并购及新业务",
+        "2024年 加入日本桥国际会计事务所",
+        "2026年至今 与Luare Consulting开展协作"
+      ]
     }
   },
   "matayoshi": {
