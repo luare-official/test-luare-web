@@ -1,0 +1,191 @@
+// Directory-only editorial updates. Homepage continues to use the existing data.
+import type { Lang } from "./ExpertCollection";
+type DirectoryInfo = { specialties: string[]; bio: string };
+export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
+  "nemoto": {
+    "ja": {
+      "specialties": [
+        "会計監査（国内・外資系企業）",
+        "J-SOX・内部統制構築",
+        "IFRS・国際会計",
+        "企業価値評価・バリュエーション"
+      ],
+      "bio": "BDO International東京事務所および監査法人トーマツにて会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築を経験。独立開業後は上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などを提供。シンガポール証券取引所（SGX）上場企業のCFOに就任し、4年間のシンガポール駐在中に決算開示、IR、内部統制構築に従事。日本橋国際会計事務所の代表、J-Bridge国際監査法人の代表社員を務める。"
+    },
+    "en": {
+      "specialties": [
+        "Financial audit (Japanese and foreign-affiliated companies)",
+        "J-SOX & internal control design",
+        "IFRS & international accounting",
+        "Corporate valuation"
+      ],
+      "bio": "At the BDO International Tokyo office and Deloitte Touche Tohmatsu, he gained experience in financial audits, audits of foreign-affiliated companies, IPO support, due diligence and internal control design. After establishing his own practice, he provided J-SOX support, financial consulting, valuation and tax filing services to listed and unlisted companies. He became CFO of an SGX-listed company and worked on financial disclosure, investor relations and internal control design during four years in Singapore. He leads Nihonbashi International Accounting Office and serves as a representative partner of J-Bridge International Audit Firm."
+    },
+    "zh": {
+      "specialties": [
+        "财务审计（日本本土及外资企业）",
+        "J-SOX与内部控制建设",
+        "IFRS与国际会计",
+        "企业估值"
+      ],
+      "bio": "曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、上市支持、尽职调查和内部控制建设。独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。曾任新加坡交易所（SGX）上市公司CFO，在新加坡驻任四年期间从事财务披露、投资者关系及内部控制建设。现任日本桥国际会计事务所代表及J-Bridge国际审计法人代表合伙人。"
+    }
+  },
+  "shoji": {
+    "ja": {
+      "specialties": [
+        "クロスボーダーM&A",
+        "事業戦略・PMI",
+        "海外子会社設立・管理",
+        "新規事業開発"
+      ],
+      "bio": "ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用した新規事業開発とグローバル展開を推進し、事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当。MUFGの経営企画部門ではフィンテック分野のクロスボーダーM&A、新規事業を担当。現在は事業会社の戦略策定・実行を支援する。"
+    },
+    "en": {
+      "specialties": [
+        "Cross-border M&A",
+        "Business strategy & PMI",
+        "Overseas subsidiary establishment & management",
+        "New business development"
+      ],
+      "bio": "During more than 20 years at Bridgestone, he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. He led new business development and global expansion through M&A involving UK and Australian companies, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). In MUFG corporate planning, he worked on cross-border M&A and new initiatives in fintech. He now supports companies in developing and executing business strategies."
+    },
+    "zh": {
+      "specialties": [
+        "跨境并购",
+        "业务战略与并购后整合",
+        "海外子公司设立与管理",
+        "新业务开发"
+      ],
+      "bio": "在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过英国和澳大利亚企业并购推动新业务开发与全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI）。在MUFG经营企划部门负责金融科技领域跨境并购及新业务。目前为企业提供战略制定与执行支持。"
+    }
+  },
+  "matayoshi": {
+    "ja": {
+      "specialties": [
+        "会計監査・J-SOX評価",
+        "上場企業の財務管理",
+        "決算・開示業務",
+        "財務ガバナンス"
+      ],
+      "bio": "新日本有限責任監査法人（現 EY新日本有限責任監査法人）で上場製造業の会計監査、J-SOX制度導入当初の内部統制評価（整備・運用評価）を担当。会計事務所で税務申告、株価算定を経験後、東証上場企業の財務経理部長として決算・開示、新収益認識会計基準への対応、内部統制評価、監査法人対応を統括。取締役兼CFOとして財務戦略・ガバナンス強化を推進し、関連会社の監査役・取締役も歴任。2024年に日本橋国際会計事務所に参画。"
+    },
+    "en": {
+      "specialties": [
+        "Financial audit & J-SOX assessments",
+        "Listed-company finance management",
+        "Financial closing & disclosure",
+        "Financial governance"
+      ],
+      "bio": "At ShinNihon Audit Corporation (now EY ShinNihon), he worked on financial audits of listed manufacturers and J-SOX design and operating effectiveness assessments when the system was introduced. After experience in tax filing and share valuation at an accounting firm, he oversaw closing, disclosure, implementation of new revenue recognition standards, internal control assessments and auditor coordination as head of finance and accounting at a TSE-listed company. As director and CFO, he advanced financial strategy and governance and held auditor and director positions at affiliated companies. He joined Nihonbashi International Accounting Office in 2024."
+    },
+    "zh": {
+      "specialties": [
+        "财务审计与J-SOX评价",
+        "上市公司财务管理",
+        "决算与信息披露",
+        "财务治理"
+      ],
+      "bio": "曾在新日本审计法人（现EY新日本）负责上市制造企业财务审计及J-SOX制度实施初期的内部控制评价（设计与运行评价）。在会计事务所积累税务申报、股权估值经验后，担任东京证券交易所上市公司财务会计负责人，统筹决算、信息披露、新收入确认会计准则应对、内部控制评价及与审计法人沟通。担任董事兼CFO期间推动财务战略与治理强化，并历任关联公司监事、董事。2024年加入日本桥国际会计事务所。"
+    }
+  },
+  "oh": {
+    "ja": {
+      "specialties": [
+        "企業法務・M&A",
+        "中国・シンガポール法務",
+        "個人情報保護・海外データ保護法",
+        "契約・コンプライアンス"
+      ],
+      "bio": "大阪大学法学部卒業、京都大学法科大学院修了。堂島法律事務所入所後、中国人民大学で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールの法律事務所への出向では、日系企業の企業法務を中心に東南アジア法務を経験。契約、M&A、コンプライアンス、労働法、個人情報保護法（海外データ保護法を含む）、中国・シンガポール法務、商事紛争を主な取扱分野とする。大阪大学大学院の招へい教員も務める。"
+    },
+    "en": {
+      "specialties": [
+        "Corporate law & M&A",
+        "China & Singapore law",
+        "Personal information protection & overseas data protection law",
+        "Contracts & compliance"
+      ],
+      "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he joined Dojima Law Office, earned an LL.M. in Chinese law at Renmin University of China, and trained at five law firms in Beijing, Shanghai and Shenzhen. During a secondment in Singapore, he gained Southeast Asian legal experience, focusing on corporate matters for Japanese companies. His practice covers contracts, M&A, compliance, employment law, personal information protection (including overseas data protection law), China and Singapore law, and commercial disputes. He also serves as an invited faculty member at an Osaka University graduate school."
+    },
+    "zh": {
+      "specialties": [
+        "企业法务与并购",
+        "中国及新加坡法律",
+        "个人信息保护与境外数据保护法",
+        "合同与合规"
+      ],
+      "bio": "毕业于大阪大学法学部并修毕京都大学法科大学院课程。加入堂岛法律事务所后，在中国人民大学取得中国法LL.M.学位，并在北京、上海、深圳五家律师事务所研修。派驻新加坡律师事务所期间，以日资企业法务为主，积累东南亚法律实务经验。主要业务包括合同、并购、合规、劳动法、个人信息保护（含境外数据保护法）、中国及新加坡法律、商事争议。同时担任大阪大学研究生院特邀教员。"
+    }
+  }
+};
+export const xuMember = {
+  "id": "xu",
+  "roman": "Jiajun Xu",
+  "image": "/images/members/xu.jpg",
+  "photoBg": "#EDF5FC",
+  "info": {
+    "ja": {
+      "name": "徐 家駿",
+      "qualification": "米国公認会計士（ワシントン州）・公認内部監査人（CIA）",
+      "specialties": [
+        "J-SOX・内部統制支援",
+        "IT統制・ITガバナンス",
+        "内部監査・海外子会社の内部統制",
+        "ROIC経営導入支援"
+      ],
+      "bio": "日本電気株式会社（NEC）でJ-SOX評価、IT全般統制（ITGC）、ITアプリケーション統制（ITAC）などを担当。有限責任監査法人トーマツでは会計監査、日本企業の海外子会社・IPO準備企業のJ-SOX導入支援、内部監査、内部統制の文書化支援、ROIC経営導入支援、欧州サステナビリティ開示（CSRD）対応に従事。現在はエディコンサルティング合同会社の代表社員として内部統制・ITコンサルティング等を手がける。立命館アジア太平洋大学で英語による会計学の非常勤講師を務める。",
+      "career": [
+        "2016年 立命館アジア太平洋大学 国際経営学部卒業、日本電気株式会社（NEC）に入社",
+        "2020年 同社コンプライアンス推進部に異動、J-SOX評価に従事",
+        "2022年 有限責任監査法人トーマツに入所、青山学院大学 会計プロフェッション研究科修了（会計監査修士）",
+        "2023年～ 立命館アジア太平洋大学 非常勤講師（英語による会計学）",
+        "2025年～ 学校法人立命館 評議員",
+        "2026年～ エディコンサルティング合同会社 代表社員",
+        "2026年～ Luare Consultingと協業"
+      ]
+    },
+    "en": {
+      "name": "Jiajun Xu",
+      "qualification": "U.S. CPA (Washington), Certified Internal Auditor (CIA)",
+      "specialties": [
+        "J-SOX & internal control support",
+        "IT controls & IT governance",
+        "Internal audit & overseas subsidiary internal controls",
+        "ROIC management implementation"
+      ],
+      "bio": "At NEC, he worked on J-SOX assessments, IT general controls (ITGC) and IT application controls (ITAC). At Deloitte Touche Tohmatsu, he worked on financial audits, J-SOX implementation for overseas subsidiaries of Japanese companies and pre-IPO companies, internal audit, internal control documentation, ROIC management implementation and European sustainability disclosure (CSRD) support. He is currently a representative member of Edi Consulting LLC, working on internal controls and IT consulting, and teaches accounting in English as a part-time lecturer at Ritsumeikan Asia Pacific University.",
+      "career": [
+        "2016 — Graduated from Ritsumeikan Asia Pacific University, College of International Management; joined NEC",
+        "2020 — Transferred to the compliance promotion department; worked on J-SOX assessments",
+        "2022 — Joined Deloitte Touche Tohmatsu; completed the Graduate School of Professional Accountancy at Aoyama Gakuin University (Master of Accountancy and Auditing)",
+        "2023–present — Part-time lecturer at Ritsumeikan Asia Pacific University (accounting in English)",
+        "2025–present — Councilor of the Ritsumeikan Trust",
+        "2026–present — Representative member of Edi Consulting LLC",
+        "2026–present — Collaborating with Luare Consulting"
+      ]
+    },
+    "zh": {
+      "name": "徐 家駿",
+      "qualification": "美国注册会计师（华盛顿州）、国际注册内部审计师（CIA）",
+      "specialties": [
+        "J-SOX与内部控制支持",
+        "IT控制与IT治理",
+        "内部审计与海外子公司内部控制",
+        "ROIC经营管理导入支持"
+      ],
+      "bio": "曾在日本电气株式会社（NEC）负责J-SOX评价、IT一般控制（ITGC）及IT应用控制（ITAC）等工作。在德勤日本审计法人从事财务审计、日本企业海外子公司及拟上市企业J-SOX导入支持、内部审计、内部控制文档化支持、ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对。现任Edi Consulting合同会社代表成员，从事内部控制及IT咨询等业务，并在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学。",
+      "career": [
+        "2016年 毕业于立命馆亚洲太平洋大学国际经营学部，加入日本电气株式会社（NEC）",
+        "2020年 转入合规推进部门，从事J-SOX评价",
+        "2022年 加入德勤日本审计法人，修毕青山学院大学会计专业研究科课程（会计审计硕士）",
+        "2023年至今 立命馆亚洲太平洋大学兼职讲师（英语会计学）",
+        "2025年至今 学校法人立命馆评议员",
+        "2026年至今 Edi Consulting合同会社代表成员",
+        "2026年至今 与Luare Consulting开展协作"
+      ]
+    }
+  }
+};
+export const relatedServices: Record<string, string> = {nemoto:"/services/audit-assurance",shoji:"/services/ma-finance",matayoshi:"/services/internal-control",xu:"/services/internal-control"};
+export const relatedLabels: Record<Lang,string> = {ja:"関連サービスを見る",en:"View related services",zh:"查看相关服务"};
