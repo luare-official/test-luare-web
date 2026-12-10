@@ -204,7 +204,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he was admitted to the Japanese bar in 2017 and joined Dojima Law Office.\n\nHe earned an LL.M. in Chinese law at Renmin University of China Law School and trained at five law firms in Beijing, Shanghai and Shenzhen. During secondments to Bird & Bird ATMD and One Asia Lawyers in Singapore, he gained Southeast Asian corporate law experience, particularly serving Japanese businesses.\n\nHis practice includes contracts, M&A, compliance, employment law, personal data protection and overseas data protection laws, China- and Singapore-related legal matters, and commercial disputes.\n\nDrawing on a network of law and accounting firms across Greater China and ASEAN, he assists with overseas market entry and exit, local regulatory research and compliance reviews.\n\nHe works in Japanese, Chinese and English, and serves as an invited faculty member teaching judicial interpreting at Osaka University’s Graduate School of Humanities.",
       "career": [
-        "2017 — Admitted to the Japanese bar; joined Dojima Law Office",
+        "2017 — Admitted to the Japanese bar (70th class of Japan’s legal apprenticeship); joined Dojima Law Office",
         "Sep 2022–Jun 2024 — Trained at Ridra Law Firm, Global Law Firm and Bird & Bird (Beijing), Bourgeon Law Firm (Shanghai) and Shengtang Law Firm (Shenzhen)",
         "Aug 2024–Jul 2025 — Seconded to Bird & Bird ATMD and One Asia Lawyers in Singapore",
         "Aug 2025 — Returned to Dojima Law Office",
@@ -222,7 +222,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "毕业于大阪大学法学部，修毕京都大学法科大学院课程。2017年取得日本律师执业资格并加入堂岛法律事务所。\n\n在中国人民大学法学院取得中国法硕士学位（LL.M.），并在北京、上海、深圳五家律师事务所研修。曾派驻新加坡Bird & Bird ATMD及One Asia Lawyers，以日资企业为主要服务对象，积累东南亚企业法务经验。\n\n主要业务包括合同、并购、合规、劳动法、个人信息保护及境外数据保护法、中国及新加坡相关法律事务、商事争议。\n\n依托大中华区及东盟各国律师事务所与会计师事务所的合作网络，提供海外市场进入与退出、当地法规调查及合规审查等法律支持。\n\n以日语、中文及英语为工作语言，并担任大阪大学大学院人文学研究科特邀教员（司法口译）。",
       "career": [
-        "2017年 取得日本律师执业资格，加入堂岛法律事务所",
+        "2017年 取得日本律师执业资格（日本司法修习第70期），加入堂岛法律事务所",
         "2022年9月至2024年6月 在北京（立动律师事务所、环球律师事务所、Bird & Bird）、上海（博京律师事务所）、深圳（盛唐律师事务所）研修",
         "2024年8月至2025年7月 派驻新加坡Bird & Bird ATMD及One Asia Lawyers",
         "2025年8月 返回堂岛法律事务所",
@@ -288,14 +288,14 @@ export const xuMember = {
         "内部审计与海外子公司内部控制",
         "ROIC经营管理导入支持"
       ],
-      "bio": "毕业于立命馆亚洲太平洋大学国际经营学部，修毕青山学院大学会计专业研究科课程（会计审计硕士）。\n\n曾在日本电气株式会社（NEC）从事超级计算机业务战略及全球市场开拓支持。随后转入合规推进部门，负责J-SOX评价（公司层面控制、业务流程控制、IT一般控制（ITGC）、IT应用控制（ITAC）、子公司控制）、RPA导入对内部控制的影响评价及改进建议。\n\n在德勤日本审计法人的审计咨询事业部，从事依据日本《公司法》及《金融商品交易法》开展的财务审计、内部控制审计、集团审计及海外审计协调、日本企业海外子公司及拟上市企业的J-SOX导入支持、美国企业子公司的内部审计支持及内部控制文档化支持。此外，还拥有ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对等经验。\n\n现任Edi Consulting合同会社代表成员，从事内部控制支持、内部审计、IT治理、ROIC经营管理导入支持及IT咨询等业务。\n\n在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学，并担任学校法人立命馆评议员。",
+      "bio": "毕业于立命馆亚洲太平洋大学国际经营学部，修毕青山学院大学会计专业研究科课程（会计审计硕士）。\n\n曾在日本电气株式会社（NEC）从事超级计算机业务战略及全球市场开拓支持。随后转入合规推进部门，负责J-SOX评价（公司层面控制、业务流程控制、IT一般控制（ITGC）、IT应用控制（ITAC）、子公司控制）、RPA导入对内部控制的影响评价及改进建议。\n\n在德勤日本审计法人的审计咨询事业部，从事依据日本《公司法》及《金融商品交易法》开展的财务审计、内部控制审计、集团审计及海外审计协调、日本企业海外子公司及拟上市企业的J-SOX导入支持、美国企业子公司的内部审计支持及内部控制文档化支持。此外，还拥有ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对等经验。\n\n现任エディコンサルティング合同会社（Edi Consulting LLC）代表成员，从事内部控制支持、内部审计、IT治理、ROIC经营管理导入支持及IT咨询等业务。\n\n在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学，并担任学校法人立命馆评议员。",
       "career": [
         "2016年 毕业于立命馆亚洲太平洋大学国际经营学部，加入日本电气株式会社（NEC）",
         "2020年 转入合规推进部门，从事J-SOX评价",
         "2022年 加入德勤日本审计法人审计咨询事业部，修毕青山学院大学会计专业研究科课程（会计审计硕士）",
         "2023年 就任立命馆亚洲太平洋大学兼职讲师（英语会计学）",
         "2025年 就任学校法人立命馆评议员",
-        "2026年 就任Edi Consulting合同会社代表成员",
+        "2026年 就任エディコンサルティング合同会社（Edi Consulting LLC）代表成员",
         "2026年至今 与Luare Consulting开展协作"
       ]
     }

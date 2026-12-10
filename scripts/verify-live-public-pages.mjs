@@ -12,24 +12,31 @@ const paths=[
     return !/^draft:\s*true\b/m.test(text);
   }).map(f=>"/insights/"+f.slice(0,-3))
 ];
+// Check both URL forms, including nested Chinese pages and case pages.
+const allPaths=[...new Set([...paths,"/services/internal-control/overview","/cases/case-close","/cases/case-music","/cases/case-jsox","/cases/case-fpa","/zh/services","/zh/services/internal-control","/zh/services/accounting-management","/zh/services/finance-ops","/zh/services/global-finance","/zh/services/audit-assurance","/zh/services/ma-finance","/zh/cases","/zh/cases/case-close","/zh/cases/case-music","/zh/cases/case-jsox","/zh/cases/case-fpa","/zh/pricing","/zh/insights"])];
+const variants=allPaths.flatMap(path=>path==="/"?[path]:[path,path+"/"]);
 const checks={};
 async function once(path) {
   try{
     const response=await fetch(origin+path,{redirect:"follow",headers:{"cache-control":"no-cache","user-agent":"Luare-Consulting-ReadOnly-QA/1.0"},signal:AbortSignal.timeout(15000)});
     if(response.status!==200)return {ok:false,status:response.status,reason:"HTTP "+response.status};
     const html=await response.text();
-    if(path==="/"&&!html.includes("luare-hero-consulting-male-20261025.webp"))
+    const route=path.replace(/\/$/, "")||"/";
+    const resolved=new URL(response.url).pathname.replace(/\/$/, "")||"/";
+    if(resolved!==route)return {ok:false,status:200,reason:"unexpected redirect to "+response.url};
+    if(!/<html\b/i.test(html))return {ok:false,status:200,reason:"not HTML"};
+    if(route==="/"&&!html.includes("luare-hero-consulting-male-20261025.webp"))
       return {ok:false,status:200,reason:"old homepage revision (hero photo mismatch)"};
-    if(path==="/privacy"&&!html.includes("Formspree"))
+    if(route==="/privacy"&&!html.includes("Formspree"))
       return {ok:false,status:200,reason:"privacy page body mismatch"};
-    if((path==="/en/contact"||path==="/zh/contact"||path==="/contact")&&!html.includes('href="/privacy"'))
+    if((route==="/en/contact"||route==="/zh/contact"||route==="/contact")&&!html.includes('href="/privacy"'))
       return {ok:false,status:200,reason:"privacy form link missing"};
     return {ok:true,status:200};
   }catch(error){return {ok:false,status:null,reason:error.message||String(error)}}
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 for(let attempt=1;attempt<=4;attempt++){
- const pending=paths.filter(p=>!checks[p]?.ok);
+ const pending=variants.filter(p=>!checks[p]?.ok);
  if(!pending.length)break;
  const results=await Promise.all(pending.map(async path=>[path,await once(path)]));
  for(const [path,r] of results)checks[path]=r;
@@ -37,5 +44,5 @@ for(let attempt=1;attempt<=4;attempt++){
 }
 const failed=Object.entries(checks).filter(([,v])=>!v.ok);
 for(const [p,v] of Object.entries(checks))console.log((v.ok?"PASS ":"FAIL ")+p+" "+(v.status??"network_error")+(v.reason?" "+v.reason:""));
-console.log("Checked "+paths.length+" public GET endpoints; submitted 0 forms.");
+console.log("Checked "+variants.length+" public GET endpoints; submitted 0 forms.");
 if(failed.length)process.exitCode=1;
