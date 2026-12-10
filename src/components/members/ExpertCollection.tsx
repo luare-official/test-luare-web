@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { directoryOverrides, xuMember, relatedServices, relatedLabels } from "./DirectoryProfiles";
 
 export type Lang = "ja" | "en" | "zh";
 type Info = { name:string; qualification:string; specialties:string[]; bio:string; career:string[] };
@@ -372,7 +373,23 @@ const ui:Record<Lang,{heading:string;label:string;profile:string;spec:string;car
 
 export default function ExpertCollection({ lang, homepage = false }: {lang:Lang; homepage?:boolean}) {
   const c = ui[lang];
-  const visibleMembers = homepage ? [representative, ...members] : members;
+  // Keep homepage members and their profiles unchanged.
+  const directoryMembers: Member[] = [...members.map(person => ({
+    ...person,
+    info: Object.fromEntries((["ja", "en", "zh"] as Lang[]).map(l => [l, {
+      ...person.info[l], ...directoryOverrides[person.id]?.[l]
+    }])) as Record<Lang, Info>
+  })), xuMember];
+  const visibleMembers = homepage ? [representative, ...members] : directoryMembers;
+  const prefix = lang === "ja" ? "" : "/" + lang;
+  const personSchema = { "@context": "https://schema.org", "@graph": directoryMembers.map(person => ({
+    "@type": "Person",
+    "@id": "https://luare-consulting.com" + prefix + "/members#expert-name-" + person.id + "-" + lang,
+    name: person.info[lang].name,
+    alternateName: lang === "en" ? person.info.ja.name : person.roman,
+    image: "https://luare-consulting.com" + person.image,
+    knowsAbout: person.info[lang].specialties
+  })) };
   const dialogRefs = useRef<Record<string,HTMLDialogElement|null>>({});
   const triggerRefs = useRef<Record<string,HTMLButtonElement|null>>({});
   const open = (id:string) => {
@@ -393,6 +410,7 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
   const cardPhoto = (id:string) => id==="lu" ? {transform:"translateY(3%) scale(1.23)",transformOrigin:"center 15%"} : id==="matayoshi" ? {transform:"translateY(-15%) scale(1)", transformOrigin:"center center"} : id==="oh" ? {transform:"scale(1.25)",transformOrigin:"center 48%"} : undefined;
   const modalPhoto = (id:string) => id==="matayoshi" ? {objectPosition:"center 15%"} : id==="oh" ? {objectPosition:"center 13%"} : {objectPosition:"center 12%"};
   return <>
+    {!homepage && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(personSchema).replace(/</g, "\\u003c")}} />}
     <section id={homepage?"experts":"members"} aria-label={c.heading} className={homepage?"bg-[#EDF5FC] py-20 sm:py-24 lg:py-28":"bg-[#F5FAFE] py-14 sm:py-16 lg:py-20"}>
       <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
         {homepage && <header className="mb-9 sm:mb-11">
@@ -402,16 +420,16 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
         <div className={"grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 "+(homepage?"lg:grid-cols-5 lg:gap-5":"lg:grid-cols-4 lg:gap-6")}>
           {visibleMembers.map(person=>{
             const info=person.info[lang];
-            const qual=lang==="ja"&&person.id==="nemoto" ? ["公認会計士・税理士","米国公認会計士（ワシントン州）"] : lang==="ja"&&person.id==="lu" ? ["代表取締役","米国公認会計士（USCPA）"] : [info.qualification];
+            const qual=lang==="ja"&&person.id==="nemoto" ? ["公認会計士・税理士","米国公認会計士（ワシントン州）"] : lang==="ja"&&person.id==="lu" ? ["代表取締役","米国公認会計士（USCPA）"] : person.id==="xu" ? (lang==="ja" ? ["米国公認会計士（ワシントン州）","公認内部監査人（CIA）"] : lang==="en" ? ["U.S. CPA (Washington)","Certified Internal Auditor (CIA)"] : ["美国注册会计师（华盛顿州）","国际注册内部审计师（CIA）"]) : [info.qualification];
             return <article key={person.id} className="min-w-0">
                 <button type="button" ref={el=>{triggerRefs.current[person.id]=el;}}
                   aria-label={info.name+c.view} aria-haspopup="dialog" aria-controls={"expert-dialog-"+person.id}
                   onClick={()=>open(person.id)} data-expert={person.id}
                   className="group relative block w-full cursor-pointer overflow-hidden text-left focus-visible:outline focus-visible:outline-3 focus-visible:outline-[#1766A0] focus-visible:outline-offset-2">
                 <span className="relative block aspect-[.76] overflow-hidden" style={{backgroundColor:person.id==="matayoshi"?"#192238":person.photoBg}}>
-                  <Image src={person.image} alt="" fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 45vw, 280px" unoptimized
+                  <Image src={person.image} alt={homepage ? "" : info.name} fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 45vw, 280px" unoptimized
                     className="object-cover object-[center_15%] transition-[filter,transform] duration-300 group-hover:brightness-105"
-                    style={cardPhoto(person.id)}/>
+                    style={person.id==="xu" ? {objectPosition:"center 12%"} : cardPhoto(person.id)}/>
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#071A2B]/90 via-[#071A2B]/30 to-transparent"/>
                   
                   <span className="absolute bottom-4 left-3 right-9 z-10 block text-white sm:bottom-5 sm:left-5 sm:right-11">
@@ -455,6 +473,7 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
             <ol className="ml-1 border-l border-[#D4E7F3] pl-4 text-[12px] leading-[2] text-[#536477]">
               {info.career.map((item,i)=><li key={i} className="relative mb-3 last:mb-0 before:absolute before:-left-[21px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{item}</li>)}
             </ol>
+            {!homepage && relatedServices[person.id] && <a href={prefix + relatedServices[person.id]} className="mt-5 inline-block text-[12px] font-semibold text-[#1766A0] underline underline-offset-4">{relatedLabels[lang]}</a>}
           </div>
         </div>
       </dialog>;
