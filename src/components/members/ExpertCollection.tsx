@@ -469,7 +469,13 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.spec}</h3>
             <div className="flex flex-wrap gap-2">{info.specialties.map(s=><span key={s} className="border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[11px] leading-5 text-[#1766A0]">{s}</span>)}</div>
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.profile}</h3>
-            <p className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{info.bio}</p>
+            {person.id === "matayoshi" ? (
+              <div className="space-y-3">
+                {info.bio.split("\n\n").map((paragraph, i) => <p key={i} className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{paragraph}</p>)}
+              </div>
+            ) : (
+              <p className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{info.bio}</p>
+            )}
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.career}</h3>
             <ol className="ml-1 border-l border-[#D4E7F3] pl-4 text-[12px] leading-[2] text-[#536477]">
               {info.career.map((item,i)=><li key={i} className="relative mb-3 last:mb-0 before:absolute before:-left-[21px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{item}</li>)}

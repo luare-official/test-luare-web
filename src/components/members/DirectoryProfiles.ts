@@ -125,7 +125,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "決算・開示業務",
         "財務ガバナンス"
       ],
-      "bio": "大学卒業後、経済産業省に勤務。2008年に公認会計士試験に合格し、新日本有限責任監査法人（現 EY新日本有限責任監査法人）に入所。精密機器メーカーやJASDAQ上場製造業の監査主査を務め、J-SOX制度導入当初から内部統制評価（整備・運用評価）に従事。会計事務所で税務申告、株価算定（バリュエーション）を経験後、株式会社ビューティ花壇（現 株式会社ビューティカダンホールディングス、東証スタンダード市場上場）の財務経理部長として、決算・開示業務、新収益認識会計基準への対応、内部統制評価、監査法人対応を統括。取締役兼CFOとして財務戦略・ガバナンス強化を推進し、複数の関連会社の監査役・取締役も歴任。2024年に独立開業し、日本橋国際会計事務所に参画。2026年にJ-Bridge国際監査法人のパートナーに就任。",
+      "bio": "大学卒業後、経済産業省に勤務。2008年に公認会計士試験に合格し、新日本有限責任監査法人（現 EY新日本有限責任監査法人）に入所。精密機器メーカーやJASDAQ上場製造業の監査主査を務め、J-SOX制度導入当初から内部統制評価（整備・運用評価）に従事。\n\nその後、会計事務所で税務申告、株価算定（バリュエーション）を経験し、株式会社ビューティ花壇（現 株式会社ビューティカダンホールディングス、東証スタンダード市場上場）の財務経理部長として、決算・開示業務、新収益認識会計基準への対応、内部統制評価、監査法人対応を統括。\n\n2020年には同社にて取締役兼CFOとして財務戦略・ガバナンス強化を推進し、また複数の関連会社の監査役・取締役も歴任。上場企業の経営管理や財務ガバナンスに関して豊富な実績を有する。\n\n2024年に独立開業し、日本橋国際会計事務所に参画。2026年にJ-Bridge国際監査法人のパートナーに就任。",
       "career": [
         "経済産業省に勤務",
         "2008年 公認会計士試験合格、新日本有限責任監査法人に入所",
@@ -146,7 +146,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Financial closing & disclosure",
         "Financial governance"
       ],
-      "bio": "After graduating from university, he worked at Japan’s Ministry of Economy, Trade and Industry (METI). In 2008, he passed the Japanese CPA examination and joined ShinNihon Audit Corporation (now EY ShinNihon). He led audit engagements for precision equipment manufacturers and JASDAQ-listed manufacturers and worked on internal control design and operating effectiveness assessments from the early implementation of J-SOX. After gaining experience in tax filing and share valuation at an accounting firm, he became head of finance and accounting at Beauty Kadan Co., Ltd. (now Beauty Kadan Holdings, listed on the TSE Standard Market), overseeing financial closing, disclosure, implementation of new revenue recognition standards, internal control assessments and auditor coordination. As director and CFO, he advanced financial strategy and governance and held statutory auditor and director positions at several affiliated companies. In 2024, he established his own practice and joined Nihonbashi International Accounting Office. In 2026, he became a partner at J-Bridge International Audit Firm.",
+      "bio": "After graduating from university, he worked at Japan’s Ministry of Economy, Trade and Industry (METI). In 2008, he passed the Japanese CPA examination and joined ShinNihon Audit Corporation (now EY ShinNihon). He led audit engagements for precision equipment manufacturers and JASDAQ-listed manufacturers and worked on internal control design and operating effectiveness assessments from the early implementation of J-SOX.\n\nHe subsequently gained experience in tax filing and share valuation at an accounting firm and became head of finance and accounting at Beauty Kadan Co., Ltd. (now Beauty Kadan Holdings, listed on the TSE Standard Market), overseeing financial closing, disclosure, implementation of new revenue recognition standards, internal control assessments and auditor coordination.\n\nIn 2020, as director and CFO of the same company, he advanced financial strategy and strengthened governance. He also held statutory auditor and director positions at several affiliated companies. He has extensive experience in the management and financial governance of listed companies.\n\nIn 2024, he established his own practice and joined Nihonbashi International Accounting Office. In 2026, he became a partner at J-Bridge International Audit Firm.",
       "career": [
         "Worked at Japan’s Ministry of Economy, Trade and Industry (METI)",
         "2008 — Passed the Japanese CPA examination and joined ShinNihon Audit Corporation (now EY ShinNihon)",
@@ -167,7 +167,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "决算与信息披露",
         "财务治理"
       ],
-      "bio": "大学毕业后曾在日本经济产业省（METI）任职。2008年通过日本注册会计师考试，加入新日本有限责任审计法人（现EY新日本有限责任审计法人）。曾担任精密设备制造商及JASDAQ上市制造企业的审计项目负责人，自J-SOX制度实施初期即参与内部控制评价（设计与运行评价）。在会计事务所积累税务申报及股权估值经验后，担任株式会社ビューティ花壇（现株式会社ビューティカダンホールディングス，东京证券交易所标准市场上市公司）财务会计部部长，统筹决算、信息披露、新收入确认会计准则应对、内部控制评价及与审计法人沟通。担任董事兼CFO期间推动财务战略与治理强化，并历任多家关联公司监事及董事。2024年独立执业并加入日本桥国际会计事务所。2026年就任J-Bridge国际审计法人合伙人。",
+      "bio": "大学毕业后曾在日本经济产业省（METI）任职。2008年通过日本注册会计师考试，加入新日本有限责任审计法人（现EY新日本有限责任审计法人）。曾担任精密设备制造商及JASDAQ上市制造企业的审计项目负责人，自J-SOX制度实施初期即参与内部控制评价（设计与运行评价）。\n\n随后在会计事务所积累税务申报及股权估值经验，并担任株式会社ビューティ花壇（现株式会社ビューティカダンホールディングス，东京证券交易所标准市场上市公司）财务会计部部长，统筹决算、信息披露、新收入确认会计准则应对、内部控制评价及与审计法人沟通。\n\n2020年，在该公司担任董事兼CFO，推动财务战略与治理强化，并历任多家关联公司监事及董事。在上市公司经营管理及财务治理方面拥有丰富的实务经验。\n\n2024年独立执业并加入日本桥国际会计事务所。2026年就任J-Bridge国际审计法人合伙人。",
       "career": [
         "曾在日本经济产业省任职",
         "2008年 通过日本注册会计师考试，加入新日本有限责任审计法人",
