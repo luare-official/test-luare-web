@@ -373,14 +373,15 @@ const ui:Record<Lang,{heading:string;label:string;profile:string;spec:string;car
 
 export default function ExpertCollection({ lang, homepage = false }: {lang:Lang; homepage?:boolean}) {
   const c = ui[lang];
-  // Keep homepage members and their profiles unchanged.
-  const directoryMembers: Member[] = [...members.map(person => ({
+  // Share approved profiles between homepage and directory; Xu is directory-only.
+  const updatedMembers: Member[] = members.map(person => ({
     ...person,
     info: Object.fromEntries((["ja", "en", "zh"] as Lang[]).map(l => [l, {
       ...person.info[l], ...directoryOverrides[person.id]?.[l]
     }])) as Record<Lang, Info>
-  })), xuMember];
-  const visibleMembers = homepage ? [representative, ...members] : directoryMembers;
+  }));
+  const directoryMembers: Member[] = [...updatedMembers, xuMember];
+  const visibleMembers = homepage ? [representative, ...updatedMembers] : directoryMembers;
   const prefix = lang === "ja" ? "" : "/" + lang;
   const personSchema = { "@context": "https://schema.org", "@graph": directoryMembers.map(person => ({
     "@type": "Person",
