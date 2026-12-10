@@ -190,7 +190,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "個人情報保護・海外データ保護法",
         "契約・コンプライアンス"
       ],
-      "bio": "大阪大学法学部卒業、京都大学法科大学院修了。堂島法律事務所入所後、中国人民大学で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールの法律事務所への出向では、日系企業の企業法務を中心に東南アジア法務を経験。契約、M&A、コンプライアンス、労働法、個人情報保護法（海外データ保護法を含む）、中国・シンガポール法務、商事紛争を主な取扱分野とする。大阪大学大学院の招へい教員も務める。"
+      "bio": "大阪大学法学部卒業、京都大学法科大学院修了。2017年に弁護士登録し、堂島法律事務所に入所。中国人民大学法学院で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールではBird & Bird ATMDおよびOne Asia Lawyersに出向し、日系企業を中心とした東南アジアの企業法務を経験。契約、M&A、コンプライアンス、労働法、個人情報保護・海外データ保護法、中国・シンガポール法務、商事紛争を主な取扱分野とする。中華圏・ASEANの法律事務所や会計事務所とのネットワークを活用し、海外進出・撤退支援、現地法令調査、コンプライアンス確認等に対応。日本語・中国語（普通話）・英語で対応し、大阪大学大学院人文学研究科の招へい教員（司法通訳論）も務める。",
+      "career": [
+        "大阪大学法学部法学科卒業、京都大学法科大学院修了",
+        "2017年 弁護士登録（修習70期）、堂島法律事務所に入所",
+        "2022年9月～2024年6月 北京（立動法律事務所、環球法律事務所、Bird & Bird）、上海（博京法律事務所）、深圳（盛唐法律事務所）で研修",
+        "2024年6月 中国人民大学法学院 中国法修士（LL.M.）修了",
+        "2024年8月～2025年7月 Bird & Bird ATMD、One Asia Lawyers（シンガポール）に出向",
+        "2025年8月 堂島法律事務所に復帰",
+        "大阪大学大学院人文学研究科 招へい教員（司法通訳論）",
+        "第二東京弁護士会国際委員会委員、中国M&A協会（全联并购公会）会員",
+        "2026年～ Luare Consultingと協業"
+      ]
     },
     "en": {
       "specialties": [
@@ -199,7 +210,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Personal information protection & overseas data protection law",
         "Contracts & compliance"
       ],
-      "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he joined Dojima Law Office, earned an LL.M. in Chinese law at Renmin University of China, and trained at five law firms in Beijing, Shanghai and Shenzhen. During a secondment in Singapore, he gained Southeast Asian legal experience, focusing on corporate matters for Japanese companies. His practice covers contracts, M&A, compliance, employment law, personal information protection (including overseas data protection law), China and Singapore law, and commercial disputes. He also serves as an invited faculty member at an Osaka University graduate school."
+      "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he was admitted to the Japanese bar in 2017 and joined Dojima Law Office. He earned an LL.M. in Chinese law at Renmin University of China Law School and trained at five law firms in Beijing, Shanghai and Shenzhen. During secondments to Bird & Bird ATMD and One Asia Lawyers in Singapore, he gained Southeast Asian corporate law experience, particularly serving Japanese businesses. His practice includes contracts, M&A, compliance, employment law, personal data protection and overseas data protection laws, China- and Singapore-related legal matters, and commercial disputes. Drawing on a network of law and accounting firms across Greater China and ASEAN, he assists with overseas market entry and exit, local regulatory research and compliance reviews. He works in Japanese, Mandarin Chinese and English, and serves as an invited faculty member teaching judicial interpreting at Osaka University’s Graduate School of Humanities.",
+      "career": [
+        "Graduated from Osaka University Faculty of Law and Kyoto University Law School",
+        "2017 — Admitted to the Japanese bar; joined Dojima Law Office",
+        "Sep 2022–Jun 2024 — Trained at Ridra Law Firm, Global Law Firm and Bird & Bird (Beijing), Bourgeon Law Firm (Shanghai) and Shengtang Law Firm (Shenzhen)",
+        "Jun 2024 — Completed an LL.M. in Chinese law at Renmin University of China Law School",
+        "Aug 2024–Jul 2025 — Seconded to Bird & Bird ATMD and One Asia Lawyers in Singapore",
+        "Aug 2025 — Returned to Dojima Law Office",
+        "Invited faculty member (judicial interpreting), Graduate School of Humanities, Osaka University",
+        "Member of the International Committee of the Daini Tokyo Bar Association and the China Mergers & Acquisitions Association",
+        "2026–present — Collaborating with Luare Consulting"
+      ]
     },
     "zh": {
       "specialties": [
@@ -208,7 +230,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "个人信息保护与境外数据保护法",
         "合同与合规"
       ],
-      "bio": "毕业于大阪大学法学部并修毕京都大学法科大学院课程。加入堂岛法律事务所后，在中国人民大学取得中国法LL.M.学位，并在北京、上海、深圳五家律师事务所研修。派驻新加坡律师事务所期间，以日资企业法务为主，积累东南亚法律实务经验。主要业务包括合同、并购、合规、劳动法、个人信息保护（含境外数据保护法）、中国及新加坡法律、商事争议。同时担任大阪大学研究生院特邀教员。"
+      "bio": "毕业于大阪大学法学部，修毕京都大学法科大学院课程。2017年取得日本律师执业资格并加入堂岛法律事务所。在中国人民大学法学院取得中国法硕士学位（LL.M.），并在北京、上海、深圳五家律师事务所研修。曾派驻新加坡Bird & Bird ATMD及One Asia Lawyers，以日资企业为主要服务对象，积累东南亚企业法务经验。主要业务包括合同、并购、合规、劳动法、个人信息保护及境外数据保护法、中国及新加坡相关法律事务、商事争议。依托大中华区及东盟各国律师事务所与会计师事务所的合作网络，提供海外市场进入与退出、当地法规调查及合规审查等法律支持。可使用日语、中文（普通话）及英语开展业务，并担任大阪大学大学院人文学研究科特邀教员（司法口译）。",
+      "career": [
+        "毕业于大阪大学法学部法学科，修毕京都大学法科大学院课程",
+        "2017年 取得日本律师执业资格，加入堂岛法律事务所",
+        "2022年9月至2024年6月 在北京（立动律师事务所、环球律师事务所、Bird & Bird）、上海（博京律师事务所）、深圳（盛唐律师事务所）研修",
+        "2024年6月 获中国人民大学法学院中国法硕士学位（LL.M.）",
+        "2024年8月至2025年7月 派驻新加坡Bird & Bird ATMD及One Asia Lawyers",
+        "2025年8月 返回堂岛法律事务所",
+        "大阪大学大学院人文学研究科特邀教员（司法口译）",
+        "第二东京律师协会国际委员会委员、全联并购公会会员",
+        "2026年至今 与Luare Consulting开展协作"
+      ]
     }
   }
 };
