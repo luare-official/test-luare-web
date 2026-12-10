@@ -268,14 +268,14 @@ export const xuMember = {
         "Internal audit & overseas subsidiary internal controls",
         "ROIC management implementation"
       ],
-      "bio": "He graduated from the College of International Management at Ritsumeikan Asia Pacific University and completed the Graduate School of Professional Accountancy at Aoyama Gakuin University (Master of Accountancy and Auditing).\n\nAt NEC, he worked on supercomputer business strategy and global market development support. He subsequently joined the compliance promotion department, where he was responsible for J-SOX assessments (entity-level controls, business process controls, IT general controls (ITGC), IT application controls (ITAC), and subsidiary controls), assessment of the internal control impact of robotic process automation (RPA) implementation, and improvement recommendations.\n\nIn the audit advisory division at Deloitte Touche Tohmatsu, he worked on financial audits under Japan’s Companies Act and Financial Instruments and Exchange Act, internal control audits, group audits and overseas audit coordination, J-SOX implementation support for overseas subsidiaries of Japanese companies and pre-IPO companies, internal audit support for subsidiaries of U.S. companies, and internal control documentation. He also gained experience in ROIC management implementation and European sustainability reporting (CSRD) support.\n\nHe is currently a representative member of Edi Consulting LLC, working on internal control support, internal audit, IT governance, ROIC management implementation and IT consulting.\n\nHe teaches accounting in English as a part-time lecturer at Ritsumeikan Asia Pacific University and also serves as a councilor of the Ritsumeikan Trust.",
+      "bio": "He graduated from the College of International Management at Ritsumeikan Asia Pacific University and completed the Graduate School of Professional Accountancy at Aoyama Gakuin University (Master of Accountancy and Auditing).\n\nAt NEC, he worked on supercomputer business strategy and global market development support. He subsequently joined the compliance promotion department, where he was responsible for J-SOX assessments (entity-level controls, business process controls, IT general controls (ITGC), IT application controls (ITAC), and subsidiary controls), assessment of the internal control impact of robotic process automation (RPA) implementation, and improvement recommendations.\n\nIn the audit advisory division at Deloitte Touche Tohmatsu, he worked on financial audits under Japan’s Companies Act and Financial Instruments and Exchange Act, internal control audits, group audits and overseas audit coordination, J-SOX implementation support for overseas subsidiaries of Japanese companies and pre-IPO companies, internal audit support for subsidiaries of U.S. companies, and internal control documentation. He also gained experience in ROIC management implementation and European sustainability reporting (CSRD) support.\n\nHe is currently a representative member of Eddy Consulting LLC, working on internal control support, internal audit, IT governance, ROIC management implementation and IT consulting.\n\nHe teaches accounting in English as a part-time lecturer at Ritsumeikan Asia Pacific University and also serves as a councilor of the Ritsumeikan Trust.",
       "career": [
         "2016 — Graduated from Ritsumeikan Asia Pacific University, College of International Management; joined NEC",
         "2020 — Transferred to the compliance promotion department; worked on J-SOX assessments",
         "2022 — Joined the audit advisory division at Deloitte Touche Tohmatsu; completed the Graduate School of Professional Accountancy at Aoyama Gakuin University (Master of Accountancy and Auditing)",
         "2023 — Appointed part-time lecturer at Ritsumeikan Asia Pacific University (accounting in English)",
         "2025 — Appointed councilor of the Ritsumeikan Trust",
-        "2026 — Became representative member of Edi Consulting LLC",
+        "2026 — Became representative member of Eddy Consulting LLC",
         "2026–present — Collaborating with Luare Consulting"
       ]
     },
@@ -288,14 +288,14 @@ export const xuMember = {
         "内部审计与海外子公司内部控制",
         "ROIC经营管理导入支持"
       ],
-      "bio": "毕业于立命馆亚洲太平洋大学国际经营学部，修毕青山学院大学会计专业研究科课程（会计审计硕士）。\n\n曾在日本电气株式会社（NEC）从事超级计算机业务战略及全球市场开拓支持。随后转入合规推进部门，负责J-SOX评价（公司层面控制、业务流程控制、IT一般控制（ITGC）、IT应用控制（ITAC）、子公司控制）、RPA导入对内部控制的影响评价及改进建议。\n\n在德勤日本审计法人的审计咨询事业部，从事依据日本《公司法》及《金融商品交易法》开展的财务审计、内部控制审计、集团审计及海外审计协调、日本企业海外子公司及拟上市企业的J-SOX导入支持、美国企业子公司的内部审计支持及内部控制文档化支持。此外，还拥有ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对等经验。\n\n现任エディコンサルティング合同会社（Edi Consulting LLC）代表成员，从事内部控制支持、内部审计、IT治理、ROIC经营管理导入支持及IT咨询等业务。\n\n在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学，并担任学校法人立命馆评议员。",
+      "bio": "毕业于立命馆亚洲太平洋大学国际经营学部，修毕青山学院大学会计专业研究科课程（会计审计硕士）。\n\n曾在日本电气株式会社（NEC）从事超级计算机业务战略及全球市场开拓支持。随后转入合规推进部门，负责J-SOX评价（公司层面控制、业务流程控制、IT一般控制（ITGC）、IT应用控制（ITAC）、子公司控制）、RPA导入对内部控制的影响评价及改进建议。\n\n在德勤日本审计法人的审计咨询事业部，从事依据日本《公司法》及《金融商品交易法》开展的财务审计、内部控制审计、集团审计及海外审计协调、日本企业海外子公司及拟上市企业的J-SOX导入支持、美国企业子公司的内部审计支持及内部控制文档化支持。此外，还拥有ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对等经验。\n\n现任Eddy Consulting LLC代表成员，从事内部控制支持、内部审计、IT治理、ROIC经营管理导入支持及IT咨询等业务。\n\n在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学，并担任学校法人立命馆评议员。",
       "career": [
         "2016年 毕业于立命馆亚洲太平洋大学国际经营学部，加入日本电气株式会社（NEC）",
         "2020年 转入合规推进部门，从事J-SOX评价",
         "2022年 加入德勤日本审计法人审计咨询事业部，修毕青山学院大学会计专业研究科课程（会计审计硕士）",
         "2023年 就任立命馆亚洲太平洋大学兼职讲师（英语会计学）",
         "2025年 就任学校法人立命馆评议员",
-        "2026年 就任エディコンサルティング合同会社（Edi Consulting LLC）代表成员",
+        "2026年 就任Eddy Consulting LLC代表成员",
         "2026年至今 与Luare Consulting开展协作"
       ]
     }
