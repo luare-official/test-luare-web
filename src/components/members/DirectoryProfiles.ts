@@ -12,7 +12,6 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築などに従事。\n\n2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。\n\n2014年、シンガポール証券取引所（SGX）上場会社の財務最高責任者（CFO）に就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。\n\n現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
       "career": [
-        "東京大学工学部卒業",
         "2000年 三優監査法人（BDO International）に入所",
         "2004年 監査法人トーマツに入所",
         "2006年 根本公認会計士事務所を開業",
@@ -32,7 +31,6 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "A graduate of the Faculty of Engineering at the University of Tokyo, he worked on financial audits, audits of foreign-affiliated companies, IPO support, due diligence, internal control design and related activities at the BDO International Tokyo office and Deloitte Touche Tohmatsu.\n\nAfter establishing his own practice in 2006, he provided J-SOX support, financial consulting, corporate valuation and tax filing services to listed and unlisted companies.\n\nIn 2014, he became Chief Financial Officer (CFO) of a company listed on the Singapore Exchange (SGX). During four years in Singapore, he worked on financial disclosure, investor relations (IR) and internal control design.\n\nHe currently leads Nihonbashi International Accounting Office and serves as a representative partner of both its associated tax accountant corporation and J-Bridge International Audit Firm.",
       "career": [
-        "Graduated from the Faculty of Engineering, University of Tokyo",
         "2000 — Joined Sanyu Audit Corporation (BDO International)",
         "2004 — Joined Deloitte Touche Tohmatsu",
         "2006 — Established Nemoto CPA Office",
@@ -52,7 +50,6 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "毕业于东京大学工学部。曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、IPO支持、尽职调查和内部控制建设等工作。\n\n2006年独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。\n\n2014年，就任新加坡交易所（SGX）上市公司的首席财务官（CFO）。在新加坡工作四年期间，负责财务披露、投资者关系（IR）及内部控制建设。\n\n现任日本桥国际会计事务所代表、税理士法人日本桥国际会计事务所及J-Bridge国际审计法人的代表合伙人。",
       "career": [
-        "毕业于东京大学工学部",
         "2000年 加入三优审计法人（BDO International）",
         "2004年 加入德勤日本审计法人",
         "2006年 创立根本公认会计士事务所",
@@ -189,10 +186,8 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "大阪大学法学部卒業、京都大学法科大学院修了。2017年に弁護士登録し、堂島法律事務所に入所。\n\n中国人民大学法学院で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールではBird & Bird ATMDおよびOne Asia Lawyersに出向し、日系企業を中心とした東南アジアの企業法務を経験。\n\n契約、M&A、コンプライアンス、労働法、個人情報保護・海外データ保護法、中国・シンガポール法務、商事紛争を主な取扱分野とする。\n\n中華圏・ASEANの法律事務所や会計事務所とのネットワークを活用し、海外進出・撤退支援、現地法令調査、コンプライアンス確認等に対応。\n\n日本語・中国語・英語を使用言語とし、大阪大学大学院人文学研究科の招へい教員（司法通訳論）も務める。",
       "career": [
-        "大阪大学法学部法学科卒業、京都大学法科大学院修了",
         "2017年 弁護士登録（修習70期）、堂島法律事務所に入所",
         "2022年9月～2024年6月 北京（立動法律事務所、環球法律事務所、Bird & Bird）、上海（博京法律事務所）、深圳（盛唐法律事務所）で研修",
-        "2024年6月 中国人民大学法学院 中国法修士（LL.M.）修了",
         "2024年8月～2025年7月 Bird & Bird ATMD、One Asia Lawyers（シンガポール）に出向",
         "2025年8月 堂島法律事務所に復帰",
         "大阪大学大学院人文学研究科 招へい教員（司法通訳論）",
@@ -209,10 +204,8 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he was admitted to the Japanese bar in 2017 and joined Dojima Law Office.\n\nHe earned an LL.M. in Chinese law at Renmin University of China Law School and trained at five law firms in Beijing, Shanghai and Shenzhen. During secondments to Bird & Bird ATMD and One Asia Lawyers in Singapore, he gained Southeast Asian corporate law experience, particularly serving Japanese businesses.\n\nHis practice includes contracts, M&A, compliance, employment law, personal data protection and overseas data protection laws, China- and Singapore-related legal matters, and commercial disputes.\n\nDrawing on a network of law and accounting firms across Greater China and ASEAN, he assists with overseas market entry and exit, local regulatory research and compliance reviews.\n\nHe works in Japanese, Chinese and English, and serves as an invited faculty member teaching judicial interpreting at Osaka University’s Graduate School of Humanities.",
       "career": [
-        "Graduated from Osaka University Faculty of Law and Kyoto University Law School",
         "2017 — Admitted to the Japanese bar; joined Dojima Law Office",
         "Sep 2022–Jun 2024 — Trained at Ridra Law Firm, Global Law Firm and Bird & Bird (Beijing), Bourgeon Law Firm (Shanghai) and Shengtang Law Firm (Shenzhen)",
-        "Jun 2024 — Completed an LL.M. in Chinese law at Renmin University of China Law School",
         "Aug 2024–Jul 2025 — Seconded to Bird & Bird ATMD and One Asia Lawyers in Singapore",
         "Aug 2025 — Returned to Dojima Law Office",
         "Invited faculty member (judicial interpreting), Graduate School of Humanities, Osaka University",
@@ -229,10 +222,8 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
       ],
       "bio": "毕业于大阪大学法学部，修毕京都大学法科大学院课程。2017年取得日本律师执业资格并加入堂岛法律事务所。\n\n在中国人民大学法学院取得中国法硕士学位（LL.M.），并在北京、上海、深圳五家律师事务所研修。曾派驻新加坡Bird & Bird ATMD及One Asia Lawyers，以日资企业为主要服务对象，积累东南亚企业法务经验。\n\n主要业务包括合同、并购、合规、劳动法、个人信息保护及境外数据保护法、中国及新加坡相关法律事务、商事争议。\n\n依托大中华区及东盟各国律师事务所与会计师事务所的合作网络，提供海外市场进入与退出、当地法规调查及合规审查等法律支持。\n\n以日语、中文及英语为工作语言，并担任大阪大学大学院人文学研究科特邀教员（司法口译）。",
       "career": [
-        "毕业于大阪大学法学部法学科，修毕京都大学法科大学院课程",
         "2017年 取得日本律师执业资格，加入堂岛法律事务所",
         "2022年9月至2024年6月 在北京（立动律师事务所、环球律师事务所、Bird & Bird）、上海（博京律师事务所）、深圳（盛唐律师事务所）研修",
-        "2024年6月 获中国人民大学法学院中国法硕士学位（LL.M.）",
         "2024年8月至2025年7月 派驻新加坡Bird & Bird ATMD及One Asia Lawyers",
         "2025年8月 返回堂岛法律事务所",
         "大阪大学大学院人文学研究科特邀教员（司法口译）",
