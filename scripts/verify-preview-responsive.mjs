@@ -32,6 +32,63 @@ mkdirSync("qa-artifacts/draft-r5",{recursive:true});
 const failures=[];
 const record=(msg)=>{console.error("FAIL:",msg);failures.push(msg);};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+
+// Expert-directory regression checks. Local preview only; never publish or submit forms.
+const expertExpected=["nemoto","shoji","matayoshi","oh","xu"];
+const homeExpected=["lu","nemoto","shoji","matayoshi","oh"];
+const expertResults=[];
+for(const profile of profiles){
+ for(const locale of ["","/en","/zh"]){
+  const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
+  const label=(locale.slice(1)||"ja")+"-"+profile.label;
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto(root+(locale||"/"),{waitUntil:"networkidle",timeout:45000});
+   const home=await page.locator("#experts button[data-expert]").evaluateAll(els=>els.map(el=>el.dataset.expert));
+   if(JSON.stringify(home)!==JSON.stringify(homeExpected)||await page.locator("#expert-dialog-xu").count())record("Expert homepage regression "+label+" "+JSON.stringify(home));
+   const response=await page.goto(root+locale+"/members",{waitUntil:"networkidle",timeout:45000});
+   if(!response||!response.ok())throw Error("directory HTTP "+response?.status());
+   const source=await response.text();
+   const ids=await page.locator("#members button[data-expert]").evaluateAll(els=>els.map(el=>el.dataset.expert));
+   if(JSON.stringify(ids)!==JSON.stringify(expertExpected))record("Expert directory count/order "+label+" "+JSON.stringify(ids));
+   const seo=await page.evaluate(()=>{
+    const ld=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{try{const p=JSON.parse(n.textContent);return p["@graph"]||[p]}catch{return []}});
+    return {title:document.title,description:document.querySelector('meta[name="description"]')?.content,canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(n=>n.hreflang),persons:ld.filter(x=>x["@type"]==="Person").map(x=>x["@id"]),width:document.documentElement.scrollWidth,viewport:innerWidth};
+   });
+   if(!seo.title||!seo.description||seo.canonical!=="https://luare-consulting.com"+locale+"/members"||!["ja","en","zh-CN"].every(l=>seo.alternates.includes(l))||seo.persons.length!==5||!seo.persons.some(id=>id.includes("expert-name-xu-")))record("Expert SEO metadata/schema "+label+" "+JSON.stringify(seo));
+   if(seo.width>seo.viewport+3)record("Expert directory overflow "+label);
+   if(!source.includes('id="expert-dialog-xu"')||!source.includes("Jiajun Xu")||!source.includes("ITGC")||!source.includes("ROIC"))record("Expert content absent from initial HTML "+label);
+   for(const id of expertExpected){
+    const trigger=page.locator("#members button[data-expert="+id+"]");
+    await trigger.scrollIntoViewIfNeeded();
+    const cardImage=trigger.locator("img");
+    await cardImage.evaluate(async img=>{await img.decode()});
+    if(!await cardImage.getAttribute("alt"))record("Expert card alt missing "+label+" "+id);
+    await trigger.click();
+    const dialog=page.locator("#expert-dialog-"+id);
+    await dialog.waitFor({state:"visible"});
+    if(!await dialog.evaluate(el=>el.open))record("Expert dialog did not open "+label+" "+id);
+    await dialog.locator("img").evaluate(async img=>{await img.decode()});
+    const info=await dialog.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,photo:el.querySelector("img")?.getBoundingClientRect().width,tags:el.querySelectorAll("h3+div>span").length,career:el.querySelectorAll("ol>li").length,text:el.textContent,links:[...el.querySelectorAll("a")].map(a=>a.getAttribute("href"))}));
+    if(info.scrollWidth>info.width+3||info.tags!==4||!info.career||!info.photo)record("Expert dialog layout/content "+label+" "+id+" "+JSON.stringify(info));
+    if(id==="xu"&&(!info.text.includes("CIA")||!info.text.includes("2016")||!info.text.includes("ROIC")||info.career!==7))record("Xu approved content mismatch "+label);
+    for(const href of info.links){if(href?.startsWith("/")){const rr=await page.request.get(root+href);if(!rr.ok())record("Expert service link HTTP "+label+" "+href+" "+rr.status())}}
+    if(id==="xu")await page.screenshot({path:"qa-artifacts/draft-r5/members-xu-"+label+".png",animations:"disabled"});
+    await dialog.locator("button").first().click();
+    await dialog.waitFor({state:"hidden"});
+   }
+   await page.evaluate(()=>scrollTo(0,0));
+   await page.screenshot({path:"qa-artifacts/draft-r5/members-"+label+".png",fullPage:true,animations:"disabled"});
+   if(errors.length)record("Expert browser errors "+label+" "+errors.join(";"));
+   expertResults.push({label,home,ids,seo,errors});
+   console.log("EXPERT QA",label,JSON.stringify({home,ids,seo,errors}));
+  }catch(e){record("Expert QA exception "+label+" "+String(e));}
+  finally{await page.close();}
+ }
+}
+writeFileSync("qa-artifacts/draft-r5/members-qa.json",JSON.stringify({results:expertResults,failures:[...failures]},null,2));
+
 for(const profile of profiles){
  const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
  for(const p of pages){
