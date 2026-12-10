@@ -17,8 +17,6 @@ jobs:
           cache: npm
       - name: Install project dependencies
         run: npm ci
-      - name: Repository lint (no deploy)
-        run: npm run lint
       - name: Static build - no deploy
         run: npm run build
       - name: Install Playwright and Chromium
@@ -33,6 +31,9 @@ jobs:
         run: node scripts/verify-preview-responsive.mjs
       - name: Click-through every unique internal link and key interactive controls
         run: node scripts/verify-clickable-navigation.mjs
+      - name: Repository lint (no deploy; preserve result)
+        if: always()
+        run: npm run lint
       - name: Upload draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
