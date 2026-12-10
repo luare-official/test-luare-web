@@ -10,7 +10,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS・国際会計",
         "企業価値評価・バリュエーション"
       ],
-      "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築などに従事する。\n\n2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。\n\n2014年、シンガポール証券取引所（SGX）上場のAccordia Golf Trustの運営会社であるAccordia Golf Trust Management Pte. Ltd.のCFOに就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。\n\n現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
+      "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築などに従事。\n\n2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。\n\n2014年、シンガポール証券取引所（SGX）上場のAccordia Golf Trustの運営会社であるAccordia Golf Trust Management Pte. Ltd.のCFOに就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。\n\n現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
       "career": [
         "東京大学工学部卒業",
         "2000年 三優監査法人（BDO International）に入所",
