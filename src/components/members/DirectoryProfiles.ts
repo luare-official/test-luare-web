@@ -39,7 +39,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子会社設立・管理",
         "新規事業開発"
       ],
-      "bio": "ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用した新規事業開発とグローバル展開を推進し、事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当。その後、MUFGの経営企画部にて、フィンテック分野のクロスボーダーM&A、新規事業を担当。現在は、複数の事業会社の事業戦略構築と実行を支援。",
+      "bio": "早稲田大学卒業。ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用し、デジタル技術を取り込んだ新規事業開発とそのグローバル展開を推進。事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当し、買収先企業の取締役として経営にも関与。その後、MUFGの経営企画部にて、フィンテック分野のクロスボーダーM&A、新規事業を担当。現在は、複数の事業会社の事業戦略構築と実行を支援。",
       "career": [
         "2002年 ブリヂストンに入社",
         "2010年 普利司通（中国）投資有限公司に派遣、販売会社の総経理を務める",
@@ -56,7 +56,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Overseas subsidiary establishment & management",
         "New business development"
       ],
-      "bio": "During more than 20 years at Bridgestone, he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. He led new business development and global expansion through M&A involving UK and Australian companies, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). He subsequently worked in MUFG’s Corporate Planning Department, focusing on cross-border M&A in fintech and new business initiatives. He now supports multiple operating companies in developing and executing business strategies.",
+      "bio": "A graduate of Waseda University, he spent more than 20 years at Bridgestone, where he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. Through M&A involving UK and Australian companies, he led the development and global expansion of new businesses incorporating digital technology, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). He also participated in the management of acquired companies as a director. He subsequently worked in MUFG’s Corporate Planning Department, focusing on cross-border M&A in fintech and new business initiatives. He now supports multiple operating companies in developing and executing business strategies.",
       "career": [
         "2002 — Joined Bridgestone",
         "2010 — Assigned to Bridgestone (China) Investment Co., Ltd.; served as general manager of a sales company",
@@ -73,7 +73,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子公司设立与管理",
         "新业务开发"
       ],
-      "bio": "在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过英国和澳大利亚企业并购推动新业务开发与全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI）。随后，在MUFG经营企划部负责金融科技领域的跨境并购及新业务。目前为多家实体经营企业提供业务战略制定与执行支持。",
+      "bio": "毕业于早稻田大学。在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过对英国和澳大利亚企业的并购，引入数字技术，推动新业务开发及其全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI），并以被收购企业董事的身份参与经营管理。随后，在MUFG经营企划部负责金融科技领域的跨境并购及新业务。目前为多家实体经营企业提供业务战略制定与执行支持。",
       "career": [
         "2002年 加入普利司通",
         "2010年 派驻普利司通（中国）投资有限公司，担任销售公司总经理",
