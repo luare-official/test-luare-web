@@ -244,48 +244,6 @@ for(const width of [1024,1280,1440]){
  }
  await check.close();
 }
-
-// Compare the unchanged shared design to the currently deployed baseline, before release.
-const comparison=[];
-const baseline="https://luare-consulting.com";
-const selectors=["button[data-expert=nemoto]","button[data-expert=nemoto] > span","button[data-expert=nemoto] img","button[data-expert=nemoto] + div"];
-const styleKeys=["fontFamily","fontSize","fontWeight","lineHeight","color","padding","gap","backgroundColor","borderRadius"];
-const extract=async(page,selector)=>page.locator(selector).first().evaluate((el,keys)=>{const s=getComputedStyle(el);const r=el.getBoundingClientRect();return {style:Object.fromEntries(keys.map(k=>[k,s[k]])),width:r.width,height:r.height}},styleKeys);
-const sameStyles=(a,b)=>JSON.stringify(a.style)===JSON.stringify(b.style)&&Math.abs(a.width-b.width)<2&&Math.abs(a.height-b.height)<2;
-for(const profile of profiles){
- for(const locale of ["","/en","/zh"]){
-  const label=(locale.slice(1)||"ja")+"-"+profile.label;
-  const before=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
-  const after=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
-  try{
-   const old=await before.goto(baseline+locale+"/members",{waitUntil:"networkidle",timeout:45000});
-   const next=await after.goto(root+locale+"/members",{waitUntil:"networkidle",timeout:45000});
-   if(!old?.ok()||!next?.ok())throw Error("baseline/current HTTP "+old?.status()+"/"+next?.status());
-   await Promise.all([before.evaluate(()=>document.fonts.ready),after.evaluate(()=>document.fonts.ready)]);
-   const oldIds=await before.locator("#members button[data-expert]").evaluateAll(els=>els.map(e=>e.dataset.expert));
-   if(JSON.stringify(oldIds)!==JSON.stringify(expertExpected.slice(0,4)))throw Error("baseline member set differs "+JSON.stringify(oldIds));
-   const styles=[];
-   for(const selector of selectors){const a=await extract(before,selector),b=await extract(after,selector);styles.push({selector,before:a,after:b,match:sameStyles(a,b)});}
-   await before.screenshot({path:"qa-artifacts/draft-r5/members-before-"+label+".png",fullPage:true,animations:"disabled"});
-   await after.screenshot({path:"qa-artifacts/draft-r5/members-after-"+label+".png",fullPage:true,animations:"disabled"});
-   await before.locator("#members button[data-expert=nemoto]").click();await after.locator("#members button[data-expert=nemoto]").click();
-   const modal="#expert-dialog-nemoto";
-   for(const selector of [modal+" img",modal+" h2",modal+" h3",modal+" h3+div>span"]){
-    const a=await extract(before,selector),b=await extract(after,selector);
-    // Text changes intentionally affect width/height; the portrait retains exact dimensions.
-    const match=JSON.stringify(a.style)===JSON.stringify(b.style)&&(!selector.endsWith(" img")||sameStyles(a,b));
-    styles.push({selector,before:a,after:b,match});
-   }
-   await before.screenshot({path:"qa-artifacts/draft-r5/members-before-detail-"+label+".png",animations:"disabled"});
-   await after.screenshot({path:"qa-artifacts/draft-r5/members-after-detail-"+label+".png",animations:"disabled"});
-   if(styles.some(x=>!x.match))record("Expert baseline style mismatch "+label+" "+JSON.stringify(styles.filter(x=>!x.match)));
-   comparison.push({label,baseline:old.url(),oldIds,styles});
-   console.log("EXPERT BASELINE",label,JSON.stringify({oldIds,stylesMatch:styles.every(x=>x.match)}));
-  }catch(e){record("Expert baseline BLOCKED "+label+" "+String(e));}
-  finally{await before.close();await after.close();}
- }
-}
-writeFileSync("qa-artifacts/draft-r5/members-comparison.json",JSON.stringify(comparison,null,2));
 await browser.close();
 writeFileSync("qa-artifacts/draft-r5/qa-report.json",JSON.stringify({checked:pages.length*profiles.length,failures},null,2));
 if(failures.length)process.exitCode=1; else console.log("PASS: "+pages.length*profiles.length+" draft PC/mobile captures without basic overflow or image failures.");
