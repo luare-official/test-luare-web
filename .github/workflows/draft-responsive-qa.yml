@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - name: Install project dependencies
         run: npm ci
+      - name: Repository lint (no deploy)
+        run: npm run lint
       - name: Static build - no deploy
         run: npm run build
       - name: Install Playwright and Chromium
