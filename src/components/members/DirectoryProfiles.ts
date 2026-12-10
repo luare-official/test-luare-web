@@ -10,7 +10,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS・国際会計",
         "企業価値評価・バリュエーション"
       ],
-      "bio": "BDO International東京事務所および監査法人トーマツにて会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築を経験。独立開業後は上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などを提供。シンガポール証券取引所（SGX）上場企業のCFOに就任し、4年間のシンガポール駐在中に決算開示、IR、内部統制構築に従事。日本橋国際会計事務所の代表、J-Bridge国際監査法人の代表社員を務める。"
+      "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築を経験。2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。2014年、シンガポール証券取引所（SGX）上場のAccordia Golf Trustの運営会社であるAccordia Golf Trust Management Pte. Ltd.のCFOに就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
+      "career": [
+        "東京大学工学部卒業",
+        "2000年 三優監査法人（BDO International）に入所",
+        "2004年 監査法人トーマツに入所",
+        "2006年 根本公認会計士事務所を開業",
+        "2014年 Accordia Golf Trust Management Pte. Ltd.（SGX上場のAccordia Golf Trustの運営会社）のCFOに就任",
+        "2019年 日本橋国際会計事務所を開設",
+        "2023年 税理士法人 日本橋国際会計事務所を設立、代表社員に就任",
+        "2024年 J-Bridge国際監査法人の代表社員に就任",
+        "2026年～ Luare Consultingと協業"
+      ]
     },
     "en": {
       "specialties": [
@@ -19,7 +30,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS & international accounting",
         "Corporate valuation"
       ],
-      "bio": "At the BDO International Tokyo office and Deloitte Touche Tohmatsu, he gained experience in financial audits, audits of foreign-affiliated companies, IPO support, due diligence and internal control design. After establishing his own practice, he provided J-SOX support, financial consulting, valuation and tax filing services to listed and unlisted companies. He became CFO of an SGX-listed company and worked on financial disclosure, investor relations and internal control design during four years in Singapore. He leads Nihonbashi International Accounting Office and serves as a representative partner of J-Bridge International Audit Firm."
+      "bio": "A graduate of the Faculty of Engineering at the University of Tokyo, he gained experience in financial audits, audits of foreign-affiliated companies, IPO support, due diligence and internal control design at the BDO International Tokyo office and Deloitte Touche Tohmatsu. After establishing his own practice in 2006, he provided J-SOX support, financial consulting, corporate valuation and tax filing services to listed and unlisted companies. In 2014, he became CFO of Accordia Golf Trust Management Pte. Ltd., the trustee-manager of Accordia Golf Trust, which was listed on the Singapore Exchange (SGX). During four years in Singapore, he worked on financial disclosure, investor relations (IR) and internal control design. He currently leads Nihonbashi International Accounting Office and serves as a representative partner of both its associated tax accountant corporation and J-Bridge International Audit Firm.",
+      "career": [
+        "Graduated from the Faculty of Engineering, University of Tokyo",
+        "2000 — Joined Sanyu Audit Corporation (BDO International)",
+        "2004 — Joined Deloitte Touche Tohmatsu",
+        "2006 — Established Nemoto CPA Office",
+        "2014 — Became CFO of Accordia Golf Trust Management Pte. Ltd., trustee-manager of SGX-listed Accordia Golf Trust",
+        "2019 — Established Nihonbashi International Accounting Office",
+        "2023 — Established the Nihonbashi International Accounting Office tax accountant corporation and became a representative partner",
+        "2024 — Became representative partner at J-Bridge International Audit Firm",
+        "2026–present — Collaborating with Luare Consulting"
+      ]
     },
     "zh": {
       "specialties": [
@@ -28,7 +50,18 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS与国际会计",
         "企业估值"
       ],
-      "bio": "曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、上市支持、尽职调查和内部控制建设。独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。曾任新加坡交易所（SGX）上市公司CFO，在新加坡驻任四年期间从事财务披露、投资者关系及内部控制建设。现任日本桥国际会计事务所代表及J-Bridge国际审计法人代表合伙人。"
+      "bio": "毕业于东京大学工学部。曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、IPO支持、尽职调查和内部控制建设。2006年独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。2014年，就任新加坡交易所（SGX）上市的Accordia Golf Trust的受托管理公司Accordia Golf Trust Management Pte. Ltd.的首席财务官（CFO）。在新加坡工作四年期间，负责财务披露、投资者关系（IR）及内部控制建设。现任日本桥国际会计事务所代表、税理士法人日本桥国际会计事务所及J-Bridge国际审计法人的代表合伙人。",
+      "career": [
+        "毕业于东京大学工学部",
+        "2000年 加入三优审计法人（BDO International）",
+        "2004年 加入德勤日本审计法人",
+        "2006年 创立根本公认会计士事务所",
+        "2014年 就任Accordia Golf Trust Management Pte. Ltd.（SGX上市的Accordia Golf Trust的受托管理公司）首席财务官（CFO）",
+        "2019年 创立日本桥国际会计事务所",
+        "2023年 设立税理士法人日本桥国际会计事务所并就任代表合伙人",
+        "2024年 就任J-Bridge国际审计法人代表合伙人",
+        "2026年至今 与Luare Consulting开展协作"
+      ]
     }
   },
   "shoji": {
