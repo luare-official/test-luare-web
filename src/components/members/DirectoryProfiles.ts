@@ -10,7 +10,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS・国際会計",
         "企業価値評価・バリュエーション"
       ],
-      "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築を経験。2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。2014年、シンガポール証券取引所（SGX）上場のAccordia Golf Trustの運営会社であるAccordia Golf Trust Management Pte. Ltd.のCFOに就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
+      "bio": "東京大学工学部卒業。BDO International東京事務所および監査法人トーマツにて、会計監査、外資系企業の監査、IPO支援、デューデリジェンス、内部統制構築を経験。\n\n2006年の独立開業後は、上場・非上場企業に対し、J-SOX対応、財務コンサルティング、企業価値算定、税務申告などのサービスを提供。\n\n2014年、シンガポール証券取引所（SGX）上場のAccordia Golf Trustの運営会社であるAccordia Golf Trust Management Pte. Ltd.のCFOに就任。4年間のシンガポール滞在中に決算開示、IR（投資家向け広報）、内部統制構築に従事。\n\n現在は、日本橋国際会計事務所の代表、税理士法人 日本橋国際会計事務所およびJ-Bridge国際監査法人の代表社員を務める。",
       "career": [
         "東京大学工学部卒業",
         "2000年 三優監査法人（BDO International）に入所",
@@ -30,7 +30,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS & international accounting",
         "Corporate valuation"
       ],
-      "bio": "A graduate of the Faculty of Engineering at the University of Tokyo, he gained experience in financial audits, audits of foreign-affiliated companies, IPO support, due diligence and internal control design at the BDO International Tokyo office and Deloitte Touche Tohmatsu. After establishing his own practice in 2006, he provided J-SOX support, financial consulting, corporate valuation and tax filing services to listed and unlisted companies. In 2014, he became CFO of Accordia Golf Trust Management Pte. Ltd., the trustee-manager of Accordia Golf Trust, which was listed on the Singapore Exchange (SGX). During four years in Singapore, he worked on financial disclosure, investor relations (IR) and internal control design. He currently leads Nihonbashi International Accounting Office and serves as a representative partner of both its associated tax accountant corporation and J-Bridge International Audit Firm.",
+      "bio": "A graduate of the Faculty of Engineering at the University of Tokyo, he gained experience in financial audits, audits of foreign-affiliated companies, IPO support, due diligence and internal control design at the BDO International Tokyo office and Deloitte Touche Tohmatsu.\n\nAfter establishing his own practice in 2006, he provided J-SOX support, financial consulting, corporate valuation and tax filing services to listed and unlisted companies.\n\nIn 2014, he became CFO of Accordia Golf Trust Management Pte. Ltd., the trustee-manager of Accordia Golf Trust, which was listed on the Singapore Exchange (SGX). During four years in Singapore, he worked on financial disclosure, investor relations (IR) and internal control design.\n\nHe currently leads Nihonbashi International Accounting Office and serves as a representative partner of both its associated tax accountant corporation and J-Bridge International Audit Firm.",
       "career": [
         "Graduated from the Faculty of Engineering, University of Tokyo",
         "2000 — Joined Sanyu Audit Corporation (BDO International)",
@@ -50,7 +50,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "IFRS与国际会计",
         "企业估值"
       ],
-      "bio": "毕业于东京大学工学部。曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、IPO支持、尽职调查和内部控制建设。2006年独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。2014年，就任新加坡交易所（SGX）上市的Accordia Golf Trust的受托管理公司Accordia Golf Trust Management Pte. Ltd.的首席财务官（CFO）。在新加坡工作四年期间，负责财务披露、投资者关系（IR）及内部控制建设。现任日本桥国际会计事务所代表、税理士法人日本桥国际会计事务所及J-Bridge国际审计法人的代表合伙人。",
+      "bio": "毕业于东京大学工学部。曾在BDO International东京事务所及德勤日本审计法人从事财务审计、外资企业审计、IPO支持、尽职调查和内部控制建设。\n\n2006年独立执业后，为上市及非上市企业提供J-SOX支持、财务咨询、企业估值和税务申报等服务。\n\n2014年，就任新加坡交易所（SGX）上市的Accordia Golf Trust的受托管理公司Accordia Golf Trust Management Pte. Ltd.的首席财务官（CFO）。在新加坡工作四年期间，负责财务披露、投资者关系（IR）及内部控制建设。\n\n现任日本桥国际会计事务所代表、税理士法人日本桥国际会计事务所及J-Bridge国际审计法人的代表合伙人。",
       "career": [
         "毕业于东京大学工学部",
         "2000年 加入三优审计法人（BDO International）",
@@ -72,7 +72,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子会社設立・管理",
         "新規事業開発"
       ],
-      "bio": "早稲田大学卒業。ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。英国・豪州企業のM&Aを活用し、デジタル技術を取り込んだ新規事業開発とそのグローバル展開を推進。事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当し、買収先企業の取締役として経営にも関与。その後、MUFGの経営企画部にて、フィンテック分野のクロスボーダーM&A、新規事業を担当。現在は、複数の事業会社の事業戦略構築と実行を支援。",
+      "bio": "早稲田大学卒業。ブリヂストンで20年以上、海外営業、海外子会社設立、事業管理に従事。上海に4年間駐在し、販売会社の総経理を務める。\n\n英国・豪州企業のM&Aを活用し、デジタル技術を取り込んだ新規事業開発とそのグローバル展開を推進。事業戦略・M&A戦略の策定から買収候補の選定、交渉、クロージング、PMI（買収後の統合）まで責任者として担当し、買収先企業の取締役として経営にも関与。\n\nその後、MUFGの経営企画部にて、フィンテック分野のクロスボーダーM&A、新規事業を担当。\n\n現在は、複数の事業会社の事業戦略構築と実行を支援。",
       "career": [
         "2002年 ブリヂストンに入社",
         "2010年 普利司通（中国）投資有限公司に派遣、販売会社の総経理を務める",
@@ -89,7 +89,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Overseas subsidiary establishment & management",
         "New business development"
       ],
-      "bio": "A graduate of Waseda University, he spent more than 20 years at Bridgestone, where he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company. Through M&A involving UK and Australian companies, he led the development and global expansion of new businesses incorporating digital technology, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). He also participated in the management of acquired companies as a director. He subsequently worked in MUFG’s Corporate Planning Department, focusing on cross-border M&A in fintech and new business initiatives. He now supports multiple operating companies in developing and executing business strategies.",
+      "bio": "A graduate of Waseda University, he spent more than 20 years at Bridgestone, where he worked in international sales, overseas subsidiary establishment and business management, including four years in Shanghai as general manager of a sales company.\n\nThrough M&A involving UK and Australian companies, he led the development and global expansion of new businesses incorporating digital technology, overseeing business and M&A strategy, target selection, negotiations, closing and post-merger integration (PMI). He also participated in the management of acquired companies as a director.\n\nHe subsequently worked in MUFG’s Corporate Planning Department, focusing on cross-border M&A in fintech and new business initiatives.\n\nHe now supports multiple operating companies in developing and executing business strategies.",
       "career": [
         "2002 — Joined Bridgestone",
         "2010 — Assigned to Bridgestone (China) Investment Co., Ltd.; served as general manager of a sales company",
@@ -106,7 +106,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "海外子公司设立与管理",
         "新业务开发"
       ],
-      "bio": "毕业于早稻田大学。在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。通过对英国和澳大利亚企业的并购，引入数字技术，推动新业务开发及其全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI），并以被收购企业董事的身份参与经营管理。随后，在MUFG经营企划部负责金融科技领域的跨境并购及新业务。目前为多家实体经营企业提供业务战略制定与执行支持。",
+      "bio": "毕业于早稻田大学。在普利司通工作逾20年，从事海外销售、海外子公司设立和业务管理，曾驻上海四年并担任销售公司总经理。\n\n通过对英国和澳大利亚企业的并购，引入数字技术，推动新业务开发及其全球拓展，负责业务及并购战略、标的筛选、谈判、交割和并购后整合（PMI），并以被收购企业董事的身份参与经营管理。\n\n随后，在MUFG经营企划部负责金融科技领域的跨境并购及新业务。\n\n目前为多家实体经营企业提供业务战略制定与执行支持。",
       "career": [
         "2002年 加入普利司通",
         "2010年 派驻普利司通（中国）投资有限公司，担任销售公司总经理",
@@ -190,7 +190,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "個人情報保護・海外データ保護法",
         "契約・コンプライアンス"
       ],
-      "bio": "大阪大学法学部卒業、京都大学法科大学院修了。2017年に弁護士登録し、堂島法律事務所に入所。中国人民大学法学院で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールではBird & Bird ATMDおよびOne Asia Lawyersに出向し、日系企業を中心とした東南アジアの企業法務を経験。契約、M&A、コンプライアンス、労働法、個人情報保護・海外データ保護法、中国・シンガポール法務、商事紛争を主な取扱分野とする。中華圏・ASEANの法律事務所や会計事務所とのネットワークを活用し、海外進出・撤退支援、現地法令調査、コンプライアンス確認等に対応。日本語・中国語（普通話）・英語で対応し、大阪大学大学院人文学研究科の招へい教員（司法通訳論）も務める。",
+      "bio": "大阪大学法学部卒業、京都大学法科大学院修了。2017年に弁護士登録し、堂島法律事務所に入所。\n\n中国人民大学法学院で中国法の修士号（LL.M.）を取得し、北京・上海・深圳の法律事務所5か所で研修。シンガポールではBird & Bird ATMDおよびOne Asia Lawyersに出向し、日系企業を中心とした東南アジアの企業法務を経験。\n\n契約、M&A、コンプライアンス、労働法、個人情報保護・海外データ保護法、中国・シンガポール法務、商事紛争を主な取扱分野とする。\n\n中華圏・ASEANの法律事務所や会計事務所とのネットワークを活用し、海外進出・撤退支援、現地法令調査、コンプライアンス確認等に対応。\n\n日本語・中国語（普通話）・英語で対応し、大阪大学大学院人文学研究科の招へい教員（司法通訳論）も務める。",
       "career": [
         "大阪大学法学部法学科卒業、京都大学法科大学院修了",
         "2017年 弁護士登録（修習70期）、堂島法律事務所に入所",
@@ -210,7 +210,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Personal information protection & overseas data protection law",
         "Contracts & compliance"
       ],
-      "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he was admitted to the Japanese bar in 2017 and joined Dojima Law Office. He earned an LL.M. in Chinese law at Renmin University of China Law School and trained at five law firms in Beijing, Shanghai and Shenzhen. During secondments to Bird & Bird ATMD and One Asia Lawyers in Singapore, he gained Southeast Asian corporate law experience, particularly serving Japanese businesses. His practice includes contracts, M&A, compliance, employment law, personal data protection and overseas data protection laws, China- and Singapore-related legal matters, and commercial disputes. Drawing on a network of law and accounting firms across Greater China and ASEAN, he assists with overseas market entry and exit, local regulatory research and compliance reviews. He works in Japanese, Mandarin Chinese and English, and serves as an invited faculty member teaching judicial interpreting at Osaka University’s Graduate School of Humanities.",
+      "bio": "A graduate of Osaka University Faculty of Law and Kyoto University Law School, he was admitted to the Japanese bar in 2017 and joined Dojima Law Office.\n\nHe earned an LL.M. in Chinese law at Renmin University of China Law School and trained at five law firms in Beijing, Shanghai and Shenzhen. During secondments to Bird & Bird ATMD and One Asia Lawyers in Singapore, he gained Southeast Asian corporate law experience, particularly serving Japanese businesses.\n\nHis practice includes contracts, M&A, compliance, employment law, personal data protection and overseas data protection laws, China- and Singapore-related legal matters, and commercial disputes.\n\nDrawing on a network of law and accounting firms across Greater China and ASEAN, he assists with overseas market entry and exit, local regulatory research and compliance reviews.\n\nHe works in Japanese, Mandarin Chinese and English, and serves as an invited faculty member teaching judicial interpreting at Osaka University’s Graduate School of Humanities.",
       "career": [
         "Graduated from Osaka University Faculty of Law and Kyoto University Law School",
         "2017 — Admitted to the Japanese bar; joined Dojima Law Office",
@@ -230,7 +230,7 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "个人信息保护与境外数据保护法",
         "合同与合规"
       ],
-      "bio": "毕业于大阪大学法学部，修毕京都大学法科大学院课程。2017年取得日本律师执业资格并加入堂岛法律事务所。在中国人民大学法学院取得中国法硕士学位（LL.M.），并在北京、上海、深圳五家律师事务所研修。曾派驻新加坡Bird & Bird ATMD及One Asia Lawyers，以日资企业为主要服务对象，积累东南亚企业法务经验。主要业务包括合同、并购、合规、劳动法、个人信息保护及境外数据保护法、中国及新加坡相关法律事务、商事争议。依托大中华区及东盟各国律师事务所与会计师事务所的合作网络，提供海外市场进入与退出、当地法规调查及合规审查等法律支持。可使用日语、中文（普通话）及英语开展业务，并担任大阪大学大学院人文学研究科特邀教员（司法口译）。",
+      "bio": "毕业于大阪大学法学部，修毕京都大学法科大学院课程。2017年取得日本律师执业资格并加入堂岛法律事务所。\n\n在中国人民大学法学院取得中国法硕士学位（LL.M.），并在北京、上海、深圳五家律师事务所研修。曾派驻新加坡Bird & Bird ATMD及One Asia Lawyers，以日资企业为主要服务对象，积累东南亚企业法务经验。\n\n主要业务包括合同、并购、合规、劳动法、个人信息保护及境外数据保护法、中国及新加坡相关法律事务、商事争议。\n\n依托大中华区及东盟各国律师事务所与会计师事务所的合作网络，提供海外市场进入与退出、当地法规调查及合规审查等法律支持。\n\n可使用日语、中文（普通话）及英语开展业务，并担任大阪大学大学院人文学研究科特邀教员（司法口译）。",
       "career": [
         "毕业于大阪大学法学部法学科，修毕京都大学法科大学院课程",
         "2017年 取得日本律师执业资格，加入堂岛法律事务所",
@@ -260,7 +260,7 @@ export const xuMember = {
         "内部監査・海外子会社の内部統制",
         "ROIC経営導入支援"
       ],
-      "bio": "日本電気株式会社（NEC）でJ-SOX評価、IT全般統制（ITGC）、ITアプリケーション統制（ITAC）などを担当。有限責任監査法人トーマツでは会計監査、日本企業の海外子会社・IPO準備企業のJ-SOX導入支援、内部監査、内部統制の文書化支援、ROIC経営導入支援、欧州サステナビリティ開示（CSRD）対応に従事。現在はエディコンサルティング合同会社の代表社員として内部統制・ITコンサルティング等を手がける。立命館アジア太平洋大学で英語による会計学の非常勤講師を務める。",
+      "bio": "日本電気株式会社（NEC）でJ-SOX評価、IT全般統制（ITGC）、ITアプリケーション統制（ITAC）などを担当。\n\n有限責任監査法人トーマツでは会計監査、日本企業の海外子会社・IPO準備企業のJ-SOX導入支援、内部監査、内部統制の文書化支援、ROIC経営導入支援、欧州サステナビリティ開示（CSRD）対応に従事。\n\n現在はエディコンサルティング合同会社の代表社員として内部統制・ITコンサルティング等を手がける。立命館アジア太平洋大学で英語による会計学の非常勤講師を務める。",
       "career": [
         "2016年 立命館アジア太平洋大学 国際経営学部卒業、日本電気株式会社（NEC）に入社",
         "2020年 同社コンプライアンス推進部に異動、J-SOX評価に従事",
@@ -280,7 +280,7 @@ export const xuMember = {
         "Internal audit & overseas subsidiary internal controls",
         "ROIC management implementation"
       ],
-      "bio": "At NEC, he worked on J-SOX assessments, IT general controls (ITGC) and IT application controls (ITAC). At Deloitte Touche Tohmatsu, he worked on financial audits, J-SOX implementation for overseas subsidiaries of Japanese companies and pre-IPO companies, internal audit, internal control documentation, ROIC management implementation and European sustainability disclosure (CSRD) support. He is currently a representative member of Edi Consulting LLC, working on internal controls and IT consulting, and teaches accounting in English as a part-time lecturer at Ritsumeikan Asia Pacific University.",
+      "bio": "At NEC, he worked on J-SOX assessments, IT general controls (ITGC) and IT application controls (ITAC).\n\nAt Deloitte Touche Tohmatsu, he worked on financial audits, J-SOX implementation for overseas subsidiaries of Japanese companies and pre-IPO companies, internal audit, internal control documentation, ROIC management implementation and European sustainability disclosure (CSRD) support.\n\nHe is currently a representative member of Edi Consulting LLC, working on internal controls and IT consulting, and teaches accounting in English as a part-time lecturer at Ritsumeikan Asia Pacific University.",
       "career": [
         "2016 — Graduated from Ritsumeikan Asia Pacific University, College of International Management; joined NEC",
         "2020 — Transferred to the compliance promotion department; worked on J-SOX assessments",
@@ -300,7 +300,7 @@ export const xuMember = {
         "内部审计与海外子公司内部控制",
         "ROIC经营管理导入支持"
       ],
-      "bio": "曾在日本电气株式会社（NEC）负责J-SOX评价、IT一般控制（ITGC）及IT应用控制（ITAC）等工作。在德勤日本审计法人从事财务审计、日本企业海外子公司及拟上市企业J-SOX导入支持、内部审计、内部控制文档化支持、ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对。现任Edi Consulting合同会社代表成员，从事内部控制及IT咨询等业务，并在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学。",
+      "bio": "曾在日本电气株式会社（NEC）负责J-SOX评价、IT一般控制（ITGC）及IT应用控制（ITAC）等工作。\n\n在德勤日本审计法人从事财务审计、日本企业海外子公司及拟上市企业J-SOX导入支持、内部审计、内部控制文档化支持、ROIC经营管理导入支持及欧洲可持续发展信息披露（CSRD）应对。\n\n现任Edi Consulting合同会社代表成员，从事内部控制及IT咨询等业务，并在立命馆亚洲太平洋大学担任兼职讲师，以英语教授会计学。",
       "career": [
         "2016年 毕业于立命馆亚洲太平洋大学国际经营学部，加入日本电气株式会社（NEC）",
         "2020年 转入合规推进部门，从事J-SOX评价",

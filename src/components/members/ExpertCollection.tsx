@@ -292,7 +292,7 @@ const representative:Member = {
         "IFRS・国際会計",
         "経理財務管理"
       ],
-      "bio": "オーストラリアで経営学士号を取得後、日系上場専門商社および米国系大手製造企業の日本法人でグローバル経理実務を経験。KPMGあずさ監査法人での会計アドバイザリー、三菱UFJモルガン・スタンレー証券の投資銀行部門、米国系会計事務所を経てLuare Consultingを設立。",
+      "bio": "オーストラリアで経営学士号を取得後、日系上場専門商社および米国系大手製造企業の日本法人でグローバル経理実務を経験。\n\nKPMGあずさ監査法人での会計アドバイザリー、三菱UFJモルガン・スタンレー証券の投資銀行部門、米国系会計事務所を経てLuare Consultingを設立。",
       "career": [
         "オーストラリアにて経営学士号を取得",
         "2015～2018年 日系上場専門商社・米国系大手製造企業にてグローバル経理実務に従事",
@@ -310,7 +310,7 @@ const representative:Member = {
         "IFRS & international accounting",
         "Accounting & financial management"
       ],
-      "bio": "After earning a business degree in Australia, he gained international accounting experience at a listed Japanese trading company and the Japanese subsidiary of a major U.S. manufacturer. He then worked in accounting advisory at KPMG AZSA, followed by Mitsubishi UFJ Morgan Stanley Securities' investment banking division and a U.S.-affiliated accounting firm, before establishing Luare Consulting.",
+      "bio": "After earning a business degree in Australia, he gained international accounting experience at a listed Japanese trading company and the Japanese subsidiary of a major U.S. manufacturer.\n\nHe then worked in accounting advisory at KPMG AZSA, followed by Mitsubishi UFJ Morgan Stanley Securities' investment banking division and a U.S.-affiliated accounting firm, before establishing Luare Consulting.",
       "career": [
         "Earned a bachelor's degree in business in Australia",
         "2015–2018 — Worked in global accounting at a listed Japanese trading company and a major U.S. manufacturer",
@@ -328,7 +328,7 @@ const representative:Member = {
         "IFRS与国际会计",
         "财务会计管理"
       ],
-      "bio": "在澳大利亚取得商学学士学位后，曾在日本上市专业商社及美国大型制造企业日本分公司积累国际会计实务经验。随后在毕马威KPMG Azsa审计法人提供会计咨询服务，并在三菱UFJ摩根士丹利证券投资银行部及美资会计事务所任职，之后创立Luare Consulting。",
+      "bio": "在澳大利亚取得商学学士学位后，曾在日本上市专业商社及美国大型制造企业日本分公司积累国际会计实务经验。\n\n随后在毕马威KPMG Azsa审计法人提供会计咨询服务，并在三菱UFJ摩根士丹利证券投资银行部及美资会计事务所任职，之后创立Luare Consulting。",
       "career": [
         "在澳大利亚取得商学学士学位",
         "2015～2018年 在日本上市专业商社及美国大型制造企业从事国际财务会计实务",
@@ -469,13 +469,9 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.spec}</h3>
             <div className="flex flex-wrap gap-2">{info.specialties.map(s=><span key={s} className="border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[11px] leading-5 text-[#1766A0]">{s}</span>)}</div>
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.profile}</h3>
-            {person.id === "matayoshi" ? (
-              <div className="space-y-3">
-                {info.bio.split("\n\n").map((paragraph, i) => <p key={i} className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{paragraph}</p>)}
-              </div>
-            ) : (
-              <p className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{info.bio}</p>
-            )}
+            <div className="space-y-3">
+              {info.bio.split("\n\n").map((paragraph, i) => <p key={i} className="text-[12px] leading-[2.1] text-[#536477] sm:text-[13px]">{paragraph}</p>)}
+            </div>
             <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">{c.career}</h3>
             <ol className="ml-1 border-l border-[#D4E7F3] pl-4 text-[12px] leading-[2] text-[#536477]">
               {info.career.map((item,i)=><li key={i} className="relative mb-3 last:mb-0 before:absolute before:-left-[21px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{item}</li>)}
