@@ -125,7 +125,19 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "決算・開示業務",
         "財務ガバナンス"
       ],
-      "bio": "新日本有限責任監査法人（現 EY新日本有限責任監査法人）で上場製造業の会計監査、J-SOX制度導入当初の内部統制評価（整備・運用評価）を担当。会計事務所で税務申告、株価算定を経験後、東証上場企業の財務経理部長として決算・開示、新収益認識会計基準への対応、内部統制評価、監査法人対応を統括。取締役兼CFOとして財務戦略・ガバナンス強化を推進し、関連会社の監査役・取締役も歴任。2024年に日本橋国際会計事務所に参画。"
+      "bio": "大学卒業後、経済産業省に勤務。2008年に公認会計士試験に合格し、新日本有限責任監査法人（現 EY新日本有限責任監査法人）に入所。精密機器メーカーやJASDAQ上場製造業の監査主査を務め、J-SOX制度導入当初から内部統制評価（整備・運用評価）に従事。会計事務所で税務申告、株価算定（バリュエーション）を経験後、株式会社ビューティ花壇（現 株式会社ビューティカダンホールディングス、東証スタンダード市場上場）の財務経理部長として、決算・開示業務、新収益認識会計基準への対応、内部統制評価、監査法人対応を統括。取締役兼CFOとして財務戦略・ガバナンス強化を推進し、複数の関連会社の監査役・取締役も歴任。2024年に独立開業し、日本橋国際会計事務所に参画。2026年にJ-Bridge国際監査法人のパートナーに就任。",
+      "career": [
+        "経済産業省に勤務",
+        "2008年 公認会計士試験合格、新日本有限責任監査法人に入所",
+        "2011年 公認会計士登録",
+        "2015年 よつば綜合事務所に入所",
+        "2016年 株式会社ビューティ花壇の財務経理部長に就任",
+        "2020年 同社の取締役兼CFOに就任",
+        "2024年 又吉公認会計士事務所を開業、日本橋国際会計事務所に参画",
+        "2025年 税理士登録",
+        "2026年 J-Bridge国際監査法人のパートナーに就任",
+        "2026年～ Luare Consultingと協業"
+      ]
     },
     "en": {
       "specialties": [
@@ -134,7 +146,19 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "Financial closing & disclosure",
         "Financial governance"
       ],
-      "bio": "At ShinNihon Audit Corporation (now EY ShinNihon), he worked on financial audits of listed manufacturers and J-SOX design and operating effectiveness assessments when the system was introduced. After experience in tax filing and share valuation at an accounting firm, he oversaw closing, disclosure, implementation of new revenue recognition standards, internal control assessments and auditor coordination as head of finance and accounting at a TSE-listed company. As director and CFO, he advanced financial strategy and governance and held auditor and director positions at affiliated companies. He joined Nihonbashi International Accounting Office in 2024."
+      "bio": "After graduating from university, he worked at Japan’s Ministry of Economy, Trade and Industry (METI). In 2008, he passed the Japanese CPA examination and joined ShinNihon Audit Corporation (now EY ShinNihon). He led audit engagements for precision equipment manufacturers and JASDAQ-listed manufacturers and worked on internal control design and operating effectiveness assessments from the early implementation of J-SOX. After gaining experience in tax filing and share valuation at an accounting firm, he became head of finance and accounting at Beauty Kadan Co., Ltd. (now Beauty Kadan Holdings, listed on the TSE Standard Market), overseeing financial closing, disclosure, implementation of new revenue recognition standards, internal control assessments and auditor coordination. As director and CFO, he advanced financial strategy and governance and held statutory auditor and director positions at several affiliated companies. In 2024, he established his own practice and joined Nihonbashi International Accounting Office. In 2026, he became a partner at J-Bridge International Audit Firm.",
+      "career": [
+        "Worked at Japan’s Ministry of Economy, Trade and Industry (METI)",
+        "2008 — Passed the Japanese CPA examination and joined ShinNihon Audit Corporation (now EY ShinNihon)",
+        "2011 — Registered as a Japanese CPA",
+        "2015 — Joined Yotsuba General Office",
+        "2016 — Became head of finance and accounting at Beauty Kadan Co., Ltd.",
+        "2020 — Became director and CFO of that company",
+        "2024 — Established Matayoshi CPA Office and joined Nihonbashi International Accounting Office",
+        "2025 — Registered as a licensed tax accountant",
+        "2026 — Became partner at J-Bridge International Audit Firm",
+        "2026–present — Collaborating with Luare Consulting"
+      ]
     },
     "zh": {
       "specialties": [
@@ -143,7 +167,19 @@ export const directoryOverrides: Record<string, Record<Lang, DirectoryInfo>> = {
         "决算与信息披露",
         "财务治理"
       ],
-      "bio": "曾在新日本审计法人（现EY新日本）负责上市制造企业财务审计及J-SOX制度实施初期的内部控制评价（设计与运行评价）。在会计事务所积累税务申报、股权估值经验后，担任东京证券交易所上市公司财务会计负责人，统筹决算、信息披露、新收入确认会计准则应对、内部控制评价及与审计法人沟通。担任董事兼CFO期间推动财务战略与治理强化，并历任关联公司监事、董事。2024年加入日本桥国际会计事务所。"
+      "bio": "大学毕业后曾在日本经济产业省（METI）任职。2008年通过日本注册会计师考试，加入新日本有限责任审计法人（现EY新日本有限责任审计法人）。曾担任精密设备制造商及JASDAQ上市制造企业的审计项目负责人，自J-SOX制度实施初期即参与内部控制评价（设计与运行评价）。在会计事务所积累税务申报及股权估值经验后，担任株式会社ビューティ花壇（现株式会社ビューティカダンホールディングス，东京证券交易所标准市场上市公司）财务会计部部长，统筹决算、信息披露、新收入确认会计准则应对、内部控制评价及与审计法人沟通。担任董事兼CFO期间推动财务战略与治理强化，并历任多家关联公司监事及董事。2024年独立执业并加入日本桥国际会计事务所。2026年就任J-Bridge国际审计法人合伙人。",
+      "career": [
+        "曾在日本经济产业省任职",
+        "2008年 通过日本注册会计师考试，加入新日本有限责任审计法人",
+        "2011年 注册为日本注册会计师",
+        "2015年 加入よつば綜合事務所",
+        "2016年 就任株式会社ビューティ花壇财务会计部部长",
+        "2020年 就任该公司董事兼CFO",
+        "2024年 创立又吉公认会计士事务所并加入日本桥国际会计事务所",
+        "2025年 注册为日本税理士",
+        "2026年 就任J-Bridge国际审计法人合伙人",
+        "2026年至今 与Luare Consulting开展协作"
+      ]
     }
   },
   "oh": {
