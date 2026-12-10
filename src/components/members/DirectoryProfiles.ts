@@ -187,5 +187,3 @@ export const xuMember = {
     }
   }
 };
-export const relatedServices: Record<string, string> = {nemoto:"/services/audit-assurance",shoji:"/services/ma-finance",matayoshi:"/services/internal-control",xu:"/services/internal-control"};
-export const relatedLabels: Record<Lang,string> = {ja:"関連サービスを見る",en:"View related services",zh:"查看相关服务"};

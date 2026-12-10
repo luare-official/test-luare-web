@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { directoryOverrides, xuMember, relatedServices, relatedLabels } from "./DirectoryProfiles";
+import { directoryOverrides, xuMember } from "./DirectoryProfiles";
 
 export type Lang = "ja" | "en" | "zh";
 type Info = { name:string; qualification:string; specialties:string[]; bio:string; career:string[] };
@@ -473,7 +473,6 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
             <ol className="ml-1 border-l border-[#D4E7F3] pl-4 text-[12px] leading-[2] text-[#536477]">
               {info.career.map((item,i)=><li key={i} className="relative mb-3 last:mb-0 before:absolute before:-left-[21px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{item}</li>)}
             </ol>
-            {!homepage && relatedServices[person.id] && <a href={prefix + relatedServices[person.id]} className="mt-5 inline-block text-[12px] font-semibold text-[#1766A0] underline underline-offset-4">{relatedLabels[lang]}</a>}
           </div>
         </div>
       </dialog>;
