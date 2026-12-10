@@ -65,7 +65,7 @@ for(const v of views){
    // Verify the four approved experts open directly from the homepage or expert page.
    if(["/","/members","/en","/en/members","/zh","/zh/members"].includes(path)) {
      const expected=path.startsWith("/en")?"Collaborating with Luare Consulting":path.startsWith("/zh")?"Luare Consulting开展协作":"Luare Consultingと協業";
-     for(const id of ["nemoto","shoji","matayoshi","oh"]) {
+     for(const id of ["nemoto","shoji","matayoshi","oh",...(path.endsWith("/members")?["xu"]:[])]) {
        const trigger=page.locator('button[data-expert="'+id+'"]');
        const dialog=page.locator('#expert-dialog-'+id);
        if(await trigger.count()!==1||await dialog.count()!==1) {
@@ -82,6 +82,7 @@ for(const v of views){
    if(["/","/en","/zh"].includes(path)) {
      const cards=page.locator('[data-expert]');
      if(await cards.count()!==5)failures.push(v.name+" "+path+" homepage expert card count must be five");
+     if(await page.locator('button[data-expert="xu"],#expert-dialog-xu').count()!==0)failures.push(v.name+" "+path+" Xu must not be present on homepage");
      if(await cards.count()>0 && await cards.first().getAttribute('data-expert')!=="lu")failures.push(v.name+" "+path+" representative not first");
      const trigger=page.locator('button[data-expert="lu"]');
      const dialog=page.locator('#expert-dialog-lu');
@@ -133,8 +134,9 @@ for(const v of views){
      }
    }
    if(["/members","/en/members","/zh/members"].includes(path)) {
-     if(await page.locator('button[data-expert]').count()!==4)
-       failures.push(v.name+" "+path+" independent expert directory should retain four cards");
+     const ids=await page.locator('button[data-expert]').evaluateAll(els=>els.map(el=>el.getAttribute("data-expert")));
+     if(JSON.stringify(ids)!==JSON.stringify(["nemoto","shoji","matayoshi","oh","xu"]))
+       failures.push(v.name+" "+path+" independent expert directory must show the five approved members");
    }
    await page.screenshot({path:join(out,label+"-"+v.name+".png"),fullPage:true,animations:"disabled"});
   }catch(e){failures.push(v.name+" "+path+" exception "+String(e).slice(0,160));}
