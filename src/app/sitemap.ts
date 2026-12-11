@@ -77,7 +77,8 @@ const publicPaths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Explicitly scope additions to existing public article candidates; both review gates must permit indexing.
-  const approvedArticleSlugs = ["china-japan-market-entry", "governance-overseas-subsidiaries"];
+  // No explicit per-article publication approval has been located.
+  const approvedArticleSlugs: string[] = [];
   const jp = getAllPosts().filter(p => !p.review && approvedArticleSlugs.includes(p.slug));
   const zh = zhArticles.filter(p => !p.review && approvedArticleSlugs.includes(p.slug));
   const paths = [...publicPaths, ...jp.map(p => "/insights/" + p.slug), ...zh.map(p => "/zh/insights/" + p.slug)];

@@ -39,7 +39,7 @@ if(existsSync(filenameSitemap)){
   for(const suffix of ["/cases","/cases/case-close","/cases/case-music","/cases/case-jsox","/cases/case-fpa"]){
     check(xmlUrls.includes(origin + suffix), "Approved case page missing from sitemap: " + suffix);
   }
-  const articleCandidates = ["china-japan-market-entry", "governance-overseas-subsidiaries"];
+  const articleCandidates = []; // Add only with recorded publication approval.
   for (const u of xmlUrls.filter(u => /\/(?:en\/|zh\/)?insights\//.test(u))) {
     check(articleCandidates.some(slug => u === origin + "/insights/" + slug || u === origin + "/zh/insights/" + slug), "Review/unapproved article in sitemap: " + u);
   }
@@ -52,6 +52,26 @@ if(existsSync(filenameSitemap)){
     check(!tags(h,"meta").some(t=>/^(robots|googlebot|bingbot)$/i.test(t.name||"")&&/noindex|nofollow/i.test(t.content||"")), "Index restriction in sitemap: "+u);
     check(/<h1\b/i.test(h)||path==="/about"||path.endsWith("/about"), "No H1 in static HTML: "+u);
   }
+  // Require crawlable inbound links for sitemap pages. Existing BPO exception is
+  // explicitly deferred (2026-12-11) until its business policy is approved.
+  const sitemapPaths = new Set(xmlUrls.map(u => new URL(u).pathname.replace(/\/$/, "") || "/"));
+  const inbound = new Map([...sitemapPaths].map(p => [p, new Set()]));
+  for (const src of sitemapPaths) {
+    for (const a of tags(readPage(src), "a")) {
+      if (!a.href || /(?:^|\s)nofollow(?:\s|$)/i.test(a.rel || "")) continue;
+      try {
+        const u = new URL(a.href.replace(/&amp;/g, "&"), origin + src);
+        const target = u.pathname.replace(/\/$/, "") || "/";
+        if (u.origin === origin && target !== src && inbound.has(target)) inbound.get(target).add(src);
+      } catch { /* Non-URL links cannot establish crawl discovery. */ }
+    }
+  }
+  for (const [target, sources] of inbound) {
+    if (target === "/" || target === "/bpo" || target === "/services/internal-control") continue;
+    check(sources.size > 0, "Orphan sitemap URL: " + target);
+  }
+  console.log("NOTE: /bpo existing orphan exception; retain unchanged until BPO business policy approval.");
+  console.log("NOTE: /services/internal-control existing orphan legacy LP, retain pending separate route/advertising review.");
   for (const group of groups) for (const path of group) {
     const h = readPage(path); const links = tags(h,"link").filter(t=>t.rel==="alternate"&&t.hreflang);
     const expected = {"x-default":origin+group[0],ja:origin+group[0],en:origin+group[1],"zh-CN":origin+group[2]};
