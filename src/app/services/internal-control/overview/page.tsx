@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -8,7 +9,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "内部統制・J-SOX・内部監査 | Luare Consulting",
   description: "内部統制・J-SOX構築、3点セット作成・更新、整備・運用評価、内部監査、内部統制研修。実務に根付く内部統制を支援。",
-  alternates: { canonical: "https://luare-consulting.com/services/internal-control/overview" },
+  alternates: seoAlternates("/services/internal-control/overview"),
 };
 
 const support = [
@@ -20,8 +21,10 @@ const support = [
 ];
 
 export default function InternalControlServicePage() {
+  const service = { "@context": "https://schema.org", "@type": "Service", name: "内部統制・J-SOX・内部監査", url: "https://luare-consulting.com/services/internal-control/overview", provider: { "@id": "https://luare-consulting.com/#organization" } };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service).replace(/</g, "\\u003c") }} />
       <Navbar solid />
       <main className="flex-1 bg-white pt-20 text-[#0B3158]">
         <header className="border-b border-[#CBD5E1] bg-[#EDF5FC]">

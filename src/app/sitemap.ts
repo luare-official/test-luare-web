@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/posts";
+import { zhArticles } from "@/lib/zhSite";
 
 // Required for Next.js static export (GitHub Pages).
 export const dynamic = "force-static";
@@ -74,7 +76,12 @@ const publicPaths = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPaths.map((path) => ({
+  // Explicitly scope additions to existing public article candidates; both review gates must permit indexing.
+  const approvedArticleSlugs = ["china-japan-market-entry", "governance-overseas-subsidiaries"];
+  const jp = getAllPosts().filter(p => !p.review && approvedArticleSlugs.includes(p.slug));
+  const zh = zhArticles.filter(p => !p.review && approvedArticleSlugs.includes(p.slug));
+  const paths = [...publicPaths, ...jp.map(p => "/insights/" + p.slug), ...zh.map(p => "/zh/insights/" + p.slug)];
+  return paths.map((path) => ({
     url: origin + path,
   }));
 }

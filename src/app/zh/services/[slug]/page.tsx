@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import {zhServices} from "@/lib/zhSite";
 type Props={params:Promise<{slug:string}>};
 export const dynamicParams=false;
 export function generateStaticParams(){return zhServices.filter(s=>s.slug!=="ma-finance").map(s=>({slug:s.slug}));}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const slug=(await params).slug;const s=zhServices.find(x=>x.slug===slug);return s?{title:s.title+" | Luare Consulting",description:s.lead,alternates:{canonical:"https://luare-consulting.com/zh/services/"+slug}}:{title:"未找到服务"};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const slug=(await params).slug;const s=zhServices.find(x=>x.slug===slug);return s?{title:s.title+" | Luare Consulting",description:s.lead,alternates: seoAlternates("/zh/services/" + slug)}:{title:"未找到服务"};}
 export default async function ZhServiceDetail({params}:Props){
 const slug=(await params).slug;const s=zhServices.find(x=>x.slug===slug);if(!s)notFound();
 return <ZhPageFrame label="SERVICES" title={s.title} lead={s.lead} parent={{title:"专业服务",href:"/zh/services"}}>

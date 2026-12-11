@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -7,7 +8,7 @@ import ServiceDirectory from "@/components/ServiceDirectory";
 export const metadata: Metadata = {
   title: "専門サービス | Luare Consulting",
   description: "内部統制・J-SOX、会計・決算・経営管理、業務改善・AI、日本進出・海外拠点、M&A、監査・保証業務の6領域をご紹介。法定監査・任意監査は提携監査法人と連携してご案内します。",
-  alternates: { canonical: "https://luare-consulting.com/services" },
+  alternates: seoAlternates("/services"),
 };
 
 export default function ServicesPage() {

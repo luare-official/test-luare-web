@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "会計・経理・内部統制の実務記事 | Luare Consulting",
   description:
     "日本法人の経理体制、海外子会社管理、内部統制など、会計・財務の実務に関する記事をご紹介します。",
-  alternates: { canonical: "https://luare-consulting.com/insights" },
+  alternates: seoAlternates("/insights"),
 };
 
 export default function InsightsPage() {

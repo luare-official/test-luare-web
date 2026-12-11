@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -9,7 +10,7 @@ import LegacyCaseHashRedirect from "@/components/cases/LegacyCaseHashRedirect";
 export const metadata: Metadata = {
   title: "支援事例 | Luare Consulting",
   description: "Luare Consultingの支援実績をご紹介します。",
-  alternates: { canonical: "https://luare-consulting.com/cases" },
+  alternates: seoAlternates("/cases"),
 };
 
 // The husband's Luare_HP_Public_Preview_r5.html is the source of the

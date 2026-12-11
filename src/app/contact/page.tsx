@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
@@ -6,15 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "お問い合わせ | Luare Consulting",
   description: "Luare Consultingへのお問い合わせ・初回無料相談はこちらから。",
-  alternates: {
-    canonical: "https://luare-consulting.com/contact",
-    languages: {
-      "x-default": "https://luare-consulting.com/contact",
-      ja: "https://luare-consulting.com/contact",
-      en: "https://luare-consulting.com/en/contact",
-      "zh-CN": "https://luare-consulting.com/zh/contact",
-    },
-  },
+  alternates: seoAlternates("/contact"),
 };
 
 const inputStyle =

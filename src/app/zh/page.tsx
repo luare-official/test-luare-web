@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import ExpertCollection from "@/components/members/ExpertCollection";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import {r5Cases} from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"Luare Consulting | 为跨国企业提供会计与财务支持",
  description:"面向外资企业及跨国集团，提供日本财务结算、J-SOX内部控制、经营管理、业务优化及审计协调支持。日语、英语和中文服务。",
- alternates:{canonical:"https://luare-consulting.com/zh"}
+ alternates: seoAlternates("/zh")
 };
 const who=[
 "在日本经营业务的外资企业",
