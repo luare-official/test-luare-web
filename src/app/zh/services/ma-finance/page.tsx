@@ -1,10 +1,11 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import Link from "next/link";
 import ZhPageFrame from "@/components/zh/ZhPageFrame";
 export const metadata:Metadata={
  title:"并购财务调查、估值及投后整合支持 | Luare Consulting",
  description:"针对财务尽调、企业价值估算和并购后管理体系整合，按项目实际范围提供支持。",
- alternates:{canonical:"https://luare-consulting.com/zh/services/ma-finance"}
+ alternates: seoAlternates("/zh/services/ma-finance")
 };
 const topics=[
  ["财务尽职调查（FDD）支持","分析目标公司的财务资料及主要会计议题，整理交易评估所需信息。"],

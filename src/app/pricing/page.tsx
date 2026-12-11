@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -9,7 +10,7 @@ import {r5Quotes} from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"料金のご案内 | Luare Consulting",
  description:"業務の専門性、支援体制、必要工数に応じて個別にお見積りします。支援実績に基づく報酬目安をご案内します。",
- alternates:{canonical:"https://luare-consulting.com/pricing"}
+ alternates: seoAlternates("/pricing")
 };
 const yen=(value:number)=>value.toLocaleString("ja-JP")+"円";
 const links:Record<string,string>={

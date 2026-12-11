@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import {formatUsdFee} from "@/lib/usdFees";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import {r5Quotes} from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"Fees | Luare Consulting",
  description:"Individual quotations based on specialist requirements, support team and work hours. Indicative fees informed by engagement experience.",
- alternates:{canonical:"https://luare-consulting.com/en/pricing"}
+ alternates: seoAlternates("/en/pricing")
 };
 const translated:Record<string,{title:string,industry:string,scope:string,href:string}>={
  "quote-fpa":{title:"North American FP&A and KPI Improvement Support",industry:"Entertainment-related / North American business",scope:"Where support covers budget-variance analysis, operational KPI analysis and data quality improvement in cooperation with North American business leaders and headquarters stakeholders.",href:"/en/services/accounting-management#scope-3"},

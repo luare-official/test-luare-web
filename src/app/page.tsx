@@ -1,36 +1,17 @@
-"use client";
+import type { Metadata } from "next";
+import HomeClient from "./HomeClient";
+import { seoAlternates } from "@/lib/seoAlternates";
 
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import HomeSections from "@/components/HomeSections";
-import Footer from "@/components/Footer";
-import { useEffect } from "react";
-
+export const metadata: Metadata = { alternates: seoAlternates("/") };
 
 export default function Home() {
-  // A direct /#case-studies or /#representative visit should land on its section
-  // after hydration instead of remaining on the full-screen hero.
-  useEffect(() => {
-    const jumpToSection = () => {
-      const target = window.location.hash.slice(1);
-      if (target !== "case-studies" && target !== "representative") return;
-      requestAnimationFrame(() => {
-        document.getElementById(target)?.scrollIntoView({ block: "start", behavior: "instant" });
-      });
-    };
-    jumpToSection();
-    window.addEventListener("hashchange", jumpToSection);
-    return () => window.removeEventListener("hashchange", jumpToSection);
-  }, []);
-
-  return (
-    <>
-      <Navbar heroStyle />
-      <main className="flex-1 luare-home luare-home-v6">
-        <Hero />
-        <HomeSections />
-      </main>
-      <Footer />
-    </>
-  );
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://luare-consulting.com/#organization",
+    name: "株式会社Luare Consulting",
+    alternateName: "Luare Consulting",
+    url: "https://luare-consulting.com/",
+  };
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /><HomeClient /></>;
 }

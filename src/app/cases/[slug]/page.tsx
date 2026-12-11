@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import Link from "next/link";
@@ -12,7 +13,7 @@ export function generateStaticParams(){return r5Cases.map(c=>({slug:c.id}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const c=findR5Case((await params).slug);
  return c?{title:c.title+" | 支援事例 | Luare Consulting",description:c.impact,
- alternates:{canonical:"https://luare-consulting.com/cases/"+c.id}}:{title:"支援事例が見つかりません"};
+ alternates: seoAlternates("/cases/" + c.id)}:{title:"支援事例が見つかりません"};
 }
 
 // Layout order, caption copy, diagram values and quote positions from
