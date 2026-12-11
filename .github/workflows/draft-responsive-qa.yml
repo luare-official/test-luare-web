@@ -31,6 +31,29 @@ jobs:
         run: node scripts/verify-preview-responsive.mjs
       - name: Click-through every unique internal link and key interactive controls
         run: node scripts/verify-clickable-navigation.mjs
+      - name: Checkout baseline for SEO visual comparison
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: qa-baseline
+      - name: Build baseline with identical toolchain
+        working-directory: qa-baseline
+        run: |
+          npm ci
+          npm run build
+          sed 's/4173/4174/g' scripts/serve-static-preview.py > /tmp/seo-base-preview.py
+          python3 /tmp/seo-base-preview.py > /tmp/seo-base-http.log 2>&1 &
+          sleep 2
+      - name: Same-condition SEO visual comparison
+        run: node scripts/verify-seo-visual-comparison.mjs
+      - name: Upload comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-before-after-same-condition
+          path: qa-artifacts/seo-comparison
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
