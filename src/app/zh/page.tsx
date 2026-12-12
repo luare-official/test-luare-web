@@ -1,3 +1,5 @@
+import OrganizationJsonLd from "@/components/OrganizationJsonLd";
+import { homeAlternates } from "@/lib/homeSeo";
 import ExpertCollection from "@/components/members/ExpertCollection";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -11,7 +13,7 @@ import {r5Cases} from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"Luare Consulting | 为跨国企业提供会计与财务支持",
  description:"面向外资企业及跨国集团，提供日本财务结算、J-SOX内部控制、经营管理、业务优化及审计协调支持。日语、英语和中文服务。",
- alternates:{canonical:"https://luare-consulting.com/zh"}
+ alternates:homeAlternates("zh-CN")
 };
 const who=[
 "在日本经营业务的外资企业",
@@ -37,7 +39,8 @@ const faq=[
 ["可以先获取报价吗？","可以。首次咨询及报价通常不收费。"]
 ];
 export default function HomeZh(){return <>
-<Navbar heroStyle/>
+<OrganizationJsonLd/>
+ <Navbar heroStyle/>
 <main lang="zh-CN" className="flex-1 luare-home luare-home-v6">
 <section className="luare-unicell-hero" aria-label="Luare Consulting 首页">
  <div className="luare-unicell-stage">
