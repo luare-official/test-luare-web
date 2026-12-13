@@ -1,3 +1,4 @@
+import TrackedContactForm from "@/components/TrackedContactForm";
 import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -35,7 +36,7 @@ export default function ContactPage() {
           </header>
 
           <div className="rounded-lg border border-[#CBD5E1] bg-white px-5 py-8 shadow-[0_14px_44px_rgba(24,57,77,0.05)] sm:px-10 sm:py-12">
-            <form action="https://formspree.io/f/mojppoor" method="POST">
+            <TrackedContactForm language="ja">
               <div className="grid gap-x-7 gap-y-7 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-company" className={labelStyle}>
@@ -122,7 +123,7 @@ export default function ContactPage() {
                   個人情報の取扱いは <Link href="/privacy" className="font-semibold text-[#1766A0] underline">プライバシーポリシー</Link> をご覧ください。
                 </p>
               </div>
-            </form>
+            </TrackedContactForm>
           </div>
         </div>
       </main>
