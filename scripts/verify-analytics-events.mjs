@@ -1,11 +1,13 @@
 // Local browser QA only. All external requests are blocked or mocked; no real leads or analytics.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import {mkdirSync} from "node:fs";
+mkdirSync("qa-artifacts/analytics-events",{recursive:true});
 const root="http://127.0.0.1:4173";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 try{
- for(const [lang,prefix,lp=false] of [["ja",""],["en","/en"],["zh","/zh"],["ja","",true]]){
-  const ctx=await browser.newContext({viewport:{width:390,height:844}});
+ for(const [lang,prefix,lp=false] of [["ja",""],["en","/en"],["zh","/zh"],["ja","",true]])for(const width of [1440,390]){
+  const ctx=await browser.newContext({viewport:{width,height:width===390?844:900}});
   let mode="reject",posts=0;
   const events=[];
   await ctx.exposeFunction("recordTestEvent",(name,params)=>events.push({name,params}));
@@ -29,6 +31,8 @@ try{
   const statusAttr=lp?"data-analytics-lp-status":"data-contact-status";
   if(lp)await page.locator("["+statusAttr+"]").waitFor({state:"attached"});
   const form=page.locator('form[action="https://formspree.io/f/mojppoor"]');
+  const capture=async state=>{await page.screenshot({path:"qa-artifacts/analytics-events/"+(lp?"jsox":lang)+"-"+width+"-"+state+".png",fullPage:true,animations:"disabled"});};
+  await capture("initial");
   await form.locator('button[type="submit"]').click();
   assert.equal(posts,0,"invalid form should not send");
   const fill=async()=>{
@@ -43,6 +47,7 @@ try{
   await page.locator('['+statusAttr+'="retry"]').waitFor();
   assert.equal(events.filter(e=>e.name==="generate_lead").length,0);
   assert.equal(await form.locator('[name="email"]').inputValue(),"test@example.invalid");
+  await capture("rejected");
   mode="network";
   await form.locator('button[type="submit"]').click();
   await page.locator('['+statusAttr+'="error"]').waitFor();
@@ -51,6 +56,7 @@ try{
   await form.locator('button[type="submit"]').click();
   await page.locator('['+statusAttr+'="success"]').waitFor();
   await page.waitForFunction(()=>document.querySelector('form input[name="email"]').value==="");
+  await capture("success");
   const leads=events.filter(e=>e.name==="generate_lead");
   assert.equal(leads.length,1);
   assert.equal(leads[0].params.language,lang);
@@ -65,7 +71,11 @@ try{
   assert.equal(clicks.length,1);
   assert.equal(clicks[0].params.link_url,lp?contact+"#consult-form":contact);
   assert.equal(events.filter(e=>e.name==="generate_lead").length,1);
+  // Test a synthetic mail link without contacting a real mail client or recipient.
+  await page.evaluate(()=>{const a=document.createElement("a");a.href="mailto:test@example.invalid?subject=Synthetic";a.textContent="Synthetic mail QA";a.id="synthetic-mail-qa";a.style.cssText="position:fixed;top:10px;left:10px;z-index:9999;background:white;color:black";a.addEventListener("click",e=>e.preventDefault());document.body.append(a);});
+  await page.locator("#synthetic-mail-qa").click();
+  const mail=events.filter(e=>e.name==="mail_click");assert.equal(mail.length,1);assert.equal(mail[0].params.link_url,"mailto:");assert(!JSON.stringify(mail).includes("example.invalid"));
   await ctx.close();
-  console.log("PASS",lp?"jsox_lp":lang,"invalid/rejected/network/success/CTA; real submissions=0; external analytics=0");
+  console.log("PASS",lp?"jsox_lp":lang,width,"invalid/rejected/network/success/CTA; real submissions=0; external analytics=0");
  }
 }finally{await browser.close();}
