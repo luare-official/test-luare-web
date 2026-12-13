@@ -13,7 +13,7 @@ const caseIds:Record<Kind,readonly string[]>={
 };
 export default function R5ServiceDetail({kind}:{kind:Kind}){
  const category=serviceCategories[indices[kind]];
- const content=category.itemIds.map(id=>findServiceItem(id)).filter((x):x is NonNullable<typeof x>=>!!x);
+ const content=category.itemIds.map(id=>findServiceItem(id)).filter((x):x is NonNullable<typeof x>=>!!x).map(item=>kind==="finance" && item.id==="accounting-advisory" ? {...item,name:"会計アドバイザリー・会計基準コンバージョン支援",description:"会計上の論点を整理し、IFRS、日本基準（J-GAAP）、中国基準（CAS）、台湾基準（T-IFRS等）の間で、財務諸表の相互変換・組替えを支援します。"} : item);
  const related=caseIds[kind].map(id=>r5Cases.find(c=>c.id===id)).filter((c):c is NonNullable<typeof c>=>!!c);
  return <>
   <Navbar solid/>

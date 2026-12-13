@@ -40,16 +40,13 @@ export default function AboutPage() {
               <div className="luare-v6-rep-copy">
                 <p className="luare-v6-label">Luare Consulting 代表</p>
                 <h2 className="luare-v6-rep-name"><ruby>陸 沿青<rt className="text-xs font-normal tracking-normal">りく えんせい</rt></ruby></h2>
-                <p className="luare-v6-qual">米国公認会計士（USCPA, グアム州）</p>
-                <p className="luare-v6-label">学歴</p>
-                <p><strong>アデレード大学<br />経営学部 卒業</strong></p>
-                <p className="luare-v6-label luare-v6-label-spaced">Biography</p>
-                <p className="luare-v6-bio">
-                  オーストラリアにて経営学士号を取得後、日系上場専門商社および米国系製造大手の日本法人にて
-                  グローバル経理実務を経験。その後、KPMGあずさ監査法人にて会計アドバイザリー業務に従事し、
-                  数々の多国籍企業の内部統制・財務基盤構築を支援。さらに、三菱UFJモルガン・スタンレー証券の
-                  投資銀行部門、米国系会計事務所を経て独立、Luare Consultingを設立。
-                </p>
+                <p className="luare-v6-qual">米国公認会計士（USCPA、グアム）</p>
+                <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">主な専門領域</h3>
+                <div className="flex flex-wrap gap-2"><span className="max-w-full border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[12px] leading-[1.7] text-[#1766A0]">{"J-SOX評価・内部統制構築・内部監査"}</span><span className="max-w-full border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[12px] leading-[1.7] text-[#1766A0]">{"海外子会社管理・国際会計"}</span><span className="max-w-full border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[12px] leading-[1.7] text-[#1766A0]">{"経理財務・経営管理支援"}</span><span className="max-w-full border border-[#D9EAF4] bg-[#F4FAFE] px-3 py-1.5 text-[12px] leading-[1.7] text-[#1766A0]">{"クロスボーダーM&A・財務デューデリジェンス"}</span></div>
+                <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">プロフィール</h3>
+                <div className="space-y-3"><p className="luare-v6-bio">{"南オーストラリア大学（現アデレード大学）卒。住友系の上場専門商社および米国系建設機械メーカーの日本法人にて、連結決算、海外子会社の業績管理、月次決算、会計システム導入支援などのグローバル経理実務に従事。"}</p><p className="luare-v6-bio">{"KPMGあずさ監査法人では、欧米および中華圏のクライアントに対し、会計アドバイザリーサービスを提供。国内外の上場企業やグローバル企業に対する内部統制監査支援、内部統制の再構築、経営管理の高度化にも従事。"}</p><p className="luare-v6-bio">{"その後、三菱UFJモルガン・スタンレー証券の投資銀行部門にて、クロスボーダーM&Aアドバイザリー業務に従事し、主にホテル業界およびIT業界の案件に携わる。米国進出企業を支援する会計コンサルティング会社では、在米日系企業向けのJ-SOX支援全般、クロスボーダー財務デューデリジェンス、経理支援、財務諸表監査などを担当。"}</p><p className="luare-v6-bio">{"2026年に株式会社Luare Consultingを設立。現在は、国内外の企業の会計および経営管理を、日本語・中国語・英語の3言語で支援している。具体的には、各種会計基準（IFRS、日本基準〔J-GAAP〕、中国基準〔CAS〕、台湾基準）の導入支援、内部統制支援、監査支援、経理財務に関わる業務支援を行っている。"}</p></div>
+                <h3 className="mb-3 mt-7 border-b border-[#D4E7F3] pb-2 text-[12px] font-bold text-[#1766A0]">主な経歴</h3>
+                <ol className="ml-1 border-l border-[#D4E7F3] pl-4 text-[13px] leading-[2] text-[#536477]"><li className="relative mb-3 last:mb-0 before:absolute before:-left-[20px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{"2015～2018年 住友系上場専門商社・米国系大手製造企業にてグローバル経理実務に従事"}</li><li className="relative mb-3 last:mb-0 before:absolute before:-left-[20px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{"2018～2023年 KPMGあずさ監査法人にて会計アドバイザリー・内部統制支援に従事"}</li><li className="relative mb-3 last:mb-0 before:absolute before:-left-[20px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{"2023～2025年 三菱UFJモルガン・スタンレー証券の投資銀行部門および米国進出企業を支援する会計コンサルティング会社にて経験を積む"}</li><li className="relative mb-3 last:mb-0 before:absolute before:-left-[20px] before:top-[10px] before:h-[7px] before:w-[7px] before:rounded-full before:bg-[#2C9BC9]">{"2026年 株式会社Luare Consultingを設立"}</li></ol>
               </div>
             </ScrollReveal>
           </div>
@@ -78,16 +75,32 @@ export default function AboutPage() {
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">株式会社Luare Consulting</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">本店所在地</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">〒220-0004<br />神奈川県横浜市西区北幸二丁目10番48号 むつみビル3階</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">設立年月日</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">2026年2月26日</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">法人番号</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">1020001167380</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">事業内容</dt>
-                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Accounting & Finance BPO / 会計コンサルティングサービス</dd>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">会計コンサルティングサービス</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">対応言語</dt>
-                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">日本語 / 英語 / 中国語</dd>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">日本語 / 英語 / 中国語（北京語）</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">代表</dt>
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">陸 沿青 (USCPA)</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">お問い合わせ</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0"><Link href="/contact" className="underline underline-offset-4 hover:opacity-70">お問い合わせフォーム</Link></dd>
                 </div>
               </dl>
             </div>

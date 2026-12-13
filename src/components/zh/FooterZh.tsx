@@ -10,6 +10,7 @@ export default function FooterZh() {
               Luare Consulting<small>ACCOUNTING &amp; FINANCE</small>
             </Link>
             <p className="luare-footer-desc">为在日本开展业务的企业提供会计、财务及跨境业务支持。</p>
+            <p className="luare-footer-desc mt-4 break-words">株式会社Luare Consulting<br />〒220-0004<br />日本神奈川县横滨市西区北幸二丁目10番48号 Mutsumi大楼3层</p>
           </div>
           <nav className="luare-footer-links" aria-label="页脚导航">
             <Link href="/zh">首页</Link>
