@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 import ScrollToTop from "@/components/ScrollToTop";
 import FreeConsultationRail from "@/components/FreeConsultationRail";
 import Script from "next/script";
+import AnalyticsClicks from "@/components/AnalyticsClicks";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script id="google-analytics" strategy="afterInteractive">
           {"window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-39MBNBLCY1');"}
         </Script>
+        <AnalyticsClicks />
         {children}
         <FreeConsultationRail />
         <ScrollToTop />
