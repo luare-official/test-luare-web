@@ -66,7 +66,7 @@ try{
   if(!lp)await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
   await page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   if(lp){await page.locator('.jsox-cv-a .cta-mini a[href="#consult-form"]').first().click();await page.waitForURL(u=>u.hash==="#consult-form");}
-  else {await page.locator(".luare-consult-rail").click();await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);}
+  else {if(width===1440){await page.evaluate(()=>window.scrollTo(0,Math.max(800,innerHeight)));await page.locator(".luare-consult-rail.is-visible").waitFor();}await page.locator(".luare-consult-rail").click();await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);}
   const clicks=events.filter(e=>e.name==="consultation_click");
   assert.equal(clicks.length,1);
   assert.equal(clicks[0].params.link_url,lp?contact+"#consult-form":contact);
