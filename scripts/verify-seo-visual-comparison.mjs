@@ -34,8 +34,11 @@ try {
     const norm=s=>s.replace(/\s+/g," ").trim();
     const footer=[...document.querySelectorAll("footer.luare-footer .luare-footer-desc")].filter(p=>norm(p.innerText)===expected.name+" "+expected.address);
     const rows=isAbout?[...document.querySelectorAll("main dl > div")]:[];
-    const added=rows.filter(row=>expected.labels.includes(row.querySelector("dt")?.innerText.trim()));
-    const values=added.map(row=>({label:row.querySelector("dt")?.innerText.trim(),value:norm(row.querySelector("dd")?.innerText||""),href:row.querySelector("dd a")?.getAttribute("href")||null,visible:row.getBoundingClientRect().width>0&&row.getBoundingClientRect().height>0}));
+    // CSS uppercase transforms English labels in innerText; compare the exact
+    // semantic label via textContent, while verifying rendered text separately.
+    const semanticLabel=row=>norm(row.querySelector("dt")?.textContent||"");
+    const added=rows.filter(row=>expected.labels.includes(semanticLabel(row)));
+    const values=added.map(row=>({label:semanticLabel(row),renderedLabel:norm(row.querySelector("dt")?.innerText||""),value:norm(row.querySelector("dd")?.innerText||""),href:row.querySelector("dd a")?.getAttribute("href")||null,visible:row.getBoundingClientRect().width>0&&row.getBoundingClientRect().height>0&&[...row.querySelectorAll("dt,dd")].every(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0&&el.scrollWidth<=el.clientWidth+3)}));
     const footerVisible=footer.every(p=>p.getBoundingClientRect().width>0&&p.getBoundingClientRect().height>0&&p.scrollWidth<=p.clientWidth+3);
     const hasInfo=footer.length>0||added.length>0;
     if(strip){
@@ -43,8 +46,8 @@ try {
      if(isAbout){
       const required=[expected.address,expected.date,number,expected.contact];
       for(let i=0;i<4;i++){
-       const found=values.filter(v=>v.label===expected.labels[i]&&v.value===required[i]&&v.visible&&(i!==3||v.href===expected.href));
-       if(found.length!==1)throw Error("Approved company row mismatch "+expected.labels[i]);
+       const found=values.filter(v=>v.label===expected.labels[i]&&(v.renderedLabel===v.label||v.renderedLabel===v.label.toUpperCase())&&v.value===required[i]&&v.visible&&(i!==3||v.href===expected.href));
+       if(found.length!==1)throw Error("Approved company row mismatch "+expected.labels[i]+" observed="+JSON.stringify(values));
       }
       if(added.length!==4)throw Error("Unexpected company rows");
       if(locale==="zh"){
