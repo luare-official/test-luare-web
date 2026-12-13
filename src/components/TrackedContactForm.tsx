@@ -8,7 +8,7 @@ const copy = {
   zh: {pending:"正在提交…", success:"感谢您的咨询，我们已收到。", error:"无法确认是否提交成功。已保留填写内容，请检查网络连接。", retry:"提交失败，请稍后重试。"},
 };
 
-export default function TrackedContactForm({language, className, children}: {language: keyof typeof copy; className?: string; children: ReactNode}) {
+export default function TrackedContactForm({language, action, method, className, children}: {language: keyof typeof copy; action: "https://formspree.io/f/mojppoor"; method: "POST"; className?: string; children: ReactNode}) {
   const active = useRef(false);
   const [status, setStatus] = useState<"idle"|"pending"|"success"|"error"|"retry">("idle");
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,7 +36,7 @@ export default function TrackedContactForm({language, className, children}: {lan
     }
   }
   return (
-    <form action="https://formspree.io/f/mojppoor" method="POST" className={className} onSubmit={onSubmit}>
+    <form action={action} method={method} className={className} onSubmit={onSubmit}>
       {children}
       <div role="status" aria-live="polite" data-contact-status={status} className={status==="idle"?"sr-only":"mt-4 text-sm font-semibold leading-7 text-[#0B3158]"}>
         {status==="idle"?"":copy[language][status]}
