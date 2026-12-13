@@ -12,6 +12,12 @@ const company = {
  en: {name:"Luare Consulting Co., Ltd.",address:"3F, Mutsumi Building, 2-10-48 Kitasaiwai, Nishi-ku, Yokohama, Kanagawa 220-0004, Japan",labels:["Registered office","Established","Corporate number (Japan)","Contact"],date:"February 26, 2026",contact:"Contact form",href:"/en/contact"},
  zh: {name:"株式会社Luare Consulting",address:"〒220-0004 日本神奈川县横滨市西区北幸二丁目10番48号 Mutsumi大楼3层",labels:["注册地址","成立日期","法人编号（日本）","联系我们"],date:"2026年2月26日",contact:"联系表单",href:"/zh/contact"}
 };
+// Only the two explicitly approved company information row replacements may differ from the old copy.
+const revisedRows = {
+ ja: [["事業内容","会計コンサルティングサービス","事業内容","Accounting & Finance BPO / 会計コンサルティングサービス"],["対応言語","日本語 / 英語 / 中国語（北京語）","対応言語","日本語 / 英語 / 中国語"]],
+ en: [["Business Activities","Accounting Consulting Services","Business Description","International Accounting & Finance Advisory / Finance Operations / Internal Control"],["Languages","Japanese / English / Mandarin Chinese","Supported Languages","Japanese / English / Chinese"]],
+ zh: [["业务内容","会计咨询服务","业务内容","会计与财务BPO / 会计咨询服务"],["服务语言","日语 / 英语 / 中文（普通话）","服务语言","日语 / 英语 / 中文"]]
+};
 const number = "1020001167380";
 const results = [];
 try {
@@ -30,7 +36,7 @@ try {
    const expected=company[locale];
    const isAbout=path==="/about"||path==="/en/about"||path==="/zh/about";
    const base=label==="candidate"?results.at(-1):null;
-   const inspection=await page.evaluate(({expected,isAbout,number,locale,strip})=>{
+   const inspection=await page.evaluate(({expected,isAbout,number,locale,strip,revised,allowRevision})=>{
     const norm=s=>s.replace(/\s+/g," ").trim();
     const footer=[...document.querySelectorAll("footer.luare-footer .luare-footer-desc")].filter(p=>norm(p.innerText)===expected.name+" "+expected.address);
     const rows=isAbout?[...document.querySelectorAll("main dl > div")]:[];
@@ -41,6 +47,18 @@ try {
     const values=added.map(row=>({label:semanticLabel(row),renderedLabel:norm(row.querySelector("dt")?.innerText||""),value:norm(row.querySelector("dd")?.innerText||""),href:row.querySelector("dd a")?.getAttribute("href")||null,visible:row.getBoundingClientRect().width>0&&row.getBoundingClientRect().height>0&&[...row.querySelectorAll("dt,dd")].every(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0&&el.scrollWidth<=el.clientWidth+3)}));
     const footerVisible=footer.every(p=>p.getBoundingClientRect().width>0&&p.getBoundingClientRect().height>0&&p.scrollWidth<=p.clientWidth+3);
     const hasInfo=footer.length>0||added.length>0;
+    const matches=(row,label,value)=>semanticLabel(row)===label&&norm(row.querySelector("dd")?.textContent||"")===value;
+    const revisedState=isAbout?(revised.every(([nl,nv])=>rows.filter(row=>matches(row,nl,nv)).length===1)?"new":revised.every(([, ,ol,ov])=>rows.filter(row=>matches(row,ol,ov)).length===1)?"old":"unexpected"):null;
+    if(allowRevision){
+     if(revisedState!=="new")throw Error("Approved company copy missing: "+locale);
+     for(const [nl,nv,ol,ov] of revised){
+      const matching=rows.filter(row=>semanticLabel(row)===nl);
+      if(matching.length!==1)throw Error("Company copy row missing or duplicated: "+nl);
+      const row=matching[0],dt=row.querySelector("dt"),dd=row.querySelector("dd");
+      if(!matches(row,nl,nv)||!dt||!dd||row.getBoundingClientRect().height<=0||dd.scrollWidth>dd.clientWidth+3)throw Error("Approved company copy not visible: "+nl);
+      dt.textContent=ol;dd.textContent=ov;
+     }
+    }
     if(strip){
      if(footer.length!==1||!footerVisible)throw Error("Approved footer missing, duplicated or clipped");
      if(isAbout){
@@ -59,10 +77,10 @@ try {
      }
      for(const p of footer)p.remove();
     }
-    return {hasInfo,footerCount:footer.length,footerVisible,values};
-   },{expected,isAbout,number,locale,strip:label==="candidate"&&!base?.inspection.hasInfo&&await page.locator("footer.luare-footer .luare-footer-desc").count()>0&&await page.locator("footer.luare-footer").innerText().then(t=>t.includes("2-10-48")||t.includes("10番48号"))});
+    return {hasInfo,footerCount:footer.length,footerVisible,values,revisedState,revisionApplied:allowRevision};
+   },{expected,isAbout,number,locale,revised:revisedRows[locale],allowRevision:label==="candidate"&&isAbout&&base?.inspection.revisedState==="old"&&base?.inspection.hasInfo,strip:label==="candidate"&&!base?.inspection.hasInfo&&await page.locator("footer.luare-footer .luare-footer-desc").count()>0&&await page.locator("footer.luare-footer").innerText().then(t=>t.includes("2-10-48")||t.includes("10番48号"))});
    const normalized=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,width:innerWidth,text:document.body.innerText}));
-   if(label==="candidate"&&!base?.inspection.hasInfo&&inspection.hasInfo)await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
+   if(label==="candidate"&&((!base?.inspection.hasInfo&&inspection.hasInfo)||inspection.revisionApplied))await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
    results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized});await context.close();
   }
  }
@@ -70,7 +88,7 @@ try {
 for(let i=0;i<results.length;i+=2){
  const [base,candidate]=results.slice(i,i+2);
  const expectedAddition=!base.inspection.hasInfo&&candidate?.inspection.hasInfo;
- const observed=expectedAddition?candidate.normalized:candidate;
+ const observed=(expectedAddition||candidate?.inspection.revisionApplied)?candidate.normalized:candidate;
  if(!candidate||base.status!==200||candidate.status!==200||candidate.errors.length>base.errors.length||base.text!==observed.text||base.height!==observed.height||base.scroll!==observed.scroll||candidate.scroll>candidate.width+3)throw Error("Visual comparison regression: "+base.path+" width "+base.width);
  if(expectedAddition&&candidate.inspection.footerCount!==1)throw Error("Corporate information footer mismatch "+base.path);
 }
