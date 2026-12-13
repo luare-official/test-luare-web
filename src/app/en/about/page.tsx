@@ -75,6 +75,18 @@ export default function AboutPageEn() {
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Luare Consulting Co., Ltd.</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Registered office</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">3F, Mutsumi Building, 2-10-48 Kitasaiwai,<br />Nishi-ku, Yokohama, Kanagawa 220-0004, Japan</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Established</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">February 26, 2026</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Corporate number (Japan)</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">1020001167380</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Business Description</dt>
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">International Accounting & Finance Advisory / Finance Operations / Internal Control</dd>
                 </div>
@@ -85,6 +97,10 @@ export default function AboutPageEn() {
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Representative</dt>
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Yanqing Lu (USCPA)</dd>
+                </div>
+                <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Contact</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0"><Link href="/en/contact" className="underline underline-offset-4 hover:opacity-70">Contact form</Link></dd>
                 </div>
               </dl>
             </div>
