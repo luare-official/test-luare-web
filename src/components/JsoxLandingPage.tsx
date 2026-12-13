@@ -44,8 +44,7 @@ export default function JsoxLandingPage(){
    show("pending","送信中です…");
    try{
     const response=await fetch(leadForm.action,{method:"POST",body:new FormData(leadForm),headers:{Accept:"application/json"}});
-    const result=await response.json().catch(()=>null);
-    if(!response.ok||result?.ok!==true){show("retry","送信を確認できませんでした。入力内容を保持しています。時間をおいてご確認ください。");return;}
+    if (!response.ok){show("retry","送信を確認できませんでした。入力内容を保持しています。時間をおいてご確認ください。");return;}
     trackAnalyticsEvent("generate_lead",{form_id:"jsox_lp",form_name:"jsox_lp",language:"ja"});
     leadForm.reset();
     show("success","お問い合わせを受け付けました。ありがとうございます。");
