@@ -30,7 +30,8 @@ try {
    await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images){img.loading="eager";await img.decode().catch(()=>{});}});
    await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
    const file=label+"-"+width+"-"+(path==="/"?"home":path.slice(1).replaceAll("/","-"));
-   if(label==="candidate"&&await page.locator("[data-cookie-settings]").count()){
+   const cookieSettingsCount=await page.locator("[data-cookie-settings]").count();
+   if(label==="candidate"&&cookieSettingsCount&&!results.at(-1)?.cookieSettingsCount){
     const buttons=page.locator("[data-cookie-settings]");
     if(await buttons.count()!==1||!["Cookie設定","Cookie settings","Cookie 设置"].includes((await buttons.innerText()).trim()))throw Error("Unexpected cookie setting link");
     await page.screenshot({path:root+"/"+file+"-with-cookie-settings.png",fullPage:true,animations:"disabled"});
@@ -87,7 +88,7 @@ try {
    },{expected,isAbout,number,locale,revised:revisedRows[locale],allowRevision:label==="candidate"&&isAbout&&base?.inspection.revisedState==="old"&&base?.inspection.hasInfo,strip:label==="candidate"&&!base?.inspection.hasInfo&&await page.locator("footer.luare-footer .luare-footer-desc").count()>0&&await page.locator("footer.luare-footer").innerText().then(t=>t.includes("2-10-48")||t.includes("10番48号"))});
    const normalized=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,width:innerWidth,text:document.body.innerText}));
    if(label==="candidate"&&((!base?.inspection.hasInfo&&inspection.hasInfo)||inspection.revisionApplied))await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
-   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized});await context.close();
+   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount});await context.close();
   }
  }
 } finally {await browser.close();writeFileSync(root+"/results.json",JSON.stringify(results,null,2));}
