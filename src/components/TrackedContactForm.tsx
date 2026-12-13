@@ -23,8 +23,7 @@ export default function TrackedContactForm({language, action, method, className,
     setStatus("pending");
     try {
       const response = await fetch(form.action, {method:"POST", body, headers:{Accept:"application/json"}});
-      const result = await response.json().catch(() => null);
-      if (!response.ok || result?.ok !== true) {setStatus("retry"); return;}
+      if (!response.ok) {setStatus("retry"); return;}
       trackAnalyticsEvent("generate_lead", {form_id:"contact_"+language, form_name:"contact", language});
       form.reset();
       setStatus("success");
