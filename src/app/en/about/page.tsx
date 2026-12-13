@@ -87,12 +87,12 @@ export default function AboutPageEn() {
                   <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">1020001167380</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Business Description</dt>
-                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">International Accounting & Finance Advisory / Finance Operations / Internal Control</dd>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Business Activities</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Accounting Consulting Services</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Supported Languages</dt>
-                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Japanese / English / Chinese</dd>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Languages</dt>
+                  <dd className="mt-1 text-sm font-medium text-brand-charcoal sm:col-span-2 sm:mt-0">Japanese / English / Mandarin Chinese</dd>
                 </div>
                 <div className="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <dt className="text-xs font-bold uppercase tracking-wider text-brand-slate/70">Representative</dt>
