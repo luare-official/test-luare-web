@@ -49,7 +49,7 @@ try{
   await Promise.all([p.waitForNavigation({waitUntil:"networkidle"}),p.locator('[data-consent-choice="denied"]').click()]);
   assert.equal(ga,1);assert.equal(clarity,1);
   assert.equal(await banner.count(),0);
-  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).choice),"denied");
+  assert.equal(await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).choice,KEY),"denied");
   assert(!(await ctx.cookies()).some(c=>c.name==="_ga"||c.name==="_clck"));
   await p.goto(ROOT+prefix+"/contact",{waitUntil:"networkidle"});
   assert.equal(await p.locator('form[action="https://formspree.io/f/mojppoor"]').count(),1);
