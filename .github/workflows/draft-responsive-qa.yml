@@ -27,6 +27,8 @@ jobs:
         run: |
           python3 scripts/serve-static-preview.py > /tmp/luare-preview-http.log 2>&1 &
           sleep 2
+      - name: Verify mocked analytics events (no external submission)
+        run: node scripts/verify-analytics-events.mjs
       - name: Responsive page and image QA
         run: node scripts/verify-preview-responsive.mjs
       - name: Click-through every unique internal link and key interactive controls
