@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import FooterEn from "@/components/en/FooterEn";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact Us | Luare Consulting",
   description: "Contact Luare Consulting for accounting, audit and finance inquiries.",
-  alternates: { canonical: "https://luare-consulting.com/en/contact" },
+  alternates: seoAlternates("/en/contact"),
 };
 
 const inputClass = "mt-2 w-full rounded-md border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0B3158] outline-none focus:border-[#1766A0] focus:ring-2 focus:ring-[#1766A0]/15";

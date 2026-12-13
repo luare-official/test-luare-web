@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import ExpertCollection from "@/components/members/ExpertCollection";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { r5Cases } from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"Luare Consulting | Cross-Border Accounting & Finance Advisory in Japan",
  description:"Accounting, J-SOX, financial reporting, process improvement, Japan market entry and audit coordination for global companies. Japanese, English and Chinese support.",
- alternates:{canonical:"https://luare-consulting.com/en"}
+ alternates: seoAlternates("/en")
 };
 const who=[
 "Foreign-owned companies operating in Japan",

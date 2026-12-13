@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import {enServices} from "@/lib/enSite";
 type Props={params:Promise<{slug:string}>};
 export const dynamicParams=false;
 export function generateStaticParams(){return enServices.filter(s=>s.slug!=="ma-finance").map(s=>({slug:s.slug}));}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const slug=(await params).slug;const svc=enServices.find(s=>s.slug===slug);return svc?{title:svc.title+" | Luare Consulting",description:svc.lead,alternates:{canonical:"https://luare-consulting.com/en/services/"+slug}}:{title:"Service not found"};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const slug=(await params).slug;const svc=enServices.find(s=>s.slug===slug);return svc?{title:svc.title+" | Luare Consulting",description:svc.lead,alternates: seoAlternates("/en/services/" + slug)}:{title:"Service not found"};}
 export default async function ServiceDetailEn({params}:Props){const slug=(await params).slug;const svc=enServices.find(s=>s.slug===slug);if(!svc)notFound();
 return <><Navbar solid/><main className="flex-1 bg-white pt-20" lang="en">
 <section className="border-b border-[#CBD5E1] bg-[#EDF5FC]"><div className="mx-auto max-w-[1140px] px-5 py-12 sm:px-10 sm:py-16">

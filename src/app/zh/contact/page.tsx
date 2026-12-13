@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import FooterZh from "@/components/zh/FooterZh";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "联系我们 | Luare Consulting",
   description: "联系Luare Consulting，咨询会计、审计协调与财务支持。",
-  alternates: { canonical: "https://luare-consulting.com/zh/contact" },
+  alternates: seoAlternates("/zh/contact"),
 };
 
 const inputClass = "mt-2 w-full rounded-md border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0B3158] outline-none focus:border-[#1766A0] focus:ring-2 focus:ring-[#1766A0]/15";

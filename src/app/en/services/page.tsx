@@ -1,9 +1,10 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type {Metadata} from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import FooterEn from "@/components/en/FooterEn";
 import {enServices} from "@/lib/enSite";
-export const metadata:Metadata={title:"Professional Services | Luare Consulting",description:"Six service areas: internal control, accounting and closing, process improvement, Japan market entry, M&A advisory, and audit coordination.",alternates:{canonical:"https://luare-consulting.com/en/services"}};
+export const metadata:Metadata={title:"Professional Services | Luare Consulting",description:"Six service areas: internal control, accounting and closing, process improvement, Japan market entry, M&A advisory, and audit coordination.",alternates: seoAlternates("/en/services")};
 export default function ServicesEn(){return <>
 <Navbar solid/>
 <main className="flex-1 bg-white pt-20" lang="en">

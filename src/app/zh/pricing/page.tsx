@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import {formatUsdFee} from "@/lib/usdFees";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import {r5Quotes} from "@/lib/r5Cases";
 export const metadata:Metadata={
  title:"费用说明 | Luare Consulting",
  description:"根据专业要求、服务团队及工时单独报价。提供基于项目经验的服务报酬参考。",
- alternates:{canonical:"https://luare-consulting.com/zh/pricing"}
+ alternates: seoAlternates("/zh/pricing")
 };
 const translated:Record<string,{title:string,industry:string,scope:string,href:string}>={
  "quote-fpa":{title:"北美业务FP&A及KPI提升支持",industry:"娱乐产业相关｜北美业务",scope:"与北美业务负责人及总部相关人员合作，支持预算与实际差异分析、业务KPI分析及指标准确度提升时",href:"/zh/services/accounting-management#scope-3"},

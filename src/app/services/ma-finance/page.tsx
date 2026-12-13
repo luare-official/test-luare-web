@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -6,7 +7,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "M&A財務調査・企業価値評価・PMI支援 | Luare Consulting",
   description: "M&Aの検討に必要な財務情報の整理から、企業価値の検討、買収後の経理・管理体制づくりまで。案件の段階に応じて支援内容を検討します。",
-  alternates: { canonical: "https://luare-consulting.com/services/ma-finance" },
+  alternates: seoAlternates("/services/ma-finance"),
 };
 
 const services = [

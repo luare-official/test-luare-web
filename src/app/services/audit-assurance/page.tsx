@@ -1,3 +1,4 @@
+import { seoAlternates } from "@/lib/seoAlternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "監査・保証業務 | Luare Consulting",
   description:
     "法定監査・任意監査などのご相談に、提携監査法人と連携して対応。監査資料の準備や海外本社との調整など、企業側の実務も支援します。",
-  alternates: { canonical: "https://luare-consulting.com/services/audit-assurance" },
+  alternates: seoAlternates("/services/audit-assurance"),
 };
 
 const auditItems = [
