@@ -14,6 +14,7 @@ export default function Footer() {
               外資系・グローバル企業を中心に、会計・財務、監査・税務、
               M&amp;A・Valuation、Global Reportingなどの専門課題を支援します。
             </p>
+            <p className="luare-footer-desc mt-4 break-words">株式会社Luare Consulting<br />〒220-0004<br />神奈川県横浜市西区北幸二丁目10番48号 むつみビル3階</p>
           </div>
           <nav className="luare-footer-links" aria-label="Footer navigation">
             <Link href="/">ホーム</Link>
