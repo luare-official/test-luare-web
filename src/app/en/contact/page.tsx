@@ -1,3 +1,4 @@
+import TrackedContactForm from "@/components/TrackedContactForm";
 import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import FooterEn from "@/components/en/FooterEn";
@@ -20,7 +21,7 @@ export default function ContactPageEn() {
           <p className="text-xs font-semibold tracking-[.15em] text-[#1766A0]">CONTACT</p>
           <h1 className="mt-3 text-3xl font-bold text-[#0B3158]">Contact Us</h1>
           <p className="mt-4 mb-8 text-sm leading-7 text-[#475569]">The initial consultation is free. We welcome inquiries from companies and partner professionals.</p>
-          <form action="https://formspree.io/f/mojppoor" method="POST" className="rounded-lg border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-10">
+          <TrackedContactForm language="en" className="rounded-lg border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-10">
             <div className="grid gap-6 sm:grid-cols-2">
               <div><label htmlFor="en-company" className="text-sm font-semibold text-[#0B3158]">Company Name <span className="text-xs text-[#475569]">(Required)</span></label><input id="en-company" className={inputClass} type="text" autoComplete="organization" name="company" required /></div>
               <div><label htmlFor="en-name" className="text-sm font-semibold text-[#0B3158]">Your Name <span className="text-xs text-[#475569]">(Required)</span></label><input id="en-name" className={inputClass} type="text" autoComplete="name" name="name" required /></div>
@@ -38,7 +39,7 @@ export default function ContactPageEn() {
               <p className="mb-5 text-xs leading-6 text-[#475569]">Before submitting, please review our <Link href="/privacy" className="font-semibold text-[#1766A0] underline">Privacy Policy (日本語 / English / 中文)</Link>.</p>
               <button type="submit" className="min-h-12 rounded-md bg-[#1766A0] px-9 py-3 text-sm font-semibold text-white hover:bg-[#0B3158] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1766A0]">Send Inquiry →</button>
             </div>
-          </form>
+          </TrackedContactForm>
         </div>
       </main>
       <FooterEn />
