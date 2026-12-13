@@ -1,3 +1,4 @@
+import TrackedContactForm from "@/components/TrackedContactForm";
 import { seoAlternates } from "@/lib/seoAlternates";
 import Navbar from "@/components/Navbar";
 import FooterZh from "@/components/zh/FooterZh";
@@ -20,7 +21,7 @@ export default function ContactPageZh() {
           <p className="text-xs font-semibold tracking-[.15em] text-[#1766A0]">CONTACT</p>
           <h1 className="mt-3 text-3xl font-bold text-[#0B3158]">联系我们</h1>
           <p className="mt-4 mb-8 text-sm leading-7 text-[#475569]">首次咨询免费。欢迎企业及合作专业机构垂询。</p>
-          <form action="https://formspree.io/f/mojppoor" method="POST" className="rounded-lg border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-10">
+          <TrackedContactForm language="zh" className="rounded-lg border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-10">
             <div className="grid gap-6 sm:grid-cols-2">
               <div><label htmlFor="zh-company" className="text-sm font-semibold text-[#0B3158]">公司名称 <span className="text-xs text-[#475569]">（必填）</span></label><input id="zh-company" className={inputClass} type="text" autoComplete="organization" name="company" required /></div>
               <div><label htmlFor="zh-name" className="text-sm font-semibold text-[#0B3158]">姓名 <span className="text-xs text-[#475569]">（必填）</span></label><input id="zh-name" className={inputClass} type="text" autoComplete="name" name="name" required /></div>
@@ -38,7 +39,7 @@ export default function ContactPageZh() {
               <p className="mb-5 text-xs leading-6 text-[#475569]">提交前请阅读 <Link href="/privacy" className="font-semibold text-[#1766A0] underline">隐私政策（日文 / 英文 / 中文）</Link>。</p>
               <button type="submit" className="min-h-12 rounded-md bg-[#1766A0] px-9 py-3 text-sm font-semibold text-white hover:bg-[#0B3158] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1766A0]">提交咨询 →</button>
             </div>
-          </form>
+          </TrackedContactForm>
         </div>
       </main>
       <FooterZh />
