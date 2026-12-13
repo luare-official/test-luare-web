@@ -36,7 +36,7 @@ export default function ContactPage() {
           </header>
 
           <div className="rounded-lg border border-[#CBD5E1] bg-white px-5 py-8 shadow-[0_14px_44px_rgba(24,57,77,0.05)] sm:px-10 sm:py-12">
-            <TrackedContactForm language="ja">
+            <TrackedContactForm language="ja" action="https://formspree.io/f/mojppoor" method="POST">
               <div className="grid gap-x-7 gap-y-7 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-company" className={labelStyle}>
