@@ -7,6 +7,7 @@ export default function FooterEn(){
     <div>
      <Link href="/en" className="luare-footer-logo">Luare Consulting<small>ACCOUNTING &amp; FINANCE</small></Link>
      <p className="luare-footer-desc">Supporting foreign-owned and global businesses in Japan with accounting, financial management, internal control, cross-border reporting and audit coordination.</p>
+            <p className="luare-footer-desc mt-4 break-words">Luare Consulting Co., Ltd.<br />3F, Mutsumi Building, 2-10-48 Kitasaiwai,<br />Nishi-ku, Yokohama, Kanagawa 220-0004, Japan</p>
     </div>
     <nav className="luare-footer-links" aria-label="English footer navigation">
      <Link href="/en">Home</Link>
