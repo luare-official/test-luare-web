@@ -25,11 +25,17 @@ try {
   for (const [label,port] of [["base",4174],["candidate",4173]]) {
    const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:"reduce",locale:"ja-JP"});
    await context.route("**/*",r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());
-   const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   const page=await context.newPage();await page.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});const errors=[];page.on("pageerror",e=>errors.push(e.message));
    const response=await page.goto("http://127.0.0.1:"+port+path,{waitUntil:"networkidle",timeout:45000});
    await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images){img.loading="eager";await img.decode().catch(()=>{});}});
    await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
    const file=label+"-"+width+"-"+(path==="/"?"home":path.slice(1).replaceAll("/","-"));
+   if(label==="candidate"&&await page.locator("[data-cookie-settings]").count()){
+    const buttons=page.locator("[data-cookie-settings]");
+    if(await buttons.count()!==1||!["Cookie設定","Cookie settings","Cookie 设置"].includes((await buttons.innerText()).trim()))throw Error("Unexpected cookie setting link");
+    await page.screenshot({path:root+"/"+file+"-with-cookie-settings.png",fullPage:true,animations:"disabled"});
+    await buttons.evaluate(el=>el.remove());
+   }
    await page.screenshot({path:root+"/"+file+".png",fullPage:true,animations:"disabled"});
    const metrics=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,width:innerWidth,text:document.body.innerText}));
    const locale=path==="/en"||path.startsWith("/en/")?"en":path==="/zh"||path.startsWith("/zh/")?"zh":"ja";
