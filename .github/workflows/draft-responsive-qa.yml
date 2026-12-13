@@ -56,6 +56,14 @@ jobs:
           path: qa-artifacts/seo-comparison
           retention-days: 14
           if-no-files-found: warn
+      - name: Upload inquiry state review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analytics-event-review-screenshots
+          path: qa-artifacts/analytics-events
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
