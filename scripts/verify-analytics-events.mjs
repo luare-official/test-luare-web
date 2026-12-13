@@ -1,0 +1,69 @@
+// Local browser QA only. All external requests are blocked or mocked; no real leads or analytics.
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const root="http://127.0.0.1:4173";
+const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+try{
+ for(const [lang,prefix] of [["ja",""],["en","/en"],["zh","/zh"]]){
+  const ctx=await browser.newContext({viewport:{width:390,height:844}});
+  let mode="reject",posts=0;
+  const events=[];
+  await ctx.exposeFunction("recordTestEvent",(name,params)=>events.push({name,params}));
+  await ctx.route("**/*",async route=>{
+   const url=new URL(route.request().url());
+   if(url.origin===root)return route.continue();
+   if(url.hostname==="formspree.io"&&url.pathname==="/f/mojppoor"){
+    const headers={"access-control-allow-origin":root,"access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type, accept"};
+    if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers});
+    if(route.request().method()!=="POST")return route.abort();
+    posts++;
+    if(mode==="network")return route.abort("failed");
+    return route.fulfill({status:mode==="success"?200:422,contentType:"application/json",headers,body:JSON.stringify(mode==="success"?{ok:true}:{errors:[{message:"Synthetic error"}]})});
+   }
+   return route.abort();
+  });
+  const page=await ctx.newPage();
+  const contact=prefix+"/contact";
+  await page.goto(root+contact,{waitUntil:"networkidle"});
+  await page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
+  const form=page.locator('form[action="https://formspree.io/f/mojppoor"]');
+  await form.locator('button[type="submit"]').click();
+  assert.equal(posts,0,"invalid form should not send");
+  const fill=async()=>{
+   await form.locator('[name="company"]').fill("Synthetic QA");
+   await form.locator('[name="name"]').fill("Synthetic Person");
+   await form.locator('[name="email"]').fill("test@example.invalid");
+   await form.locator('[name="service"]').selectOption({index:1});
+   await form.locator('[name="message"]').fill("Synthetic QA, not real inquiry");
+  };
+  await fill();
+  await form.locator('button[type="submit"]').click();
+  await page.locator('[data-contact-status="retry"]').waitFor();
+  assert.equal(events.filter(e=>e.name==="generate_lead").length,0);
+  assert.equal(await form.locator('[name="email"]').inputValue(),"test@example.invalid");
+  mode="network";
+  await form.locator('button[type="submit"]').click();
+  await page.locator('[data-contact-status="error"]').waitFor();
+  assert.equal(events.filter(e=>e.name==="generate_lead").length,0);
+  mode="success";
+  await form.locator('button[type="submit"]').click();
+  await page.locator('[data-contact-status="success"]').waitFor();
+  await page.waitForFunction(()=>document.querySelector('form input[name="email"]').value==="");
+  const leads=events.filter(e=>e.name==="generate_lead");
+  assert.equal(leads.length,1);
+  assert.equal(leads[0].params.language,lang);
+  assert.equal(leads[0].params.form_id,"contact_"+lang);
+  assert.equal(posts,3);
+  assert(!JSON.stringify(leads).includes("example.invalid"));
+  await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
+  await page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
+  await page.locator(".luare-consult-rail").click();
+  await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);
+  const clicks=events.filter(e=>e.name==="consultation_click");
+  assert.equal(clicks.length,1);
+  assert.equal(clicks[0].params.link_url,contact);
+  assert.equal(events.filter(e=>e.name==="generate_lead").length,1);
+  await ctx.close();
+  console.log("PASS",lang,"invalid/rejected/network/success/CTA; real submissions=0; external analytics=0");
+ }
+}finally{await browser.close();}
