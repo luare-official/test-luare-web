@@ -1,0 +1,11 @@
+.luare-cookie-banner{position:fixed;z-index:100;left:20px;bottom:20px;width:min(440px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;background:#fff;color:#0B3158;border:1px solid #CBD5E1;border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(11,49,88,.15);font-size:13px;line-height:1.65}
+.luare-cookie-banner h2{font-size:16px;font-weight:700;margin:0 0 8px}
+.luare-cookie-banner p{margin:0 0 8px;color:#475569}
+.luare-cookie-banner a{color:#1766A0;text-decoration:underline}
+.luare-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.luare-cookie-actions button{background:#fff;color:#0B3158;border:1px solid #1766A0;border-radius:6px;min-height:44px;padding:8px 10px;font-weight:700;cursor:pointer}
+.luare-cookie-actions button:hover{background:#EDF5FC}
+.luare-cookie-banner button:focus-visible,.luare-cookie-settings:focus-visible{outline:2px solid #1766A0;outline-offset:3px}
+.luare-cookie-close{background:none;border:0;color:#475569;text-decoration:underline;cursor:pointer;margin-top:8px;padding:4px 0}
+.luare-cookie-settings{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:underline;padding:0}
+@media(max-width:760px){.luare-cookie-banner{left:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);max-height:calc(100dvh - 190px);padding:14px}}

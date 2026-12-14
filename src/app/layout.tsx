@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 import ScrollToTop from "@/components/ScrollToTop";
 import FreeConsultationRail from "@/components/FreeConsultationRail";
-import Script from "next/script";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 import AnalyticsClicks from "@/components/AnalyticsClicks";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -23,10 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />
       </head>
       <body className="min-h-full flex flex-col bg-brand-white text-brand-charcoal font-sans selection:bg-brand-navy selection:text-white">
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-39MBNBLCY1" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {"window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-39MBNBLCY1');"}
-        </Script>
+        <AnalyticsConsent />
         <AnalyticsClicks />
         {children}
         <FreeConsultationRail />
