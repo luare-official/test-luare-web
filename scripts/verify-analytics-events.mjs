@@ -39,7 +39,26 @@ try{
   const statusAttr=lp?"data-analytics-lp-status":"data-contact-status";
   if(lp)await page.locator("["+statusAttr+"]").waitFor({state:"attached"});
   const form=page.locator('form[action="https://formspree.io/f/mojppoor"]');
-  const capture=async state=>{await page.screenshot({path:"qa-artifacts/analytics-events/"+(lp?"jsox":lang)+"-"+width+"-"+state+".png",fullPage:true,animations:"disabled"});};
+  assert(await form.evaluate(el=>Boolean(el.closest('[data-clarity-mask="true"]'))),"Inquiry fields must be explicitly masked even after SPA navigation");
+  const capture=async state=>{
+   const file="qa-artifacts/analytics-events/"+(lp?"jsox":lang)+"-"+width+"-"+state;
+   if(width===390&&state!=="initial"){
+    const result=page.locator("["+statusAttr+"]");
+    await result.scrollIntoViewIfNeeded();
+    await page.waitForFunction(attr=>{
+     const el=document.querySelector("["+attr+"]");if(!el)return false;
+     const r=el.getBoundingClientRect();
+     const rail=document.querySelector(".luare-consult-rail");
+     const h=rail?.getBoundingClientRect();
+     const s=rail?getComputedStyle(rail):null;
+     return r.top>=90&&r.bottom<=innerHeight-12&&(!h||s?.visibility==="hidden"||s?.display==="none"||r.bottom<=h.top||r.top>=h.bottom);
+    },statusAttr);
+    await page.screenshot({path:file+"-viewport.png",animations:"disabled"});
+   }
+   // A full-page capture taken while scrolled places fixed chrome mid-document; reset for review.
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+   await page.screenshot({path:file+".png",fullPage:true,animations:"disabled"});
+  };
   await capture("initial");
   await form.locator('button[type="submit"]').click();
   assert.equal(posts,0,"invalid form should not send");

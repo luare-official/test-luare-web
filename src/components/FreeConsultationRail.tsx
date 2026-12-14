@@ -6,7 +6,10 @@ import {usePathname} from "next/navigation";
 export default function FreeConsultationRail() {
   const path=usePathname()||"/";
   const lang=path.startsWith("/en")?"EN":path.startsWith("/zh")?"ZH":"JP";
-  const home=["/","/en","/zh"].includes(path.replace(/\/$/,"")||"/");
+  const cleanPath=path.replace(/\/$/,"")||"/";
+  const home=["/","/en","/zh"].includes(cleanPath);
+  const contactPage=["/contact","/en/contact","/zh/contact"].includes(cleanPath);
+  const lpPage=cleanPath==="/services/internal-control";
   const label=lang==="EN"?"Quick Advice":lang==="ZH"?"免费咨询":"無料オンライン相談";
   // The approved two-line copy applies to smartphones only; desktop rail remains unchanged.
   const mobileLabel=lang==="EN"?"Free Online Consultation":lang==="ZH"?"免费在线咨询":"無料オンライン相談";
@@ -16,14 +19,20 @@ export default function FreeConsultationRail() {
   const contact=lang==="EN"?"/en/contact":lang==="ZH"?"/zh/contact":"/contact";
   const [visible,setVisible]=useState(!home);
   useEffect(()=>{
-    const update=()=>setVisible(window.innerWidth<=760 || !home || window.scrollY>Math.max(420,window.innerHeight*0.72));
+    const update=()=>{
+      const mobile=window.innerWidth<=760;
+      const panel=lpPage?document.getElementById("consult-form")?.getBoundingClientRect():null;
+      const formInView=Boolean(panel&&panel.bottom>0&&panel.top<window.innerHeight);
+      // Do not cover fields or submission feedback with a redundant fixed CTA.
+      setVisible(!(mobile&&(contactPage||formInView))&&(mobile||!home||window.scrollY>Math.max(420,window.innerHeight*0.72)));
+    };
     update();
     window.addEventListener("scroll",update,{passive:true});
     window.addEventListener("resize",update);
     return ()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update);};
-  },[home,path]);
+  },[home,path,contactPage,lpPage]);
   return <>
-    <a href={contact} className={"luare-consult-rail "+(visible?"is-visible":"")}
+    <a href={contact} data-on-contact-page={contactPage?"true":undefined} className={"luare-consult-rail "+(visible?"is-visible":"")}
       aria-label={title} tabIndex={visible?0:-1} aria-hidden={!visible}>
       <span className="luare-consult-video" aria-hidden="true"><i/></span>
       <strong>{label}</strong>

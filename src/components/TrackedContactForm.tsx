@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { trackAnalyticsEvent } from "@/lib/analyticsEvents";
 
 const copy = {
@@ -10,7 +10,11 @@ const copy = {
 
 export default function TrackedContactForm({language, action, method, className, children}: {language: keyof typeof copy; action: "https://formspree.io/f/mojppoor"; method: "POST"; className?: string; children: ReactNode}) {
   const active = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"idle"|"pending"|"success"|"error"|"retry">("idle");
+  useEffect(()=>{
+    if(status!=="idle"&&status!=="pending"&&window.innerWidth<=760)resultRef.current?.scrollIntoView({block:"center",behavior:"instant"});
+  },[status]);
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (active.current) return;
@@ -36,9 +40,9 @@ export default function TrackedContactForm({language, action, method, className,
     }
   }
   return (
-    <form action={action} method={method} className={className} onSubmit={onSubmit}>
+    <form action={action} method={method} className={className} onSubmit={onSubmit} data-clarity-mask="true">
       {children}
-      <div role="status" aria-live="polite" data-contact-status={status} className={status==="idle"?"sr-only":"mt-4 text-sm font-semibold leading-7 text-[#0B3158]"}>
+      <div ref={resultRef} role="status" aria-live="polite" data-contact-status={status} className={status==="idle"?"sr-only":"mt-4 text-sm font-semibold leading-7 text-[#0B3158]"}>
         {status==="idle"?"":copy[language][status]}
       </div>
     </form>

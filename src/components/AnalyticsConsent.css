@@ -9,3 +9,6 @@
 .luare-cookie-close{background:none;border:0;color:#475569;text-decoration:underline;cursor:pointer;margin-top:8px;padding:4px 0}
 .luare-cookie-settings{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:underline;padding:0}
 @media(max-width:760px){.luare-cookie-banner{left:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);max-height:calc(100dvh - 190px);padding:14px}}
+
+/* On mobile the inquiry form is already the destination; do not overlay it with its own CTA. */
+@media(max-width:760px){.luare-consult-rail[data-on-contact-page="true"]{display:none!important}.luare-consult-rail:not(.is-visible){visibility:hidden!important;pointer-events:none!important}[data-contact-status],[data-analytics-lp-status]{scroll-margin-block:100px 32px}}
