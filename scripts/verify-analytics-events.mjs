@@ -11,6 +11,8 @@ try{
   let mode="reject",posts=0;
   const events=[];
   await ctx.exposeFunction("recordTestEvent",(name,params)=>events.push({name,params}));
+  // Reinstall the mocked gtag on each document; internal navigation can create a new document.
+  await ctx.addInitScript(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   await ctx.route("**/*",async route=>{
    const url=new URL(route.request().url());
    if(url.origin===root)return route.continue();
@@ -27,7 +29,6 @@ try{
   const page=await ctx.newPage();
   const contact=lp?"/services/internal-control":prefix+"/contact";
   await page.goto(root+contact,{waitUntil:"networkidle"});
-  await page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   const statusAttr=lp?"data-analytics-lp-status":"data-contact-status";
   if(lp)await page.locator("["+statusAttr+"]").waitFor({state:"attached"});
   const form=page.locator('form[action="https://formspree.io/f/mojppoor"]');
@@ -64,7 +65,6 @@ try{
   assert.equal(posts,3);
   assert(!JSON.stringify(leads).includes("example.invalid"));
   if(!lp)await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
-  await page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   if(lp){await page.locator('.jsox-cv-a .cta-mini a[href="#consult-form"]').first().click();await page.waitForURL(u=>u.hash==="#consult-form");}
   else {if(width===1440){await page.evaluate(()=>window.scrollTo(0,Math.max(800,innerHeight)));await page.locator(".luare-consult-rail.is-visible").waitFor();}await page.locator(".luare-consult-rail").click();await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);}
   const clicks=events.filter(e=>e.name==="consultation_click");
