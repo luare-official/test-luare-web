@@ -70,7 +70,10 @@ try{
   assert.equal(leads[0].params.form_id,lp?"jsox_lp":"contact_"+lang);
   assert.equal(posts,3);
   assert(!JSON.stringify(leads).includes("example.invalid"));
-  if(!lp)await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
+  if(!lp){
+   await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
+   await installMock();
+  }
   if(lp){await page.locator('.jsox-cv-a .cta-mini a[href="#consult-form"]').first().click();await page.waitForURL(u=>u.hash==="#consult-form");}
   else {if(width===1440){await page.evaluate(()=>window.scrollTo(0,Math.max(800,innerHeight)));await page.locator(".luare-consult-rail.is-visible").waitFor();}await page.locator(".luare-consult-rail").click();await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);}
   await installMock();
