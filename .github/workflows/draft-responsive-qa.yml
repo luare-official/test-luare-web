@@ -29,7 +29,7 @@ jobs:
           sleep 2
       - name: Verify mocked analytics events (no external submission)
         run: node scripts/verify-analytics-events.mjs
-      - name: Mocked consent QA (no external analytics)
+      - name: Mocked consent QA after inquiry events (no external analytics)
         run: node scripts/verify-analytics-consent.mjs
       - name: Responsive page and image QA
         run: node scripts/verify-preview-responsive.mjs
