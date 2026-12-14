@@ -79,7 +79,7 @@ export default function HomeZh(){return <>
 <p className="luare-v6-eyebrow">CASE STUDIES</p><h2>支持案例</h2>
 </ScrollReveal>
 <div className="luare-v6-cases">
-{r5Cases.filter(c=>c.id!=="case-fpa").map((srcCase,index)=>{
+{r5Cases.filter(c=>c.id!=="case-fpa"&&c.id!=="case-us-retail-finance").map((srcCase,index)=>{
 const item=zhCases[srcCase.id];return <ScrollReveal key={srcCase.id} delay={index*55}>
 <article className="luare-v6-case">
 <div className="luare-v6-case-label">{item.type}</div>

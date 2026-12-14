@@ -1,3 +1,4 @@
+import {retailFinanceCase} from "./retailFinanceCase";
 /** Source of truth: user-supplied content_master_r5.json (husband's r5). 
  * User approved publishing case content and indicative rates. Branch release is still gated by visual/technical review.
  */
@@ -54,7 +55,7 @@ export const r5Cases = [
       "業務と統制の接点の明確化",
       "運用改善の検討材料"
     ],
-    "price": null
+    "price": "quote-music"
   },
   {
     "id": "case-jsox",
@@ -105,7 +106,8 @@ export const r5Cases = [
     "outcomes": [],
     "price": "quote-fpa",
     "model": false
-  }
+  },
+  {id:"case-us-retail-finance",index:"05",type:retailFinanceCase.ja.type,industry:retailFinanceCase.ja.industry,title:retailFinanceCase.ja.title,impact:retailFinanceCase.ja.impact,intro:retailFinanceCase.ja.intro,objective:retailFinanceCase.ja.objective,client:"米国事業統括法人",clientIssues:retailFinanceCase.ja.issues,luareActions:retailFinanceCase.ja.actions,outcomes:[],price:null,model:true}
 ] as const;
 export const r5Quotes = [
   {
@@ -117,6 +119,7 @@ export const r5Quotes = [
     "months": 6,
     "scope": "北米事業責任者と本社側関係者と連携し、予実分析、事業KPI分析、指標の精度改善を支援する場合"
   },
+  {"id": "quote-us-retail-finance", "title": "小売業米国統括法人の経理財務支援", "industry": "小売業｜米国事業統括法人", "rate": 20000, "hoursMonth": 40, "months": 6, "scope": "米国小売事業における店舗売上・入金・会計帳簿の照合、管理会計データの整備、J-SOX対応および財務諸表監査対応を支援する場合。"},
   {
     "id": "quote-close",
     "title": "企業グループの決算実務・改善支援",
@@ -134,9 +137,13 @@ export const r5Quotes = [
     "hoursTotal": 180,
     "months": 6,
     "scope": "業務ヒアリング、3点セットのゼロベース作成、評価準備・関係者対応を支援する場合"
-  }
+  },
+  {"id": "quote-music", "title": "グローバル企業の内部統制構築・運用支援", "industry": "音楽・エンターテインメント｜グローバル企業グループ", "rate": 24000, "hoursTotal": 400, "months": 3, "scope": "グローバル企業の統制方針と国内業務の実態を踏まえ、内部統制の運用プロセス、役割分担、証跡管理および改善事項の整備を複数名体制で支援する場合。"}
 ] as const;
 export type R5Case = (typeof r5Cases)[number];
 export type R5Quote = (typeof r5Quotes)[number];
 export function findR5Case(id:string) { return r5Cases.find(c=>c.id===id); }
 export function findR5Quote(id:string|null) {return r5Quotes.find(q=>q.id===id);}
+
+// One shared quote-to-case route map for every language.
+export const quoteCaseSlugs: Record<R5Quote["id"], R5Case["id"]> = {"quote-fpa": "case-fpa", "quote-us-retail-finance": "case-us-retail-finance", "quote-close": "case-close", "quote-jsox": "case-jsox", "quote-music": "case-music"};

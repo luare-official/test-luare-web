@@ -3,21 +3,17 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {r5Quotes} from "@/lib/r5Cases";
+import {r5Quotes,quoteCaseSlugs} from "@/lib/r5Cases";
 
 // Titles, project descriptions, amounts, order and section text are directly
 // transcribed from the user's Luare_HP_Public_Preview_r5.html / content_master_r5.json.
 export const metadata:Metadata={
  title:"料金のご案内 | Luare Consulting",
- description:"業務の専門性、支援体制、必要工数に応じて個別にお見積りします。支援実績に基づく報酬目安をご案内します。",
+ description:"業務の専門性、支援体制、必要工数に応じて個別にお見積りします。報酬目安をご案内します。",
  alternates: seoAlternates("/pricing")
 };
 const yen=(value:number)=>value.toLocaleString("ja-JP")+"円";
-const links:Record<string,string>={
- "quote-fpa":"/services/accounting-management#fpa",
- "quote-close":"/services/accounting-management#closing",
- "quote-jsox":"/services/internal-control/overview"
-};
+
 export default function PricingPage(){
 return <><Navbar solid/>
 <main lang="ja" className="flex-1 bg-white pt-20 text-[#0B3158]">
@@ -32,7 +28,7 @@ return <><Navbar solid/>
  <section id="price-cases" className="scroll-mt-28 bg-[#EDF5FC] py-12 sm:py-16">
   <div className="mx-auto max-w-[1080px] px-5 sm:px-10">
    <p className="text-xs font-semibold tracking-[.2em] text-[#1766A0]">REFERENCE FEES</p>
-   <h2 className="mt-3 text-2xl font-semibold">支援実績からの報酬目安</h2>
+   <h2 className="mt-3 text-2xl font-semibold">報酬目安</h2><p className="mt-3 text-sm leading-6 text-[#475569]">掲載の料金はすべて税別です。</p>
    <div className="luare-fee-grid mt-8 grid gap-5 lg:grid-cols-3">
     {r5Quotes.map(q=>{
      const hours=("hoursTotal" in q)?q.hoursTotal:q.hoursMonth*q.months;
@@ -42,13 +38,14 @@ return <><Navbar solid/>
       <p className="luare-fee-industry mt-2 text-sm leading-7 text-[#475569]">{q.industry}</p>
       <div className="luare-fee-facts mt-5 flex flex-wrap content-start gap-2 text-xs text-[#1766A0]">
        <span className="bg-[#EDF5FC] px-3 py-1.5">{yen(q.rate)}／時間</span>
-       <span className="bg-[#EDF5FC] px-3 py-1.5">{("hoursTotal" in q)?hours+"時間・合計":q.hoursMonth+"時間／月"}</span>
+       <span className="bg-[#EDF5FC] px-3 py-1.5">{("hoursTotal" in q)?hours+(q.id==="quote-music"?"時間・2名合計":"時間・合計"):q.hoursMonth+"時間／月"}</span>
        <span className="bg-[#EDF5FC] px-3 py-1.5">{q.months}か月</span>
+       {q.id==="quote-us-retail-finance"&&<><span className="bg-[#EDF5FC] px-3 py-1.5">月額 {yen(q.rate*q.hoursMonth)}（税別）</span><span className="bg-[#EDF5FC] px-3 py-1.5">{hours}時間・合計</span></>}
       </div>
       <p className="mt-6 border-t border-[#CBD5E1] pt-5 text-xs text-[#475569]">{q.months}か月総額（税別）</p>
       <p className="mt-2 text-[29px] font-bold text-[#0B3158]">{yen(hours*q.rate)}</p>
       <p className="mt-4 flex-1 text-sm leading-8 text-[#475569]">{q.scope}</p>
-      <Link href={links[q.id]} className="mt-6 border-t border-[#CBD5E1] pt-4 text-sm font-semibold text-[#1766A0] hover:underline">サービス内容を見る ↗</Link>
+      <Link href={"/cases/"+quoteCaseSlugs[q.id]} className="mt-6 border-t border-[#CBD5E1] pt-4 text-sm font-semibold text-[#1766A0] hover:underline">支援内容を見る ↗</Link>
      </article>;
     })}
    </div>

@@ -78,3 +78,18 @@
 @media(max-width:900px){.caseSummary{grid-template-columns:1fr}.visualRow{grid-template-columns:1fr 65px 1fr}}
 @media(max-width:760px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding-left:23px;padding-right:23px}.section{padding-top:55px;padding-bottom:55px}}
 @media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.card{padding:22px}.hero{padding:48px 0 40px}.sectionTop{display:block}.detailList{grid-template-columns:1fr}.visualRow,.visualCycle{grid-template-columns:1fr}.visualArrow{transform:rotate(90deg)}.visualCycle>span{transform:rotate(90deg)}.visual{padding:14px}}
+
+/* Retail model only: reuse r5 node and panel styles for a four-source flow. */
+.retailGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:15px 0}
+.retailGrid>div{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.retailDown{text-align:center;color:#1787a4;font-size:25px;line-height:1.2;padding:5px 0}
+@media(max-width:760px){.retailGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.retailGrid{grid-template-columns:1fr}}
+
+/* New content only: keep the existing palette while meeting 4.5:1 contrast. */
+.card[href$="/case-us-retail-finance"] .index,.retailPage .eyebrow,.newFee .eyebrow{color:#116a89}
+.card[href$="/case-us-retail-finance"] .industry{color:#536b7b}
+.retailPage .statPanel p{color:#506a7a}
+
+.retailIssueTitle{font-size:16px;font-weight:600;margin-bottom:12px}
+.afterNewFee{padding-top:0}

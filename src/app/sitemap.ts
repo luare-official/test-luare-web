@@ -35,6 +35,7 @@ const publicPaths = [
   "/cases/case-music",
   "/cases/case-jsox",
   "/cases/case-fpa",
+  "/cases/case-us-retail-finance",
   "/insights",
   "/privacy",
   "/en",
@@ -50,6 +51,7 @@ const publicPaths = [
   "/en/cases/case-music",
   "/en/cases/case-jsox",
   "/en/cases/case-fpa",
+  "/en/cases/case-us-retail-finance",
   "/en/pricing",
   "/en/insights",
   "/en/about",
@@ -72,6 +74,7 @@ const publicPaths = [
   "/zh/cases/case-music",
   "/zh/cases/case-jsox",
   "/zh/cases/case-fpa",
+  "/zh/cases/case-us-retail-finance",
   "/zh/insights",
 ] as const;
 

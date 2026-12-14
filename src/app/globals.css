@@ -2965,3 +2965,9 @@ body {background-color:var(--background);color:var(--foreground);font-family:var
  .luare-fee-card .luare-fee-industry,
  .luare-fee-card .luare-fee-facts{min-height:0}
 }
+
+/* Five pricing examples: preserve the existing eight-row alignment and add
+   the explicitly requested 24px vertical gutter only between desktop card groups. */
+@media(min-width:1024px) {
+ .luare-fee-grid>.luare-fee-card:nth-child(n+4){margin-top:24px;height:auto}
+}

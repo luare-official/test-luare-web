@@ -12,6 +12,12 @@ const pages=[
 
  {path:"/cases",tag:"cases-jp"},
  {path:"/cases/case-jsox",tag:"case-jsox-jp"},
+ {path:"/cases/case-us-retail-finance",tag:"case-retail-jp"},
+ {path:"/en/cases/case-us-retail-finance",tag:"case-retail-en"},
+ {path:"/zh/cases/case-us-retail-finance",tag:"case-retail-zh"},
+ {path:"/cases/case-music",tag:"case-music-jp"},
+ {path:"/en/cases/case-music",tag:"case-music-en"},
+ {path:"/zh/cases/case-music",tag:"case-music-zh"},
  {path:"/pricing",tag:"pricing-jp"},
  {path:"/about",tag:"profile-jp"},
  {path:"/zh",tag:"home-zh"},
@@ -207,7 +213,7 @@ for(const width of [1280,1360,1440]){
  }
  await check.close();
 }
-// Pricing desktop comparison: three cards must share identical vertical starts
+// Pricing desktop comparison: each row of the five cards must share identical vertical starts
 // for title, industry, fact chips, fee label, amount, scope and final CTA.
 // A common height alone does not prevent misaligned fees.
 for(const width of [1024,1280,1440]){
@@ -230,17 +236,22 @@ for(const width of [1024,1280,1440]){
      }))
     }))};
   });
-  if(layout.cards.length!==3){record("Pricing must have three cards at "+width+" "+locale);continue;}
+  if(layout.cards.length!==5){record("Pricing must have five cards at "+width+" "+locale);continue;}
   if(layout.body>layout.viewport+3)record("Pricing horizontal overflow at "+width+" "+locale);
   if(layout.cards.some(c=>c.display!=="grid"||c.rows.length!==8))
    record("Pricing subgrid rows missing at "+width+" "+locale);
-  for(let i=0;i<8;i++){
-   const tops=layout.cards.map(c=>c.rows[i]?.top).filter(n=>typeof n==="number");
-   if(tops.length===3&&Math.max(...tops)-Math.min(...tops)>2)
-    record("Pricing row "+(i+1)+" not aligned at "+width+" "+locale+": "+tops.map(n=>n.toFixed(1)).join(","));
+  for(const group of [layout.cards.slice(0,3),layout.cards.slice(3)]){
+   for(let i=0;i<8;i++){
+    const tops=group.map(c=>c.rows[i]?.top).filter(n=>typeof n==="number");
+    if(tops.length===group.length&&Math.max(...tops)-Math.min(...tops)>2)record("Pricing row "+(i+1)+" not aligned at "+width+" "+locale);
+   }
+   const bottoms=group.map(c=>c.rect.bottom);
+   if(Math.max(...bottoms)-Math.min(...bottoms)>2)record("Pricing card bottoms differ at "+width+" "+locale);
   }
-  const bottoms=layout.cards.map(c=>c.rect.bottom);
-  if(Math.max(...bottoms)-Math.min(...bottoms)>2)record("Pricing card bottoms differ at "+width+" "+locale);
+  const actual=await check.locator("#price-cases .luare-fee-card").evaluateAll(cards=>cards.map(c=>({label:c.firstElementChild?.textContent?.trim(),link:c.querySelector("a")?.getAttribute("href")})));
+  const prefix=locale.replace(/\/pricing$/,"");
+  const expected=["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"].map(slug=>({label:"PROJECT EXPERIENCE",link:prefix+"/cases/"+slug}));
+  if(JSON.stringify(actual)!==JSON.stringify(expected))record("Pricing labels or ordered case links differ at "+width+" "+locale);
   if(layout.cards.some(c=>c.rows.some(row=>!row.visible||row.overflow>3)))
    record("Pricing row clipped or hidden at "+width+" "+locale);
   if(width===1440&&locale==="/en/pricing")

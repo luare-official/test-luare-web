@@ -1,4 +1,5 @@
 import { seoAlternates } from "@/lib/seoAlternates";
+import RetailFinanceDiagram from "@/components/cases/RetailFinanceDiagram";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default async function CaseDetail({params}:Props){
  const hours=q?("hoursTotal" in q?q.hoursTotal:q.hoursMonth*q.months):0;
  return <>
   <Navbar theme="dark" solid />
-  <main className={styles.page+" flex-1 pt-20"}>
+  <main className={styles.page+" flex-1 pt-20"+(c.id==="case-us-retail-finance"?" "+styles.retailPage:"")}>
    <div className={styles.hero}><div className={styles.shell}>
     <nav className={styles.breadcrumb} aria-label="パンくずリスト">
      <Link href="/">ホーム</Link><span>／</span><Link href="/cases">支援事例</Link><span>／</span><span>{c.title}</span>
@@ -97,31 +98,31 @@ export default async function CaseDetail({params}:Props){
    </div></section>
    <section className={styles.section+" "+styles.alt} id="case-approach"><div className={styles.shell}>
     <SectionHead caption="PROJECT APPROACH" title="課題から解決まで"/>
-    <Diagram id={c.id}/>
+    {c.id==="case-us-retail-finance"?<><h3 className={styles.retailIssueTitle}>課題</h3><ul className={styles.detailList}>{c.clientIssues.map(x=><li key={x}>{x}</li>)}</ul><RetailFinanceDiagram locale="ja"/></>:<Diagram id={c.id}/>}
    </div></section>
    <section className={styles.section} id="case-scope"><div className={styles.shell}>
     <SectionHead caption="OUR SUPPORT" title="Luareの支援"/>
     <p className={styles.leadText}>{c.intro}</p>
     <ul className={styles.detailList}>{c.luareActions.map(x=><li key={x}>{x}</li>)}</ul>
    </div></section>
-   {q&&<section className={styles.section+" "+styles.alt} id="case-fee"><div className={styles.shell}>
-    <SectionHead caption="REFERENCE FEE" title="当該事例の支援報酬目安"/>
+   {q&&<section className={styles.section+" "+styles.alt+(c.id==="case-music"?" "+styles.newFee:"")} id="case-fee"><div className={styles.shell}>
+    <SectionHead caption="REFERENCE FEE" title={c.id==="case-music"?"内部統制支援の報酬目安":"当該事例の支援報酬目安"}/>
     <div className={styles.priceCard}>
      <div className={styles.eyebrow}>ENGAGEMENT FEE</div>
      <h3>{q.title}</h3><p>{q.scope}</p>
      <div className={styles.priceFacts}>
       <span>時間単価（税別）　{yen(q.rate)}</span>
-      <span>想定工数　{("hoursTotal" in q)?hours+"時間／合計":q.hoursMonth+"時間／月"}</span>
+      <span>想定工数　{("hoursTotal" in q)?hours+(q.id==="quote-music"?"時間・2名合計":"時間／合計"):q.hoursMonth+"時間／月"}</span>
       <span>支援期間　{q.months}か月</span>
      </div>
-     <div className={styles.quoteTotal}>{yen(hours*q.rate)} <small>／{q.months}か月</small></div>
-     <p>対象範囲、実施体制、必要工数に応じて個別にお見積りします。</p>
+     <div className={styles.quoteTotal}>{yen(hours*q.rate)} <small>／{q.months}か月{q.id==="quote-music"?"（税別）":null}</small></div>
+     <p>{q.id==="quote-music"?"対象範囲、実施体制、必要工数に応じて個別にお見積りいたします。":"対象範囲、実施体制、必要工数に応じて個別にお見積りします。"}</p>
     </div>
    </div></section>}
-   <section className={styles.section+(q?"":" "+styles.alt)} id="case-related"><div className={styles.shell}>
+   <section className={styles.section+(q&&c.id!=="case-music"?"":" "+styles.alt)+(c.id==="case-music"?" "+styles.afterNewFee:"")} id="case-related"><div className={styles.shell}>
     <SectionHead caption="RELATED SERVICES" title="関連するサービス"/>
     <div className={styles.related}>
-     <Link href="/services">サービス一覧</Link>
+     {c.id==="case-us-retail-finance"?<><Link href="/services/accounting-management">会計・決算・経営管理支援</Link><Link href="/services/internal-control/overview">内部統制・J-SOX・内部監査</Link><Link href="/services/global-finance">日本進出・海外拠点支援</Link></>:<Link href="/services">サービス一覧</Link>}
      <Link href="/pricing">料金の目安</Link>
      <Link href="/contact">お問い合わせ</Link>
     </div>
