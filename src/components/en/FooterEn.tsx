@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/AnalyticsConsent";
 import Link from "next/link";
 
 export default function FooterEn(){
@@ -18,6 +19,7 @@ export default function FooterEn(){
      <Link href="/en/about">Representative</Link>
      <Link href="/en/contact">Contact</Link>
      <Link href="/privacy">Privacy policy (JP / EN / ZH)</Link>
+            <CookieSettings language="en" />
     </nav>
    </div>
    <div className="luare-footer-copy">© 2026 Luare Consulting</div>
