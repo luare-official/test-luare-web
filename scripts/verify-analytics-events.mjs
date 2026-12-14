@@ -12,7 +12,6 @@ try{
   const events=[];
   await ctx.exposeFunction("recordTestEvent",(name,params)=>events.push({name,params}));
   // Reinstall the mocked gtag on each document; internal navigation can create a new document.
-  await ctx.addInitScript(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   await ctx.route("**/*",async route=>{
    const url=new URL(route.request().url());
    if(url.origin===root)return route.continue();
@@ -27,8 +26,15 @@ try{
    return route.abort();
   });
   const page=await ctx.newPage();
+  const installMock=()=>page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   const contact=lp?"/services/internal-control":prefix+"/contact";
   await page.goto(root+contact,{waitUntil:"networkidle"});
+  const consentBanner=page.locator("[data-analytics-consent-banner]");
+  if(await consentBanner.count()){
+   await consentBanner.locator('[data-consent-choice="granted"]').click();
+   await page.waitForFunction(()=>document.getElementById("luare-ga-consented")!==null);
+  }
+  await installMock();
   const statusAttr=lp?"data-analytics-lp-status":"data-contact-status";
   if(lp)await page.locator("["+statusAttr+"]").waitFor({state:"attached"});
   const form=page.locator('form[action="https://formspree.io/f/mojppoor"]');
@@ -67,6 +73,7 @@ try{
   if(!lp)await page.goto(root+(prefix||"/"),{waitUntil:"networkidle"});
   if(lp){await page.locator('.jsox-cv-a .cta-mini a[href="#consult-form"]').first().click();await page.waitForURL(u=>u.hash==="#consult-form");}
   else {if(width===1440){await page.evaluate(()=>window.scrollTo(0,Math.max(800,innerHeight)));await page.locator(".luare-consult-rail.is-visible").waitFor();}await page.locator(".luare-consult-rail").click();await page.waitForURL(u=>u.pathname.replace(/\/$/,"")===contact);}
+  await installMock();
   const clicks=events.filter(e=>e.name==="consultation_click");
   assert.equal(clicks.length,1);
   assert.equal(clicks[0].params.link_url,lp?contact+"#consult-form":contact);
