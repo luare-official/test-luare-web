@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import "./JsoxLandingPage.css";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { trackAnalyticsEvent } from "@/lib/analyticsEvents";
 
 /**
  * User-approved A layout (2026-10-24), extracted from the approved static HTML.
@@ -18,15 +19,50 @@ export default function JsoxLandingPage(){
  useEffect(()=>{
   const el=root.current;
   if(!el)return;
+  // The approved static form markup is preserved, including native POST fallback.
+  const leadForm=el.querySelector<HTMLFormElement>('form.lead-fields[action="https://formspree.io/f/mojppoor"]');
+  let busy=false;
+  const status=document.createElement("p");
+  status.setAttribute("role","status");
+  status.setAttribute("aria-live","polite");
+  status.setAttribute("data-analytics-lp-status","idle");
+  status.hidden=true;
+  status.className="jsox-privacy-note";
+  leadForm?.insertAdjacentElement("afterend",status);
+  function show(state:string,message:string){
+   status.hidden=false;
+   status.setAttribute("data-analytics-lp-status",state);
+   status.textContent=message;
+  }
+  async function submit(event:SubmitEvent){
+   if(!leadForm)return;
+   event.preventDefault();
+   if(busy||!leadForm.reportValidity())return;
+   busy=true;
+   const buttons=Array.from(leadForm.querySelectorAll<HTMLButtonElement>('button[type="submit"]'));
+   buttons.forEach(b=>b.disabled=true);
+   show("pending","送信中です…");
+   try{
+    const response=await fetch(leadForm.action,{method:"POST",body:new FormData(leadForm),headers:{Accept:"application/json"}});
+    if (!response.ok){show("retry","送信を確認できませんでした。入力内容を保持しています。時間をおいてご確認ください。");return;}
+    trackAnalyticsEvent("generate_lead",{form_id:"jsox_lp",form_name:"jsox_lp",language:"ja"});
+    leadForm.reset();
+    show("success","お問い合わせを受け付けました。ありがとうございます。");
+   }catch{
+    show("error","送信を確認できませんでした。入力内容を保持しています。通信状況をご確認ください。");
+   }finally{busy=false;buttons.forEach(b=>b.disabled=false);}
+  }
+  leadForm?.addEventListener("submit",submit);
+  const cleanupLead=()=>{leadForm?.removeEventListener("submit",submit);status.remove();};
   const nav=el.querySelector<HTMLElement>("#nav");
   const hamburger=el.querySelector<HTMLButtonElement>(".hamburger");
-  if(!nav||!hamburger)return;
+  if(!nav||!hamburger)return cleanupLead;
   function close(){nav?.classList.remove("open");hamburger?.setAttribute("aria-expanded","false");}
   function toggle(){const isOpen=nav?.classList.toggle("open");hamburger?.setAttribute("aria-expanded",String(!!isOpen));}
   const links=Array.from(nav.querySelectorAll<HTMLAnchorElement>("a"));
   hamburger.addEventListener("click",toggle);
   links.forEach(x=>x.addEventListener("click",close));
-  return ()=>{hamburger.removeEventListener("click",toggle);links.forEach(x=>x.removeEventListener("click",close));};
+  return ()=>{cleanupLead();hamburger.removeEventListener("click",toggle);links.forEach(x=>x.removeEventListener("click",close));};
  },[]);
  return (
   <>
