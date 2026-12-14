@@ -40,6 +40,7 @@ const expertResults=[];
 for(const profile of profiles){
  for(const locale of ["","/en","/zh"]){
   const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
+ await page.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
   const label=(locale.slice(1)||"ja")+"-"+profile.label;
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
@@ -91,6 +92,7 @@ writeFileSync("qa-artifacts/draft-r5/members-qa.json",JSON.stringify({results:ex
 
 for(const profile of profiles){
  const page=await browser.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
+ await page.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
  for(const p of pages){
   const res=await page.goto(root+p.path,{waitUntil:"networkidle",timeout:45000});
   await page.evaluate(()=>document.fonts.ready);
@@ -176,6 +178,7 @@ for(const profile of profiles){
 // of the language switch, without moving the logo or consultation button.
 for(const width of [1280,1360,1440]){
  const check=await browser.newPage({viewport:{width,height:900}});
+ await check.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
  for(const locale of ["/","/en","/zh"]){
   await check.goto(root+locale,{waitUntil:"domcontentloaded"});
   const info=await check.evaluate(()=>{
@@ -209,6 +212,7 @@ for(const width of [1280,1360,1440]){
 // A common height alone does not prevent misaligned fees.
 for(const width of [1024,1280,1440]){
  const check=await browser.newPage({viewport:{width,height:950}});
+ await check.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
  for(const locale of ["/pricing","/en/pricing","/zh/pricing"]){
   await check.goto(root+locale,{waitUntil:"domcontentloaded"});
   await check.evaluate(async()=>{await document.fonts.ready});

@@ -31,6 +31,7 @@ const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 await context.route(/formspree\.io/,route=>route.abort("blockedbyclient"));
 const page=await context.newPage();
+await page.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
 page.setDefaultTimeout(5000);
 for(const {source,href,target} of candidates.values()){
  try{
@@ -101,6 +102,7 @@ for(const [path,selector] of [
 const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
 await mobile.route(/formspree\.io/,route=>route.abort("blockedbyclient"));
 const sp=await mobile.newPage();
+await sp.addInitScript(()=>{localStorage.setItem("luare.analytics-consent.v1",JSON.stringify({choice:"denied",expires:Date.now()+86400000}));});
 for(const path of ["/","/en","/zh"]){
  try{
   await sp.goto(ROOT+path,{waitUntil:"domcontentloaded"});
