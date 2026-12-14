@@ -26,6 +26,7 @@ try{
    return route.abort();
   });
   const page=await ctx.newPage();
+  // gtag is document-scoped; reinstall the mock after full navigation and before each click assertion.
   const installMock=()=>page.evaluate(()=>{window.gtag=(kind,name,params)=>{if(kind==="event")window.recordTestEvent(name,params)}});
   const contact=lp?"/services/internal-control":prefix+"/contact";
   await page.goto(root+contact,{waitUntil:"networkidle"});
