@@ -6,7 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import styles from "@/components/cases/R5CaseLayout.module.css";
-import {r5Cases,findR5Case,findR5Quote} from "@/lib/r5Cases";
+import {r5Cases,findR5Case} from "@/lib/r5Cases";
 
 type Props={params:Promise<{slug:string}>};
 export const dynamicParams=false;
@@ -69,15 +69,12 @@ function Diagram({id}:{id:keyof typeof diagrams}) {
   <div className={styles.visualBottom}>TO BE <span>{d.toBe}</span></div>
  </div>;
 }
-const yen=(n:number)=>n.toLocaleString("ja-JP")+"円";
 function SectionHead({caption,title}:{caption:string,title:string}){
  return <header className={styles.sectionTop}><div><div className={styles.eyebrow}>{caption}</div><h2>{title}</h2></div></header>;
 }
 export default async function CaseDetail({params}:Props){
  const c=findR5Case((await params).slug);if(!c)notFound();
- const q=findR5Quote(c.price);
  
- const hours=q?("hoursTotal" in q?q.hoursTotal:q.hoursMonth*q.months):0;
  return <>
   <Navbar theme="dark" solid />
   <main className={styles.page+" flex-1 pt-20"+(c.id==="case-us-retail-finance"?" "+styles.retailPage:"")}>
@@ -105,21 +102,7 @@ export default async function CaseDetail({params}:Props){
     <p className={styles.leadText}>{c.intro}</p>
     <ul className={styles.detailList}>{c.luareActions.map(x=><li key={x}>{x}</li>)}</ul>
    </div></section>
-   {q&&<section className={styles.section+" "+styles.alt+(c.id==="case-music"?" "+styles.newFee:"")} id="case-fee"><div className={styles.shell}>
-    <SectionHead caption="REFERENCE FEE" title={c.id==="case-music"?"内部統制支援の報酬目安":"当該事例の支援報酬目安"}/>
-    <div className={styles.priceCard}>
-     <div className={styles.eyebrow}>ENGAGEMENT FEE</div>
-     <h3>{q.title}</h3><p>{q.scope}</p>
-     <div className={styles.priceFacts}>
-      <span>時間単価（税別）　{yen(q.rate)}</span>
-      <span>想定工数　{("hoursTotal" in q)?hours+(q.id==="quote-music"?"時間・2名合計":"時間／合計"):q.hoursMonth+"時間／月"}</span>
-      <span>支援期間　{q.months}か月</span>
-     </div>
-     <div className={styles.quoteTotal}>{yen(hours*q.rate)} <small>／{q.months}か月{q.id==="quote-music"?"（税別）":null}</small></div>
-     <p>{q.id==="quote-music"?"対象範囲、実施体制、必要工数に応じて個別にお見積りいたします。":"対象範囲、実施体制、必要工数に応じて個別にお見積りします。"}</p>
-    </div>
-   </div></section>}
-   <section className={styles.section+(q&&c.id!=="case-music"?"":" "+styles.alt)+(c.id==="case-music"?" "+styles.afterNewFee:"")} id="case-related"><div className={styles.shell}>
+   <section className={styles.section+" "+styles.alt} id="case-related"><div className={styles.shell}>
     <SectionHead caption="RELATED SERVICES" title="関連するサービス"/>
     <div className={styles.related}>
      {c.id==="case-us-retail-finance"?<><Link href="/services/accounting-management">会計・決算・経営管理支援</Link><Link href="/services/internal-control/overview">内部統制・J-SOX・内部監査</Link><Link href="/services/global-finance">日本進出・海外拠点支援</Link></>:<Link href="/services">サービス一覧</Link>}

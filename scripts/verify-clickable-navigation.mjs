@@ -65,7 +65,7 @@ for(const {source,href,target} of candidates.values()){
 }
 // Real visible click flows with semantic assertions (not just href existence).
 const critical=[
- ...["","/en","/zh"].flatMap(prefix=>["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"].map(slug=>[prefix+"/pricing",'main a[href="'+prefix+'/cases/'+slug+'"]',prefix+"/cases/"+slug])),
+ ...["","/en","/zh"].flatMap(prefix=>["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"].map(slug=>[prefix+"/cases",'main a[href="'+prefix+'/cases/'+slug+'"]',prefix+"/cases/"+slug])),
  ...["close-process-early-improvement","japan-subsidiary-finance-setup","overseas-jsox-three-documents","governance-overseas-subsidiaries","china-japan-market-entry"].map(s=>
  ["/insights/"+s,'main a[href="/services"]',"/services"]),
  ...["internal-control/overview","accounting-management","finance-ops","global-finance","ma-finance","audit-assurance"].map(s=>

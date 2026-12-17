@@ -88,8 +88,10 @@ try {
    },{expected,isAbout,number,locale,revised:revisedRows[locale],allowRevision:label==="candidate"&&isAbout&&base?.inspection.revisedState==="old"&&base?.inspection.hasInfo,strip:label==="candidate"&&!base?.inspection.hasInfo&&await page.locator("footer.luare-footer .luare-footer-desc").count()>0&&await page.locator("footer.luare-footer").innerText().then(t=>t.includes("2-10-48")||t.includes("10番48号"))});
    const normalized=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,width:innerWidth,text:document.body.innerText}));
    if(label==="candidate"&&((!base?.inspection.hasInfo&&inspection.hasInfo)||inspection.revisionApplied))await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
-   const pricingCards=await page.locator("#price-cases .luare-fee-card").evaluateAll(cards=>cards.map(c=>({label:c.firstElementChild?.textContent?.trim(),link:c.querySelector("a")?.getAttribute("href")})));
-   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount,pricingCards});await context.close();
+   const pricingCards=await page.locator("#price-cases .luare-fee-card").count();
+   const hourlyAmounts=await page.locator("#price-cases .luare-hourly-amount").allTextContents();
+   const caseWithoutFee=await page.evaluate(()=>{const body=document.body.cloneNode(true);body.querySelector("#case-fee")?.remove();return (body.textContent||"").replace(/\\s+/g," ").trim()});
+   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount,pricingCards,hourlyAmounts,caseWithoutFee});await context.close();
   }
  }
 } finally {await browser.close();writeFileSync(root+"/results.json",JSON.stringify(results,null,2));}
@@ -98,9 +100,10 @@ for(let i=0;i<results.length;i+=2){
  const expectedAddition=!base.inspection.hasInfo&&candidate?.inspection.hasInfo;
  const observed=(expectedAddition||candidate?.inspection.revisionApplied)?candidate.normalized:candidate;
  const isPricing=/^(?:\/en|\/zh)?\/pricing$/.test(base.path);
- const approvedPricingChange=isPricing&&base.pricingCards?.length===3&&candidate?.pricingCards?.length===5;
- if(!candidate||base.status!==200||candidate.status!==200||candidate.errors.length>base.errors.length||candidate.scroll>candidate.width+3||(!approvedPricingChange&&(base.text!==observed.text||base.height!==observed.height||base.scroll!==observed.scroll)))throw Error("Visual comparison regression: "+base.path+" width "+base.width);
- if(approvedPricingChange){const prefix=base.path.replace(/\/pricing$/,"");const expected=["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"].map(slug=>({label:"PROJECT EXPERIENCE",link:prefix+"/cases/"+slug}));if(JSON.stringify(candidate.pricingCards)!==JSON.stringify(expected))throw Error("Approved pricing cards differ: "+base.path);console.log("Expected approved five-card pricing change: "+base.path+" "+base.width);}
+ const approvedPricingChange=isPricing&&base.pricingCards===3&&candidate?.pricingCards===0;
+ const approvedCaseFeeRemoval=base.path==="/cases/case-jsox"&&base.caseWithoutFee===candidate?.caseWithoutFee;
+ if(!candidate||base.status!==200||candidate.status!==200||candidate.errors.length>base.errors.length||candidate.scroll>candidate.width+3||(!approvedPricingChange&&!approvedCaseFeeRemoval&&(base.text!==observed.text||base.height!==observed.height||base.scroll!==observed.scroll)))throw Error("Visual comparison regression: "+base.path+" width "+base.width);
+ if(approvedPricingChange){const expected=base.path==="/pricing"?["12,000円〜","15,000円〜"]:base.path.startsWith("/en")?["US$75 and up","US$93.75 and up"]:["US$75起","US$93.75起"];if(JSON.stringify(candidate.hourlyAmounts)!==JSON.stringify(expected))throw Error("Approved hourly rates differ: "+base.path);}
  if(expectedAddition&&candidate.inspection.footerCount!==1)throw Error("Corporate information footer mismatch "+base.path);
 }
-console.log("PASS: same-condition viewport dimensions and visible text match outside exact approved corporate-information and five-card pricing additions for "+results.length/2+" pairs; full and normalized screenshots attached for visual review.");
+console.log("PASS: same-condition viewport dimensions and visible text match outside exact approved corporate-information and language-based hourly pricing and case fee removal for "+results.length/2+" pairs; full and normalized screenshots attached for visual review.");

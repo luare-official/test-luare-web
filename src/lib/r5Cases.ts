@@ -55,7 +55,7 @@ export const r5Cases = [
       "業務と統制の接点の明確化",
       "運用改善の検討材料"
     ],
-    "price": "quote-music"
+    "price": null
   },
   {
     "id": "case-jsox",

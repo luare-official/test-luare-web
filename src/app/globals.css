@@ -2971,3 +2971,13 @@ body {background-color:var(--background);color:var(--foreground);font-family:var
 @media(min-width:1024px) {
  .luare-fee-grid>.luare-fee-card:nth-child(n+4){margin-top:24px;height:auto}
 }
+
+/* Approved language-based indicative hourly rate table. */
+.luare-hourly-table th,.luare-hourly-table td{padding:20px 26px;border-bottom:1px solid #CBD5E1;vertical-align:middle}
+.luare-hourly-table thead th{font-size:13px;font-weight:600;background:#F8FAFC;color:#475569}
+.luare-hourly-table th:last-child,.luare-hourly-table td{text-align:right}
+.luare-hourly-table tbody th{font-size:16px;font-weight:600}
+.luare-hourly-table tbody tr:last-child>*{border-bottom:0}
+.luare-hourly-amount{font-size:clamp(19px,2.4vw,29px);font-weight:700;white-space:nowrap}
+.luare-hourly-unit,.luare-hourly-detail{font-size:13px;color:#475569;font-weight:500}
+@media(max-width:639px){.luare-hourly-table th,.luare-hourly-table td{padding:14px 12px}.luare-hourly-table tbody th{font-size:14px}.luare-hourly-table thead th{font-size:12px}.luare-hourly-unit,.luare-hourly-detail{display:block;font-size:12px}.luare-hourly-amount{font-size:19px}}

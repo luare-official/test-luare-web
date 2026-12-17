@@ -52,7 +52,9 @@ for(const slug of postSlugs){
 const pricing=outputs.get("pricing.html")||"";
 for(const [prefix,stem] of [["","pricing.html"],["/en","en/pricing.html"],["/zh","zh/pricing.html"]]){
  const html=outputs.get(stem)||"";
- for(const slug of ["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"])assert(html.includes('href="'+prefix+'/cases/'+slug+'"'),"Pricing case detail link missing: "+prefix+"/"+slug);
+ assert(html.includes('href="'+prefix+'/cases"'),"Pricing case list link missing: "+prefix);
+ const gallery=outputs.get((prefix?prefix.slice(1)+"/":"")+"cases.html")||"";
+ for(const slug of ["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"])assert(gallery.includes('href="'+prefix+'/cases/'+slug+'"'),"Case list detail link missing: "+prefix+"/"+slug);
 }
 assert(!pricing.includes('href="/services/internal-control#'),
  "Pricing still opens advertising LP with an invalid content anchor");
