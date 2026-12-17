@@ -14,6 +14,7 @@ const paths=[
 ];
 // Check both URL forms, including nested Chinese pages and case pages.
 const allPaths=[...new Set([...paths,"/services/internal-control/overview","/cases/case-close","/cases/case-music","/cases/case-jsox","/cases/case-fpa","/zh/services","/zh/services/internal-control","/zh/services/accounting-management","/zh/services/finance-ops","/zh/services/global-finance","/zh/services/audit-assurance","/zh/services/ma-finance","/zh/cases","/zh/cases/case-close","/zh/cases/case-music","/zh/cases/case-jsox","/zh/cases/case-fpa","/zh/pricing","/zh/insights"])];
+for(const prefix of ["","/en","/zh"])allPaths.push(prefix+"/cases/case-us-retail-finance");
 const variants=allPaths.flatMap(path=>path==="/"?[path]:[path,path+"/"]);
 const checks={};
 async function once(path) {
@@ -27,6 +28,7 @@ async function once(path) {
     if(!/<html\b/i.test(html))return {ok:false,status:200,reason:"not HTML"};
     if(route==="/"&&!html.includes("luare-hero-consulting-male-20261025.webp"))
       return {ok:false,status:200,reason:"old homepage revision (hero photo mismatch)"};
+    if(/^(?:\/en|\/zh)?\/pricing$/.test(route)&&(!html.includes("luare-hourly-table")||html.includes("PROJECT EXPERIENCE")||!html.includes(route==="/pricing"?"12,000円〜":"US$75")||!html.includes(route==="/pricing"?"15,000円〜":"US$93.75")))return {ok:false,status:200,reason:"new pricing content missing"};
     if(route==="/privacy"&&!html.includes("Formspree"))
       return {ok:false,status:200,reason:"privacy page body mismatch"};
     if((route==="/en/contact"||route==="/zh/contact"||route==="/contact")&&!html.includes('href="/privacy"'))

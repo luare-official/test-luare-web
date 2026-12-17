@@ -146,8 +146,8 @@ const zhFeeSource=readFileSync("src/app/zh/pricing/page.tsx","utf8");
 const enFeeSource=readFileSync("src/app/en/pricing/page.tsx","utf8");
 const jpFeeSource=readFileSync("src/app/pricing/page.tsx","utf8");
 for(const [locale,source] of [["ja",jpFeeSource],["en",enFeeSource],["zh",zhFeeSource]]) {
- for(const cls of ["luare-fee-card","luare-fee-title","luare-fee-industry","luare-fee-facts"])
-  assert(source.includes(cls),locale+" fee card alignment missing "+cls);
+ assert(source.includes("HourlyFees"),locale+" hourly fee component missing");
+ assert(!source.includes("r5Quotes"),locale+" superseded case quote cards remain");
 }
 const gallerySource=readFileSync("src/app/cases/page.tsx","utf8");
 const r5Style=readFileSync("src/components/cases/R5CaseLayout.module.css","utf8");

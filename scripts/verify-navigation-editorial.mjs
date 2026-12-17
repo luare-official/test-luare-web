@@ -50,8 +50,12 @@ for(const slug of postSlugs){
  assert(!h.includes('href="/services/internal-control#'),"Blog must not navigate to protected advertising LP: "+slug);
 }
 const pricing=outputs.get("pricing.html")||"";
-assert(pricing.includes('href="/services/internal-control/overview"'),
- "Pricing J-SOX example must link to actual standard service details");
+for(const [prefix,stem] of [["","pricing.html"],["/en","en/pricing.html"],["/zh","zh/pricing.html"]]){
+ const html=outputs.get(stem)||"";
+ assert(html.includes('href="'+prefix+'/cases"'),"Pricing case list link missing: "+prefix);
+ const gallery=outputs.get((prefix?prefix.slice(1)+"/":"")+"cases.html")||"";
+ for(const slug of ["case-fpa","case-us-retail-finance","case-close","case-jsox","case-music"])assert(gallery.includes('href="'+prefix+'/cases/'+slug+'"'),"Case list detail link missing: "+prefix+"/"+slug);
+}
 assert(!pricing.includes('href="/services/internal-control#'),
  "Pricing still opens advertising LP with an invalid content anchor");
 const home=outputs.get("index.html")||"";

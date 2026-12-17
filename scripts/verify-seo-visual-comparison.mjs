@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const root = "qa-artifacts/seo-comparison";
 mkdirSync(root,{recursive:true});
 const browser = await chromium.launch({headless:true,args:["--no-sandbox"]});
-const paths = ["/","/en","/zh","/services/internal-control/overview","/pricing","/cases/case-jsox","/bpo","/about","/en/about","/zh/about"];
+const paths = ["/","/en","/zh","/services/internal-control/overview","/pricing","/en/pricing","/zh/pricing","/cases/case-jsox","/bpo","/about","/en/about","/zh/about"];
 // Only recognize the exact approved 2026-12-13 corporate-information additions.
 // Once base contains them, the ordinary strict comparison applies unchanged.
 const company = {
@@ -88,7 +88,10 @@ try {
    },{expected,isAbout,number,locale,revised:revisedRows[locale],allowRevision:label==="candidate"&&isAbout&&base?.inspection.revisedState==="old"&&base?.inspection.hasInfo,strip:label==="candidate"&&!base?.inspection.hasInfo&&await page.locator("footer.luare-footer .luare-footer-desc").count()>0&&await page.locator("footer.luare-footer").innerText().then(t=>t.includes("2-10-48")||t.includes("10番48号"))});
    const normalized=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,width:innerWidth,text:document.body.innerText}));
    if(label==="candidate"&&((!base?.inspection.hasInfo&&inspection.hasInfo)||inspection.revisionApplied))await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
-   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount});await context.close();
+   const pricingCards=await page.locator("#price-cases .luare-fee-card").count();
+   const hourlyAmounts=await page.locator("#price-cases .luare-hourly-amount").allTextContents();
+   const caseWithoutFee=await page.evaluate(()=>{const fee=document.querySelector("#case-fee");if(!fee)return document.body.innerText.replace(/\s+/g," ").trim();const parent=fee.parentNode,next=fee.nextSibling;fee.remove();const value=document.body.innerText.replace(/\s+/g," ").trim();parent.insertBefore(fee,next);return value});
+   results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount,pricingCards,hourlyAmounts,caseWithoutFee});await context.close();
   }
  }
 } finally {await browser.close();writeFileSync(root+"/results.json",JSON.stringify(results,null,2));}
@@ -96,7 +99,11 @@ for(let i=0;i<results.length;i+=2){
  const [base,candidate]=results.slice(i,i+2);
  const expectedAddition=!base.inspection.hasInfo&&candidate?.inspection.hasInfo;
  const observed=(expectedAddition||candidate?.inspection.revisionApplied)?candidate.normalized:candidate;
- if(!candidate||base.status!==200||candidate.status!==200||candidate.errors.length>base.errors.length||base.text!==observed.text||base.height!==observed.height||base.scroll!==observed.scroll||candidate.scroll>candidate.width+3)throw Error("Visual comparison regression: "+base.path+" width "+base.width);
+ const isPricing=/^(?:\/en|\/zh)?\/pricing$/.test(base.path);
+ const approvedPricingChange=isPricing&&base.pricingCards===3&&candidate?.pricingCards===0;
+ const approvedCaseFeeRemoval=base.path==="/cases/case-jsox"&&base.caseWithoutFee===candidate?.caseWithoutFee;
+ if(!candidate||base.status!==200||candidate.status!==200||candidate.errors.length>base.errors.length||candidate.scroll>candidate.width+3||(!approvedPricingChange&&!approvedCaseFeeRemoval&&(base.text!==observed.text||base.height!==observed.height||base.scroll!==observed.scroll)))throw Error("Visual comparison regression: "+base.path+" width "+base.width);
+ if(approvedPricingChange){const expected=base.path==="/pricing"?["12,000円〜","15,000円〜"]:base.path.startsWith("/en")?["US$75 and up","US$93.75 and up"]:["US$75起","US$93.75起"];if(JSON.stringify(candidate.hourlyAmounts)!==JSON.stringify(expected))throw Error("Approved hourly rates differ: "+base.path);}
  if(expectedAddition&&candidate.inspection.footerCount!==1)throw Error("Corporate information footer mismatch "+base.path);
 }
-console.log("PASS: same-condition viewport dimensions and visible text match outside exact approved corporate-information additions for "+results.length/2+" pairs; full and normalized screenshots attached for visual review.");
+console.log("PASS: same-condition viewport dimensions and visible text match outside exact approved corporate-information and language-based hourly pricing and case fee removal for "+results.length/2+" pairs; full and normalized screenshots attached for visual review.");

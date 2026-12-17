@@ -62,6 +62,11 @@ export const alternateGroups = [
     "/zh/cases/case-fpa"
   ],
   [
+    "/cases/case-us-retail-finance",
+    "/en/cases/case-us-retail-finance",
+    "/zh/cases/case-us-retail-finance"
+  ],
+  [
     "/pricing",
     "/en/pricing",
     "/zh/pricing"

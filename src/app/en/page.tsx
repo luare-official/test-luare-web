@@ -71,7 +71,7 @@ export default function HomeEn(){
   <div className="luare-v6-container">
    <ScrollReveal className="luare-v6-section-head"><p className="luare-v6-eyebrow">CASE STUDIES</p><h2>Selected engagements</h2></ScrollReveal>
    <div className="luare-v6-cases">
-    {r5Cases.filter(c=>c.id!=="case-fpa").map((c,i)=>{const x=enCases[c.id];return <ScrollReveal key={c.id} delay={i*55}>
+    {r5Cases.filter(c=>c.id!=="case-fpa"&&c.id!=="case-us-retail-finance").map((c,i)=>{const x=enCases[c.id];return <ScrollReveal key={c.id} delay={i*55}>
      <article className="luare-v6-case">
       <div className="luare-v6-case-label">{x.type}</div>
       <div><h3>{x.title}</h3><p><strong>Our support</strong><br/>{x.actions.join("; ")}</p>

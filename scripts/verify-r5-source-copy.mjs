@@ -5,33 +5,24 @@ import {existsSync,readFileSync} from "node:fs";
 const read=(stem)=>{
  const p=["out/"+stem+".html","out/"+stem+"/index.html"].find(existsSync);
  if(!p)throw new Error("Missing static page "+stem);
- return readFileSync(p,"utf8");
+ return readFileSync(p,"utf8").replaceAll("<!-- -->", ""); // React SSR text-node separators are invisible in the DOM.
 };
 const price=read("pricing");
 const en=read("en/pricing");
 const zh=read("zh/pricing");
 const fail=[];
 const ok=(t,msg)=>{if(!t)fail.push(msg);};
-for(const t of ["料金のご案内","支援実績からの報酬目安","お見積りについて","業務の専門性、支援体制、必要工数に応じて個別にお見積りします。","プロジェクトの目的、成果物、対象拠点、必要工数を確認し、支援内容を明確にした上で個別にご提案します。"])
- ok(price.includes(t),"Missing original r5 fee text: "+t);
-const titles=["北米事業のFP&amp;A・KPI高度化支援","企業グループの決算実務・改善支援","海外事業拠点のJ-SOX 3点セット構築"];
-const norm=price.replaceAll("&amp;","&");
-const named=titles.map(t=>t.replaceAll("&amp;","&"));
-for(const t of named)ok(norm.includes(t),"Missing original project: "+t);
-ok(named.every((t,i)=>i===0||norm.indexOf(named[i-1])<norm.indexOf(t)),"Original r5 project order changed");
-for(const t of ["エンターテインメント関連｜北米事業","国内の企業グループ","海外事業法人を有するフィンテック関連グループ",
-"予実分析、事業KPI分析、指標の精度改善を支援する場合",
-"CF資料、締め工程の可視化と改善施策の検討・実行を支援する場合",
-"3点セットのゼロベース作成、評価準備・関係者対応を支援する場合",
-"か月総額（税別）","9,000,000円","5,760,000円","2,880,000円"])
- ok(norm.includes(t),"Original project detail missing: "+t);
-// The approved 2026-11-25 pricing revision supersedes the original r5 amounts.
-ok(!norm.includes("基本的な料金体系"),"Removed basic fee section returned");
-for(const [locale,html] of [["en",en],["zh",zh]]){
- for(const amount of ["US$156.25","US$56,250","US$75","US$36,000","US$100","US$18,000"])ok(html.includes(amount),locale+" pricing missing "+amount);
- for(const [slug,amounts] of [["case-fpa",["US$156.25","US$56,250"]],["case-close",["US$75","US$36,000"]],["case-jsox",["US$100","US$18,000"]]]){
-  const page=read(locale+"/cases/"+slug);
-  for(const amount of amounts)ok(page.includes(amount),locale+"/"+slug+" missing "+amount);
+// Approved 2026-12-17: language-based hourly rates replace all engagement quote cards.
+for(const [locale,html,required] of [
+ ["ja",price,["料金のご案内","参考報酬","日本語対応案件","外国語対応案件","12,000円〜","15,000円〜","参考時間単価（税別）","上記は参考報酬です。対象企業の規模、業務の専門性・複雑性、対応言語、支援範囲、必要工数および支援体制等に応じて、個別にお見積りいたします。"]],
+ ["en",en,["Japanese-language engagements","Foreign-language engagements","US$75","US$93.75","JPY 12,000","JPY 15,000","before tax"]],
+ ["zh",zh,["日语服务项目","外语服务项目","US$75","US$93.75","JPY 12,000","JPY 15,000","不含税"]]
+]){
+ for(const t of required)ok(html.includes(t),locale+" hourly pricing missing "+t);
+ ok(!html.includes("PROJECT EXPERIENCE")&&!html.includes("luare-fee-card")&&!html.includes("法定監査・任意監査等の監査証明業務"),locale+" obsolete pricing content");
+ for(const slug of ["case-close","case-music","case-jsox","case-fpa","case-us-retail-finance"]){
+  const page=read((locale==="ja"?"":locale+"/")+"cases/"+slug);
+  ok(!page.includes("REFERENCE FEE")&&!page.includes("ENGAGEMENT FEE")&&!page.includes("quoteTotal")&&!page.includes('id="case-fee"'),locale+"/"+slug+" engagement fee remains");
  }
 }
 for(const extra of ["各例は想定条件に基づく計算です。","過去の実績金額ではありません","支援内容別の参考試算","参考試算総額",
@@ -55,4 +46,4 @@ for (const [path,title,body,obsolete] of [
  ok(!card.includes(obsolete),path+" obsolete fifth card title remains");
 }
 if(fail.length){for(const e of fail)console.error("FAIL",e);process.exitCode=1;}
-else console.log("PASS: original r5 fees, industries, project ordering, 3×5 service scopes and source disclaimer fidelity");
+else console.log("PASS: approved hourly rates, no engagement fees, and original service scope fidelity");

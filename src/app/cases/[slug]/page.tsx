@@ -1,11 +1,12 @@
 import { seoAlternates } from "@/lib/seoAlternates";
+import RetailFinanceDiagram from "@/components/cases/RetailFinanceDiagram";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import styles from "@/components/cases/R5CaseLayout.module.css";
-import {r5Cases,findR5Case,findR5Quote} from "@/lib/r5Cases";
+import {r5Cases,findR5Case} from "@/lib/r5Cases";
 
 type Props={params:Promise<{slug:string}>};
 export const dynamicParams=false;
@@ -68,18 +69,15 @@ function Diagram({id}:{id:keyof typeof diagrams}) {
   <div className={styles.visualBottom}>TO BE <span>{d.toBe}</span></div>
  </div>;
 }
-const yen=(n:number)=>n.toLocaleString("ja-JP")+"円";
 function SectionHead({caption,title}:{caption:string,title:string}){
  return <header className={styles.sectionTop}><div><div className={styles.eyebrow}>{caption}</div><h2>{title}</h2></div></header>;
 }
 export default async function CaseDetail({params}:Props){
  const c=findR5Case((await params).slug);if(!c)notFound();
- const q=findR5Quote(c.price);
  
- const hours=q?("hoursTotal" in q?q.hoursTotal:q.hoursMonth*q.months):0;
  return <>
   <Navbar theme="dark" solid />
-  <main className={styles.page+" flex-1 pt-20"}>
+  <main className={styles.page+" flex-1 pt-20"+(c.id==="case-us-retail-finance"?" "+styles.retailPage:"")}>
    <div className={styles.hero}><div className={styles.shell}>
     <nav className={styles.breadcrumb} aria-label="パンくずリスト">
      <Link href="/">ホーム</Link><span>／</span><Link href="/cases">支援事例</Link><span>／</span><span>{c.title}</span>
@@ -97,31 +95,17 @@ export default async function CaseDetail({params}:Props){
    </div></section>
    <section className={styles.section+" "+styles.alt} id="case-approach"><div className={styles.shell}>
     <SectionHead caption="PROJECT APPROACH" title="課題から解決まで"/>
-    <Diagram id={c.id}/>
+    {c.id==="case-us-retail-finance"?<><h3 className={styles.retailIssueTitle}>課題</h3><ul className={styles.detailList}>{c.clientIssues.map(x=><li key={x}>{x}</li>)}</ul><RetailFinanceDiagram locale="ja"/></>:<Diagram id={c.id}/>}
    </div></section>
    <section className={styles.section} id="case-scope"><div className={styles.shell}>
     <SectionHead caption="OUR SUPPORT" title="Luareの支援"/>
     <p className={styles.leadText}>{c.intro}</p>
     <ul className={styles.detailList}>{c.luareActions.map(x=><li key={x}>{x}</li>)}</ul>
    </div></section>
-   {q&&<section className={styles.section+" "+styles.alt} id="case-fee"><div className={styles.shell}>
-    <SectionHead caption="REFERENCE FEE" title="当該事例の支援報酬目安"/>
-    <div className={styles.priceCard}>
-     <div className={styles.eyebrow}>ENGAGEMENT FEE</div>
-     <h3>{q.title}</h3><p>{q.scope}</p>
-     <div className={styles.priceFacts}>
-      <span>時間単価（税別）　{yen(q.rate)}</span>
-      <span>想定工数　{("hoursTotal" in q)?hours+"時間／合計":q.hoursMonth+"時間／月"}</span>
-      <span>支援期間　{q.months}か月</span>
-     </div>
-     <div className={styles.quoteTotal}>{yen(hours*q.rate)} <small>／{q.months}か月</small></div>
-     <p>対象範囲、実施体制、必要工数に応じて個別にお見積りします。</p>
-    </div>
-   </div></section>}
-   <section className={styles.section+(q?"":" "+styles.alt)} id="case-related"><div className={styles.shell}>
+   <section className={styles.section+" "+styles.alt} id="case-related"><div className={styles.shell}>
     <SectionHead caption="RELATED SERVICES" title="関連するサービス"/>
     <div className={styles.related}>
-     <Link href="/services">サービス一覧</Link>
+     {c.id==="case-us-retail-finance"?<><Link href="/services/accounting-management">会計・決算・経営管理支援</Link><Link href="/services/internal-control/overview">内部統制・J-SOX・内部監査</Link><Link href="/services/global-finance">日本進出・海外拠点支援</Link></>:<Link href="/services">サービス一覧</Link>}
      <Link href="/pricing">料金の目安</Link>
      <Link href="/contact">お問い合わせ</Link>
     </div>

@@ -9,7 +9,7 @@ import LegacyCaseHashRedirect from "@/components/cases/LegacyCaseHashRedirect";
 
 export const metadata: Metadata = {
   title: "支援事例 | Luare Consulting",
-  description: "Luare Consultingの支援実績をご紹介します。",
+  description: "Luare Consultingの支援事例・支援モデルをご紹介します。",
   alternates: seoAlternates("/cases"),
 };
 
@@ -41,7 +41,7 @@ export default function CasesPage() {
             </nav>
             <div className={styles.eyebrow}>CASE STUDIES</div>
             <h1>支援事例</h1>
-            <p>Luare Consultingの支援実績をご紹介します。</p>
+            <p>Luare Consultingの支援事例・支援モデルをご紹介します。</p>
           </div>
         </div>
         <section className={styles.section} id="case-list">
