@@ -90,7 +90,7 @@ try {
    if(label==="candidate"&&((!base?.inspection.hasInfo&&inspection.hasInfo)||inspection.revisionApplied))await page.screenshot({path:root+"/"+file+"-without-approved-company-additions.png",fullPage:true,animations:"disabled"});
    const pricingCards=await page.locator("#price-cases .luare-fee-card").count();
    const hourlyAmounts=await page.locator("#price-cases .luare-hourly-amount").allTextContents();
-   const caseWithoutFee=await page.evaluate(()=>{const body=document.body.cloneNode(true);body.querySelector("#case-fee")?.remove();return (body.textContent||"").replace(/\\s+/g," ").trim()});
+   const caseWithoutFee=await page.evaluate(()=>{const fee=document.querySelector("#case-fee");if(!fee)return document.body.innerText.replace(/\s+/g," ").trim();const parent=fee.parentNode,next=fee.nextSibling;fee.remove();const value=document.body.innerText.replace(/\s+/g," ").trim();parent.insertBefore(fee,next);return value});
    results.push({label,path,width,status:response?.status(),errors,...metrics,inspection,normalized,cookieSettingsCount,pricingCards,hourlyAmounts,caseWithoutFee});await context.close();
   }
  }
