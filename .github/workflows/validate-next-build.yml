@@ -35,3 +35,9 @@ jobs:
 
       - name: Cross-site exported URL, form and footer audit (read-only)
         run: node scripts/verify-final-site-integration.mjs
+
+      - name: Verify canonical URLs and retained compatibility aliases (no deploy)
+        run: |
+          node scripts/fix-static-locale-lang.mjs
+          node scripts/add-static-trailing-slash-aliases.mjs
+          node scripts/verify-url-consistency.mjs

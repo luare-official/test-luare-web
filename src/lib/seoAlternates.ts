@@ -1,5 +1,5 @@
 // Explicit equivalent routes only. Do not infer translations from URL prefixes.
-const origin = "https://luare-consulting.com";
+import { canonicalPagePath, canonicalPageUrl } from "@/lib/siteUrls";
 export const alternateGroups = [
   [
     "/",
@@ -98,8 +98,9 @@ export const alternateGroups = [
   ]
 ] as const;
 export function seoAlternates(path: string) {
-  const group = alternateGroups.find(paths => paths.some(p => p === path));
-  const canonical = origin + path;
+  const normalizedPath = canonicalPagePath(path);
+  const group = alternateGroups.find(paths => paths.some(p => p === normalizedPath));
+  const canonical = canonicalPageUrl(normalizedPath);
   if (!group) return { canonical };
-  return { canonical, languages: { "x-default": origin + group[0], ja: origin + group[0], en: origin + group[1], "zh-CN": origin + group[2] } };
+  return { canonical, languages: { "x-default": canonicalPageUrl(group[0]), ja: canonicalPageUrl(group[0]), en: canonicalPageUrl(group[1]), "zh-CN": canonicalPageUrl(group[2]) } };
 }

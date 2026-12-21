@@ -4,6 +4,7 @@ import {useEffect, useState} from "react";
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import {enInsights} from "@/lib/enSite";
+import {canonicalPagePath} from "@/lib/siteUrls";
 
 interface NavbarProps {
   theme?: "light" | "dark";
@@ -15,7 +16,7 @@ interface NavbarProps {
 type Language = "JP" | "EN" | "ZH";
 
 export default function Navbar(_props:NavbarProps) {
-  const pathname=usePathname() || "/";
+  const pathname=canonicalPagePath(usePathname() || "/");
   const router=useRouter();
   const lang:Language=pathname.startsWith("/en") ? "EN" : pathname.startsWith("/zh") ? "ZH" : "JP";
   const prefix=lang==="JP" ? "" : lang==="EN" ? "/en" : "/zh";
