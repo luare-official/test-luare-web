@@ -377,7 +377,7 @@ export default function ExpertCollection({ lang, homepage = false }: {lang:Lang;
       ...person.info[l], ...directoryOverrides[person.id]?.[l]
     }])) as Record<Lang, Info>
   }));
-  const directoryMembers: Member[] = [...updatedMembers, xuMember];
+  const directoryMembers: Member[] = [representative, ...updatedMembers, xuMember];
   const visibleMembers = homepage ? [representative, ...updatedMembers] : directoryMembers;
   const prefix = lang === "ja" ? "" : "/" + lang;
   const personSchema = { "@context": "https://schema.org", "@graph": directoryMembers.map(person => ({

@@ -40,7 +40,7 @@ const record=(msg)=>{console.error("FAIL:",msg);failures.push(msg);};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 
 // Expert-directory regression checks. Local preview only; never publish or submit forms.
-const expertExpected=["nemoto","shoji","matayoshi","oh","xu"];
+const expertExpected=["lu","nemoto","shoji","matayoshi","oh","xu"];
 const homeExpected=["lu","nemoto","shoji","matayoshi","oh"];
 const expertResults=[];
 for(const profile of profiles){
@@ -54,18 +54,23 @@ for(const profile of profiles){
    await page.goto(root+(locale||"/"),{waitUntil:"networkidle",timeout:45000});
    const home=await page.locator("#experts button[data-expert]").evaluateAll(els=>els.map(el=>el.dataset.expert));
    if(JSON.stringify(home)!==JSON.stringify(homeExpected)||await page.locator("#expert-dialog-xu").count())record("Expert homepage regression "+label+" "+JSON.stringify(home));
+   const homeRepresentative=await page.locator("#expert-dialog-lu").evaluate(el=>({text:el.textContent,photo:el.querySelector("img")?.getAttribute("src")}));
    const response=await page.goto(root+locale+"/members",{waitUntil:"networkidle",timeout:45000});
    if(!response||!response.ok())throw Error("directory HTTP "+response?.status());
    const source=await response.text();
    const ids=await page.locator("#members button[data-expert]").evaluateAll(els=>els.map(el=>el.dataset.expert));
    if(JSON.stringify(ids)!==JSON.stringify(expertExpected))record("Expert directory count/order "+label+" "+JSON.stringify(ids));
+   const directoryRepresentative=await page.locator("#expert-dialog-lu").evaluate(el=>({text:el.textContent,photo:el.querySelector("img")?.getAttribute("src")}));
+   if(JSON.stringify(directoryRepresentative)!==JSON.stringify(homeRepresentative))record("Representative home/directory profile mismatch "+label);
+   const columns=await page.locator("#members .grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+   if(columns!==(profile.label==="desktop"?4:2))record("Expert directory column count "+label+" "+columns);
    const seo=await page.evaluate(()=>{
     const ld=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{try{const p=JSON.parse(n.textContent);return p["@graph"]||[p]}catch{return []}});
     return {title:document.title,description:document.querySelector('meta[name="description"]')?.content,canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(n=>n.hreflang),persons:ld.filter(x=>x["@type"]==="Person").map(x=>x["@id"]),width:document.documentElement.scrollWidth,viewport:innerWidth};
    });
-   if(!seo.title||!seo.description||seo.canonical!=="https://luare-consulting.com"+locale+"/members"||!["ja","en","zh-CN"].every(l=>seo.alternates.includes(l))||seo.persons.length!==5||!seo.persons.some(id=>id.includes("expert-name-xu-")))record("Expert SEO metadata/schema "+label+" "+JSON.stringify(seo));
+   if(!seo.title||!seo.description||seo.canonical!=="https://luare-consulting.com"+locale+"/members"||!["ja","en","zh-CN"].every(l=>seo.alternates.includes(l))||seo.persons.length!==6||!seo.persons.some(id=>id.includes("expert-name-lu-"))||!seo.persons.some(id=>id.includes("expert-name-xu-")))record("Expert SEO metadata/schema "+label+" "+JSON.stringify(seo));
    if(seo.width>seo.viewport+3)record("Expert directory overflow "+label);
-   if(!source.includes('id="expert-dialog-xu"')||!source.includes("Jiajun Xu")||!source.includes("ITGC")||!source.includes("ROIC"))record("Expert content absent from initial HTML "+label);
+   if(!source.includes('id="expert-dialog-lu"')||!source.includes('id="expert-dialog-xu"')||!source.includes("Jiajun Xu")||!source.includes("ITGC")||!source.includes("ROIC"))record("Expert content absent from initial HTML "+label);
    for(const id of expertExpected){
     const trigger=page.locator("#members button[data-expert="+id+"]");
     await trigger.scrollIntoViewIfNeeded();
