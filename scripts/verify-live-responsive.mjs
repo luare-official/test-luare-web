@@ -261,15 +261,17 @@ for(const v of views){
        if(await dialog.evaluate(el=>el.open))failures.push(v.name+" "+path+" expert dialog failed to close: "+id);
      }
    }
-   // Homepage: the representative uses the same localized modal as the other experts.
-   if(["/","/en","/zh"].includes(path)) {
+   // The representative uses the same localized modal on homepages and directories.
+   if(["/","/en","/zh","/members","/en/members","/zh/members"].includes(path)) {
+     const directory=path.endsWith("/members");
      const cards=page.locator('[data-expert]');
-     if(await cards.count()!==5)failures.push(v.name+" "+path+" homepage expert card count must be five");
-     if(await page.locator('button[data-expert="xu"],#expert-dialog-xu').count()!==0)failures.push(v.name+" "+path+" Xu must not be present on homepage");
+     const expectedCount=directory?6:5;
+     if(await cards.count()!==expectedCount)failures.push(v.name+" "+path+" expert card count must be "+expectedCount);
+     if(!directory&&await page.locator('button[data-expert="xu"],#expert-dialog-xu').count()!==0)failures.push(v.name+" "+path+" Xu must not be present on homepage");
      if(await cards.count()>0 && await cards.first().getAttribute('data-expert')!=="lu")failures.push(v.name+" "+path+" representative not first");
      const trigger=page.locator('button[data-expert="lu"]');
      const dialog=page.locator('#expert-dialog-lu');
-     const locale=path==="/en"?"en":path==="/zh"?"zh":"ja";
+     const locale=path.startsWith("/en")?"en":path.startsWith("/zh")?"zh":"ja";
      const expected={
        ja:{heading:"主な専門領域",close:"閉じる",name:"陸 沿青",tags:approvedProfile.ja.specialties},
        en:{heading:"Key areas of expertise",close:"Close",name:"Yanqing Lu",tags:approvedProfile.en.specialties},
@@ -317,15 +319,16 @@ for(const v of views){
        if(await dialog.evaluate(el=>el.open))fail("representative dialog failed to close with Escape");
        if(page.url()!==originalURL)fail("representative dialog changed page URL");
      }
-     if(v.name==="pc" && await cards.count()===5) {
+     if(v.name==="pc" && await cards.count()===expectedCount) {
        const count=await cards.first().evaluate(el=>getComputedStyle(el.parentElement?.parentElement||el).gridTemplateColumns.split(" ").length);
-       if(count!==5)failures.push(v.name+" "+path+" expected five desktop columns, got "+count);
+       const expectedColumns=directory?4:5;
+       if(count!==expectedColumns)failures.push(v.name+" "+path+" expected "+expectedColumns+" desktop columns, got "+count);
      }
    }
    if(["/members","/en/members","/zh/members"].includes(path)) {
      const ids=await page.locator('button[data-expert]').evaluateAll(els=>els.map(el=>el.getAttribute("data-expert")));
-     if(JSON.stringify(ids)!==JSON.stringify(["nemoto","shoji","matayoshi","oh","xu"]))
-       failures.push(v.name+" "+path+" independent expert directory must show the five approved members");
+     if(JSON.stringify(ids)!==JSON.stringify(["lu","nemoto","shoji","matayoshi","oh","xu"]))
+       failures.push(v.name+" "+path+" expert directory must show the representative first, followed by the five existing members");
    }
    const locale=path.startsWith("/en")?"en":path.startsWith("/zh")?"zh":"ja";
    if(["/about","/en/about","/zh/about"].includes(path)){
